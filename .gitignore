@@ -1,0 +1,10 @@
+.venv
+__pycache__
+# secrets
+.env
+.env.*
+**/.env
+*.key
+*.pem
+secrets.*
+qdrant_storage/

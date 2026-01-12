@@ -1,0 +1,21 @@
+assessment_id: a-3760e5499f7d4f91a5ffddd0e45a4c87
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:06.065Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:15:06.065Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004876'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate config uses the correct transport (grpc no-tls) and port
+  (57500), but the IP address is incorrect (192.2.2.116 vs 192.0.2.116). The sensor-paths
+  are related to PIM and IPv6, but do not cover IGMP or the expected IPv4 multicast
+  operational data. Encoding is gpb instead of self-describing-gpb. Overall, the config
+  partially matches the requirements but has critical errors in IP and sensor-path
+  relevance.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: beba1571d069e8ca
+trace_id: tr-998ad3dfd843b5f0dcd17dd60265fb23
+valid: true

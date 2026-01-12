@@ -1,0 +1,25 @@
+assessment_id: a-7e55014e9ac6470db973b9ccf3e841d9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:54.505Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:13:54.505Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006084'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config uses the correct IP (192.0.2.137), port (57500), transport
+  (grpc no-tls), and sample interval (60000 ms). However, the encoding is 'encode-gpb'
+  instead of 'self-describing-gpb' as expected. The sensor-path used is 'Cisco-IOS-XR-mpls-vpn-oper:l3vpn/vrfs/vrf',
+  which is related to L3VPN but does not specifically cover BGP VPNv4/VPNv6 operational
+  views or per-VRF neighbor/session state and AFI/SAFI summary as requested. The reference
+  config uses multiple sensor-paths under 'Cisco-IOS-XR-ipv4-bgp-oper' which are more
+  relevant to the request. The candidate's sensor-path is somewhat related but less
+  specific and misses key BGP operational data. Naming and ordering differences are
+  acceptable. Overall, the candidate partially meets the requirements but misses key
+  sensor-path details and encoding type.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9b10e40cb093ad8b
+trace_id: tr-75d8a8f4afbabcd4ecb6b151060b6ab7
+valid: true

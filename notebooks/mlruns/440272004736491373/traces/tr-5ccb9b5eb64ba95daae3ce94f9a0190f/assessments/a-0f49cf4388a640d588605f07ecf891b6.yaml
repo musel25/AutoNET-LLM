@@ -1,0 +1,23 @@
+assessment_id: a-0f49cf4388a640d588605f07ecf891b6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:05:59.047Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:05:59.047Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006384'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses some correct elements like sensor-paths related
+  to CPU and memory, and the protocol grpc no-tls. However, it contains multiple syntax
+  errors and invalid command structures, such as incorrect indentation, misplaced
+  destination IP and port lines, and missing required keywords. The destination-group
+  and subscription names do not match the expected ones but that is acceptable. The
+  sensor-paths are partially relevant but incomplete (missing processes path). Overall,
+  the config is syntactically incorrect and incomplete, failing to meet hard requirements
+  fully.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 68fe4fd054c59472
+trace_id: tr-5ccb9b5eb64ba95daae3ce94f9a0190f
+valid: true

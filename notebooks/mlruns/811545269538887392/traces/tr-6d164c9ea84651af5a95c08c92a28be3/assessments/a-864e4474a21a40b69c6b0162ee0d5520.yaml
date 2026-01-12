@@ -1,0 +1,22 @@
+assessment_id: a-864e4474a21a40b69c6b0162ee0d5520
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:26:07.422Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:26:07.422Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047959999999999995'
+  mlflow.assessment.sourceRunId: e41af719a0d24784b6bf3c80a5f6109a
+rationale: 'The candidate config matches the hard requirements: correct IP (192.0.2.136),
+  port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sensor-paths
+  are closely related to the expected ones, monitoring subscriptions, destinations,
+  and counters, though the exact model names differ slightly (e.g., telemetry-model-driven-oper
+  vs Cisco-IOS-XR-telemetry-model-driven-oper). Naming differences and minor path
+  variations are acceptable. Sample interval is correctly set to 30000 ms. Overall,
+  the config is functionally equivalent and meets the user''s request well.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5bef2cfbcd0adc24
+trace_id: tr-6d164c9ea84651af5a95c08c92a28be3
+valid: true

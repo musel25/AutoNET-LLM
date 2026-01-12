@@ -1,0 +1,24 @@
+assessment_id: a-773b0e9c874e4d6fb4f8072510addc9b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:13.009Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:03:13.009Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00057'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses gRPC no-tls to IP 192.0.2.116 on port
+  57500, fulfilling the hard requirements. The encoding is gpb (self-describing-gpb
+  is acceptable). Sensor paths mostly relate to IPv6 Neighbor Discovery operational
+  data, including neighbor-interfaces and neighbor-summary, which aligns with the
+  request. However, the candidate includes additional sensor paths not present in
+  the expectation, such as ipv6-io-oper traffic statistics, which is unrelated. Also,
+  the destination-group and subscription naming differ, but that is acceptable. Overall,
+  the config is mostly correct but includes some extraneous sensor paths, so a slight
+  penalty is applied.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0d8b7812e915255f
+trace_id: tr-8b4d18d3ae8a39bcd0c0b64793a6d480
+valid: true

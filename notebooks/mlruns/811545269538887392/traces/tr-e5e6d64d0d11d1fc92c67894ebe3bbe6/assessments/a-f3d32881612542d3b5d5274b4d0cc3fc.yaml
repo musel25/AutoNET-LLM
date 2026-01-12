@@ -1,0 +1,22 @@
+assessment_id: a-f3d32881612542d3b5d5274b4d0cc3fc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:11.534Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:03:11.534Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004272'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.112), and port (57500). It includes the required sensor paths related to
+  MPLS LSD operational data (clients, interfaces, label-range). However, it lacks
+  the full model-driven telemetry structure, sensor-group definitions, and uses 'encoding
+  gpb' instead of 'self-describing-gpb' as in the expectation. The naming and ordering
+  differences are acceptable, but the encoding difference and missing model-driven
+  context reduce completeness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: de561bec0c834d97
+trace_id: tr-e5e6d64d0d11d1fc92c67894ebe3bbe6
+valid: true

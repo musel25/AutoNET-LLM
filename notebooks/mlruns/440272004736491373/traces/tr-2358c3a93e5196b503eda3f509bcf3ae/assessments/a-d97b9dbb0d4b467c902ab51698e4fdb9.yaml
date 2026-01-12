@@ -1,0 +1,22 @@
+assessment_id: a-d97b9dbb0d4b467c902ab51698e4fdb9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:24.613Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:36:24.613Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005064'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate config uses the correct IP, port, and transport protocol
+  (grpc no-tls) as required. However, the sensor-paths are incorrect and unrelated
+  to the expected NTP operational state paths; they reference 'Cisco-IOS-XR-ntp-oper'
+  but with different and irrelevant paths. The encoding is 'gpb' instead of the expected
+  'self-describing-gpb'. Sample interval is correct at 60000 ms. Overall, the config
+  partially meets the requirements but fails on key sensor-paths and encoding, resulting
+  in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 36af9d39ab64388e
+trace_id: tr-2358c3a93e5196b503eda3f509bcf3ae
+valid: true

@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven config
+  to stream IPv4 ACL and prefix-list operational data (counters/entries and OOR details).
+  Use gRPC no TLS to 192.0.2.111:57500. Pick relevant sensor-paths."}'
+request_time: '2026-01-12T18:04:47.727Z'
+response_preview: '"telemetry:\n  model-driven:\n    enable: true\n    destination:\n      address:
+  192.0.2.111\n      port: 57500\n      protocol: grpc\n      tls: false\n    sensors:\n      -
+  sensor-paths:\n          - /ietf-ip:ipv4/acl/acl-entries\n          - /ietf-ip:ipv4/prefix-lists\n          -
+  /ietf-ip:ipv4/acl/counters\n          - /ietf-ip:ipv4/prefix-lists/oor-details\n        collection-attributes:\n          sample-interval:
+  300\n          heartbeat-interval: 60\n        stream-attributes:\n          stream-id:
+  ipv4-acl-prefix-list-stream\n          stream-type: operational\n          encoding:
+  gpb"'
+state: OK
+trace_id: tr-70b0f4836fccf5cf0e1e57904c288a79
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,25 @@
+assessment_id: a-66f1dd0df57f4bc69495d008dbd44a0c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:24.979Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:21:24.979Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005448'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses the specified IP (192.0.2.126), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting all
+  hard requirements. The sensor-paths are related to ISIS operational data but differ
+  in naming and specific paths compared to the reference. The candidate uses 'adjacencies',
+  'interface-data', and 'spf-summary' which align with the user's request for adjacencies,
+  interface state, and SPF/summary statistics, though the reference uses 'neighbors',
+  'interfaces', and 'statistics'. This difference is acceptable as the paths are clearly
+  related to the requested telemetry data. Minor naming differences in sensor-group
+  and destination-group are acceptable. Overall, the candidate meets the core requirements
+  with slight variations in sensor-path naming.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 164416f908db9136
+trace_id: tr-9f355a017c4e13c9cc6bab131860eb1e
+valid: true

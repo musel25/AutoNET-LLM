@@ -1,0 +1,22 @@
+assessment_id: a-f06c79a7009845229fdea6ed35be8749
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:46.650Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:13:46.650Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004864'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.116), port
+  (57500), and transport protocol (grpc no-tls). It includes relevant sensor-paths
+  for PIM and IGMP multicast operational data, covering neighbors, groups, and interfaces
+  as requested. The encoding self-describing-gpb is also correctly set. Minor differences
+  exist in sensor-group and subscription naming, sample-interval, and some sensor-path
+  granularity, but these are acceptable as per instructions. Overall, the config meets
+  the hard requirements and is relevant to the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9815e8bdcc3bff67
+trace_id: tr-d8f70c3c627105b3e29aed0e79bf94a3
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-dded26e9a7e04f6ea12a9426226afef3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:20.353Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:18:20.353Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007664'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config uses sensor-paths related to ethernet interface configuration
+  and ARP, which are unrelated to CEF/FIB operational monitoring. The expected config
+  uses sensor-paths under Cisco-IOS-XR-fib-common-oper for FIB nodes, protocols, summary,
+  and statistics, which are directly relevant. The candidate config fails the hard
+  requirement of relevant sensor-paths. IP, port, transport, and encoding match, but
+  sensor-paths are clearly unrelated.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 318e287cdd0162b2
+trace_id: tr-2537433a27aea2c8faad3256b1504297
+valid: true

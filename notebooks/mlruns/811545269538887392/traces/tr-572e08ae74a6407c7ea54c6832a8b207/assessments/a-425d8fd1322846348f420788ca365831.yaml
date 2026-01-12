@@ -1,0 +1,22 @@
+assessment_id: a-425d8fd1322846348f420788ca365831
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:18.772Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:11:18.772Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0062308'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate output is a malformed and incomplete YANG snippet with excessive
+  repetition and no clear sensor-paths or proper telemetry configuration. It does
+  not specify the required sensor-paths for Ethernet CFM operational data (maintenance
+  domains, MEP database/status, and CFM counters/statistics). The IP address, port,
+  and transport protocol (grpc no-tls) are mentioned but not in a valid or complete
+  configuration. The sample interval is 60 seconds as requested, but the overall configuration
+  is unusable and does not meet the hard requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a9a500959a5c43e7
+trace_id: tr-572e08ae74a6407c7ea54c6832a8b207
+valid: true

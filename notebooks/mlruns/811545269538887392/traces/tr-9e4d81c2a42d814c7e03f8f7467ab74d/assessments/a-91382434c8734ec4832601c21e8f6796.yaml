@@ -1,0 +1,24 @@
+assessment_id: a-91382434c8734ec4832601c21e8f6796
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:41.481Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:35:41.481Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005591999999999999'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.112), and port (57500). It includes the required sensor paths for clients,
+  interfaces, and label-range under the MPLS LSD operational data. However, the candidate
+  config uses 'gpb' encoding instead of 'self-describing-gpb' as expected. Also, the
+  candidate config structure differs significantly from the reference, with duplicated
+  sensor groups and clients, and lacks the destination-group and subscription grouping
+  seen in the reference. The sensor paths are similar but use a different module prefix
+  ('mpls-lsd' vs 'Cisco-IOS-XR-mpls-lsd-oper'). Overall, the core telemetry parameters
+  are present but the config structure and encoding do not fully match expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1331c8cc6568d635
+trace_id: tr-9e4d81c2a42d814c7e03f8f7467ab74d
+valid: true

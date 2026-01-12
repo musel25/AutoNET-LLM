@@ -1,0 +1,22 @@
+assessment_id: a-146f50a5623c4bcc9991ccc3ad02362f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:50.871Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:04:50.871Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004388'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly specifies the IP address, port, and uses
+  gRPC with no TLS as required. The sensor paths correspond to the requested PTP operational
+  data (global summary, node summary, packet counters), though the exact sensor paths
+  differ in naming and structure from the reference but are clearly related. The candidate
+  uses a different syntax and grouping but captures the essential telemetry configuration
+  elements. Minor differences in sensor-path naming and lack of encoding specification
+  cause a slight penalty.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d27086af0aefe947
+trace_id: tr-961423f811fd7bd61e811879799a7294
+valid: true

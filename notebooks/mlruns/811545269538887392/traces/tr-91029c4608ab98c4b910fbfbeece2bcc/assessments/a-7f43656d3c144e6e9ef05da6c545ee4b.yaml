@@ -1,0 +1,21 @@
+assessment_id: a-7f43656d3c144e6e9ef05da6c545ee4b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:41.369Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:23:41.369Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004344'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, matching the hard requirements. The sensor-paths relate to NTP status and
+  associations, which are relevant, though they are less specific and do not include
+  the full IOS XR model prefixes or the associations-detail path as in the reference.
+  The sample-interval differs but is not penalized. Overall, the config meets the
+  core requirements with minor deviations in sensor-path specificity.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 053c5386f4e5e212
+trace_id: tr-91029c4608ab98c4b910fbfbeece2bcc
+valid: true

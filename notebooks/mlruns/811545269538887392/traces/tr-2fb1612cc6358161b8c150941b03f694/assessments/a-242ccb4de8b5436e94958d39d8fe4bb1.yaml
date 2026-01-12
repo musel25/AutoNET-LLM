@@ -1,0 +1,24 @@
+assessment_id: a-242ccb4de8b5436e94958d39d8fe4bb1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:38.674Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:35:38.674Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005088'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.131), and port (57500). It includes relevant sensor-paths for NTP operational
+  data, such as clock status and associations, but misses the explicit NTP statistics
+  sensor-path present in the reference. The sample interval is 60 seconds as requested,
+  while the reference uses 60000 ms (equivalent). The candidate uses model-driven-gpb
+  encoding, whereas the reference uses self-describing-gpb, which is acceptable as
+  both are GPB encodings. The candidate's sensor-paths are relevant but less specific
+  (missing explicit statistics path). Overall, the candidate meets the hard requirements
+  but is slightly incomplete in sensor-path coverage and differs in encoding detail.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f24e981e119c9e04
+trace_id: tr-2fb1612cc6358161b8c150941b03f694
+valid: true

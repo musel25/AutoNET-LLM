@@ -1,0 +1,20 @@
+assessment_id: a-f769a0b106bb4274908b95b384d46f86
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:43.799Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:43.799Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006131999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is unrelated to the user request. It configures BGP
+  and L2VPN telemetry instead of LDP neighbors, label bindings, and per-node LDP stats.
+  The IP, port, and transport are partially correct but the sensor-paths are completely
+  unrelated to LDP. The destination-group and subscription names do not match the
+  expected ones, and the destination-group configuration is malformed.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ceab7911429175aa
+trace_id: tr-66cf861abf002d5ef41f488b1bae98f4
+valid: true

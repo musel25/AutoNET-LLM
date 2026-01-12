@@ -1,0 +1,15 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry configuration
+  for ACL operational counters (hit counts per ACE and interface bindings). Use gRPC
+  with no TLS. Server 192.0.2.114 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:35:29.327Z'
+response_preview: '"telemetry:\n  version: 1\n  address-family:\n    ipv4:\n      sensor-groups:\n        acl-operational-counters:\n          sensors:\n            -
+  name: acl-hit-counts\n              path: Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs/af/counters\n              data-format:
+  gpb\n            - name: acl-interface-bindings\n              path: Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs\n              data-format:
+  gpb\n  gRPC:\n    address: 192.0.2.114:57500\n    tls: false"'
+state: OK
+trace_id: tr-ba2b99592121d38abb1d1e9390188eff
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

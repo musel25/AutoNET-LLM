@@ -1,0 +1,22 @@
+assessment_id: a-cc9c2ba696c74d0289b04dd385219286
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:19.647Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:45:19.647Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004572'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: 'The candidate config matches the hard requirements: correct IP (192.0.2.136),
+  port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 30000 ms as requested. Sensor paths are very similar and relevant to
+  telemetry/MDT operational health, though slightly different in naming and exact
+  paths (e.g., ''internal-counters'' vs ''counters''). Names and ordering differ but
+  are acceptable. Overall, the config is correct and functional with minor naming
+  differences.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 49ec2763a4b70b84
+trace_id: tr-56a7d59c360588c1d51044329940e0d2
+valid: true

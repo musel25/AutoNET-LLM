@@ -1,0 +1,22 @@
+assessment_id: a-960eccc5f6344a79b52c8e108b5d63fd
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:08.552Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:06:08.552Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004584'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses the specified IP (192.0.2.131), port
+  (57500), transport method (grpc no-tls), and encoding (self-describing-gpb). The
+  sensor-paths are relevant and match the expected NTP operational state data. Minor
+  differences in naming conventions (sensor-group, destination-group, subscription
+  names) and ordering are acceptable. The sample-interval is consistent with the request
+  (60000 ms). Overall, the configuration meets the hard requirements with only minor
+  naming differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 018bccb85409c718
+trace_id: tr-8d6fc763547e0704ab280c2a0084da55
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-5479d82fdb674cbab7f198efb91705aa
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:20.111Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T20:01:20.111Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004264'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.113, and port
+  57500 as requested. It includes relevant RSVP sensor-paths, including standby, but
+  misses the ISSU status sensor-path explicitly. The subscription and destination-group
+  names differ but that is acceptable. Sample-interval differs (30000 vs 60000) which
+  is lenient. Overall, the config meets the hard requirements but lacks the ISSU status
+  sensor-path, so score is slightly reduced.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2a6cfc8357088fc7
+trace_id: tr-332de54b763dc1e4ab4a9c421b63fe61
+valid: true

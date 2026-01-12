@@ -1,0 +1,23 @@
+assessment_id: a-cb4573a4f46542a399c60dcfbb3ca903
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:53.224Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:00:53.224Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004652'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.112),
+  and port (57500). It specifies the correct model and sensor paths related to MPLS
+  LSD operational data. However, it uses 'encode-kvgpb' encoding instead of 'self-describing-gpb'
+  as expected. Also, the candidate config uses a single subscription with filter xpath
+  instead of separate sensor groups and destination groups as in the expectation,
+  but this is acceptable as per leniency on names and ordering. Overall, the key hard
+  requirements are met except for the encoding difference, leading to a slightly reduced
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: dba1bef52d7ec347
+trace_id: tr-a0be4f7a5d4b36c89de0ed8a03e83a60
+valid: true

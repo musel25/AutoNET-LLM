@@ -1,0 +1,20 @@
+assessment_id: a-21e8ae31afae4f43ac09232f0c50c615
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:40.232Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:40.232Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005968'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: 'The candidate config does not match the hard requirements: it uses unrelated
+  sensor-paths for BGP and L2VPN instead of LACP/EtherChannel operational monitoring.
+  The destination IP and port are incorrectly formatted and the protocol line is malformed.
+  Sensor-paths are unrelated to the user request. Overall, the config is incorrect
+  and does not fulfill the user request.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4e0d6e0fc3abc53c
+trace_id: tr-8e4da24b35c84a299abb526dec6bf8d9
+valid: true

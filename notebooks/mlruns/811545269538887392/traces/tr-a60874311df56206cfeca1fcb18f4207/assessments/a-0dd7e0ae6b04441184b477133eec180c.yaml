@@ -1,0 +1,24 @@
+assessment_id: a-0dd7e0ae6b04441184b477133eec180c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:04.027Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:48:04.027Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000592'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config uses the correct IP (192.0.2.133), port (57500), and
+  transport (gRPC no-tls) as requested, which meets the hard requirements. However,
+  the encoding is 'gpb' instead of 'self-describing-gpb' as expected, which is a notable
+  deviation. The sample interval is 60 seconds as requested, but the reference expects
+  60000 ms (which is equivalent). The sensor paths in the candidate config include
+  some unrelated paths (e.g., traffic-collector, interface-aises) and miss the key
+  expected sensor paths for maintenance domains, MEP database/status, and CFM counters/statistics
+  as specified in the expectations. Overall, the candidate partially meets the requirements
+  but includes unrelated sensor paths and incorrect encoding, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 646b0e442fdce115
+trace_id: tr-a60874311df56206cfeca1fcb18f4207
+valid: true

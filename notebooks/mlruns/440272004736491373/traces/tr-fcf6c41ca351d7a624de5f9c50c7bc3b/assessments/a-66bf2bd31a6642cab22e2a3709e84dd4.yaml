@@ -1,0 +1,22 @@
+assessment_id: a-66bf2bd31a6642cab22e2a3709e84dd4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:21.379Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:57:21.379Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004692'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses correct IP (192.0.2.120) and port (57500), and
+  gRPC protocol, but incorrectly specifies 'tls' instead of 'no-tls'. Encoding is
+  'json' instead of 'self-describing-gpb' as expected. Sensor-paths partially match
+  LLDP neighbors and statistics but miss interface LLDP status; also, sensor-group
+  name differs. Sample interval is correct at 30000 ms. Overall, key hard requirements
+  (no-tls, encoding) are not met, and sensor-paths are incomplete, leading to a low
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4444137e622506b1
+trace_id: tr-fcf6c41ca351d7a624de5f9c50c7bc3b
+valid: true

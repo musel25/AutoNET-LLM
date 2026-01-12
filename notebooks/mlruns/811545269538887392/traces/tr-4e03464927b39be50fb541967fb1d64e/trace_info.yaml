@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  stream IPv4 ARP operational data (ARP entries + summary + per-node stats). Use gRPC
+  with no TLS. Server 192.0.2.121 port 57500. Pick relevant sensor-paths and use 60s
+  sampling."}'
+request_time: '2026-01-12T19:23:37.182Z'
+response_preview: '"telemetry model-driven\n sensor-group ARP-OPER-DATA\n  sensor-path
+  Cisco-IOS-XR-ipv4-arp-oper:arp/vrf/vrf/traffic-node/arp-statistics\n  sensor-path
+  Cisco-IOS-XR-ipv4-arp-oper:arp/entries/entry\n  sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/summary\n
+  !\n destination-group DG-GRPC\n  address-family ipv4\n   destination 192.0.2.121\n    port
+  57500\n    encoding self-describing-gpb\n    protocol grpc no-tls\n !\n subscription
+  ARP-STREAM\n  sensor-group-id ARP-OPER-DATA sample-interval 60000\n  destination-group-id
+  DG-GRPC\n !"'
+state: OK
+trace_id: tr-4e03464927b39be50fb541967fb1d64e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

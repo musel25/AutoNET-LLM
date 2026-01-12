@@ -1,0 +1,24 @@
+assessment_id: a-ef613f996715416c85ad0ac3d12405b8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:47.943Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:42:47.943Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005068'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.131), and port (57500). It includes relevant sensor-paths for NTP status
+  and associations, but misses the explicit statistics sensor-path under the node,
+  instead using a broader path '/Cisco-IOS-XR-ip-ntp-oper:ntp'. Sample interval is
+  set to 60 seconds (60000 ms in expectation), which is acceptable. The candidate
+  uses 'model-driven-gRPC' instead of 'model-driven' and lacks explicit destination-group
+  and subscription IDs, but these are minor naming differences. Overall, the key hard
+  requirements are met, with a slight penalty for the less precise sensor-path for
+  statistics.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8e7f3d8b27a6b672
+trace_id: tr-a5ad2c45abf36aba70b1d328c1a35e7a
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-b19ff3626e26407e9027b5226602dfb8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:45.305Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:00:45.305Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005792'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses the specified IP (192.0.2.111), port
+  (57500), and gRPC with no TLS transport. Encoding is self-describing-gpb as requested.
+  Sensor-paths relate to RIB summary and route counters for IPv4 and IPv6, which is
+  relevant though not exactly matching the reference paths. The candidate uses 'Cisco-IOS-XR-ip-rib-ipv4-oper'
+  and 'Cisco-IOS-XR-ip-rib-ipv6-oper' sensor paths, while the reference uses 'Cisco-IOS-XR-rib-oper'
+  with more detailed VRF and AFI-SAFI paths. The candidate's sensor-paths are acceptable
+  but less comprehensive. Naming and sample-interval differences are acceptable. Overall,
+  the candidate meets the hard requirements and provides relevant sensor paths, but
+  with some deviation from the reference model.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b507a2e28d2222de
+trace_id: tr-4e9457c7ff811bfefc6125d1f75e860c
+valid: true

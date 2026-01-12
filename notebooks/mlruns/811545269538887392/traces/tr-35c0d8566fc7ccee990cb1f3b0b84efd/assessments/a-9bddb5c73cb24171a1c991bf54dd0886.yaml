@@ -1,0 +1,23 @@
+assessment_id: a-9bddb5c73cb24171a1c991bf54dd0886
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:35.685Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:35:35.685Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000588'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config uses gRPC with no TLS and the correct collector IP
+  and port, which meets the hard requirements. However, it uses different sensor paths
+  unrelated to the expected interface generic counters, data-rate, and BGP neighbor/session
+  operational views. The encoding is gpb instead of self-describing-gpb as expected,
+  and the subscription structure differs significantly. Sampling intervals are roughly
+  correct but not clearly separated per sensor group as requested. Overall, the config
+  partially matches transport and destination but fails to provide the correct sensor
+  paths and encoding, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bc0e71349d63e281
+trace_id: tr-35c0d8566fc7ccee990cb1f3b0b84efd
+valid: true

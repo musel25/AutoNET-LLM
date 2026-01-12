@@ -1,0 +1,22 @@
+assessment_id: a-89eaf972f4814a848745aa0ceb74cd23
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:44.479Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:43:44.479Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006475999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses gRPC no-tls, correct IP and port, and includes
+  sensor-paths related to optics. However, it uses incorrect sensor-path namespaces
+  and omits critical paths for lanes and thresholds emphasized in the request. The
+  destination-group and subscription naming and syntax are also incorrect, and the
+  sample-interval is correct but the destination-group syntax is malformed. Overall,
+  it partially meets the hard requirements but misses key sensor-paths and has syntax
+  errors.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1a3ef49dd40d2103
+trace_id: tr-b3e98ad063c99a523fb33d879f8e9e8e
+valid: true

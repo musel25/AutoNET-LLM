@@ -1,0 +1,23 @@
+assessment_id: a-ededb0dd84794c70afd8f7b4cba83ab2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:32.060Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:07:32.060Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006163999999999999'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses gRPC with no TLS, specifies the correct
+  IPs and ports for primary and backup collectors, and includes sensor-paths for interface
+  generic counters and QoS policy-map stats with appropriate sample intervals. The
+  main difference is that the candidate uses a combined profile with both destinations
+  and sensor groups, while the reference uses separate subscriptions per destination
+  and more sensor-paths. The candidate's sensor-paths are relevant and meet the user's
+  request, so the config is acceptable with minor differences in structure and sensor-path
+  detail.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 930161590dbeabb8
+trace_id: tr-b751390f1666b4de8f29b504b83b12ef
+valid: true

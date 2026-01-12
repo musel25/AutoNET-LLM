@@ -1,0 +1,19 @@
+assessment_id: a-3c9ced9b0b544cd78660f74f3f510373
+assessment_name: expected_response
+create_time: '2026-01-12T18:47:58.391Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group VRF-OPER\n sensor-path Cisco-IOS-XR-infra-rsi-oper:rsi/vrfs/vrf\n
+    sensor-path Cisco-IOS-XR-infra-rsi-oper:rsi/vrfs/vrf/afs/af\n sensor-path Cisco-IOS-XR-infra-rsi-oper:rsi/vrfs/vrf/route-targets\n
+    !\n destination-group DG-VRF\n address-family ipv4\n destination 192.0.2.117\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-VRF\n sensor-group-id VRF-OPER sample-interval 120000\n destination-group-id
+    DG-VRF\n !\n!"
+last_update_time: '2026-01-12T18:47:58.391Z'
+metadata:
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 3c4f9b8a02bcb5d5
+trace_id: tr-ebd3b0c14e5704b48ed8e4c0417ebc9b
+valid: true

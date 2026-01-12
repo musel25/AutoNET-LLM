@@ -1,0 +1,21 @@
+assessment_id: a-8b5cb28572364ffaaa12cecff1f85935
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:46.569Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:46.569Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006236'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is for BGP telemetry, not IP SLA operational monitoring
+  as requested. The IP address, port, and protocol are correct, but the sensor paths
+  are unrelated to IP SLA and do not match the expected sensor paths for configured
+  operations, latest results, and summary statistics. The destination-group and subscription
+  names differ but that is acceptable; however, the sensor paths are clearly unrelated,
+  which is a critical mismatch.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 18d5c4b89bb1a51c
+trace_id: tr-f7a532592a359e06d9c8f9cf23c30e83
+valid: true

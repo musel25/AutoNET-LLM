@@ -1,0 +1,17 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 model-driven telemetry configuration
+  to monitor ARP operational state and statistics (including ARP-GMP VRF info). Use
+  gRPC with no TLS. Telemetry collector is 192.0.2.110 port 57500. Choose relevant
+  sensor-paths."}'
+request_time: '2026-01-12T18:42:45.604Z'
+response_preview: '"telemetry:\n  version: 1.0\n  publisher:\n    address: 192.0.2.110\n    port:
+  57500\n    protocol: grpc\n    tls: false\n  subscriptions:\n    - name: arp-state-subscription\n      sensor-paths:\n        -
+  Cisco-IOS-XR-ipv4-arp-oper:arp-gmp/vrfs/vrf\n        - Cisco-IOS-XR-ipv4-arp-oper:arp-gmp/vrf-infos/vrf-info\n      sample-interval:
+  60\n      encoding: protobuf\n      stream: neighbor\n    - name: traffic-collector-stats\n      sensor-paths:\n        -
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table\n        - Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table/default-vrf"'
+state: OK
+trace_id: tr-0585a1c70f40eaa5862c2ea1abd8946e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

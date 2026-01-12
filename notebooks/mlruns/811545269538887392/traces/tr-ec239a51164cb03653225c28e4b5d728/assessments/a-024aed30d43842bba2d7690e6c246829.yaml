@@ -1,0 +1,22 @@
+assessment_id: a-024aed30d43842bba2d7690e6c246829
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:10.233Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:48:10.233Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005424'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.119),
+  and port (57500), and encoding is self-describing-json which is acceptable though
+  the reference uses self-describing-gpb. However, the sensor-paths in the candidate
+  are mostly from the evpn-oper model and only one from infra-xtc-agent-oper, which
+  is not aligned with the expected sensor-paths focusing on xtc/policies, xtc/forwarding,
+  and srms. The candidate's sensor-paths are largely unrelated to SR-TE / XTC operational
+  monitoring as requested, so it fails the key content requirement.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d0f6db66d9ad0379
+trace_id: tr-ec239a51164cb03653225c28e4b5d728
+valid: true

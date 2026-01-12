@@ -1,0 +1,25 @@
+assessment_id: a-70914e96697c49a7b4a5bd08ef91de68
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:28.545Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:38:28.545Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005704'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. It includes relevant sensor-paths related to CPU and memory utilization,
+  though the exact sensor-paths differ from the reference. The candidate uses Cisco-IOS-XR-shellutil-oper
+  paths focusing on process CPU and memory nodes and system memory summary, which
+  are relevant but not identical to the reference's use of Cisco-IOS-XR-procfs-oper
+  and Cisco-IOS-XR-wdsysmon-fd-oper paths. The sample-interval is 10000ms vs. 30000ms
+  in the reference, which is acceptable. Naming and ordering differences are acceptable.
+  Overall, the config is valid and relevant but not fully aligned with the reference
+  sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 975de2f3f9bbd41f
+trace_id: tr-3923e5dc43d33c180660e1174020766a
+valid: true

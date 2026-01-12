@@ -1,0 +1,18 @@
+assessment_id: a-ed61ec60908741f993dfae238510cb43
+assessment_name: expected_response
+create_time: '2026-01-12T18:07:34.465Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group PTP-OPER\n  sensor-path Cisco-IOS-XR-ptp-oper:ptp/summary\n
+    \ sensor-path Cisco-IOS-XR-ptp-oper:ptp/nodes/node/summary\n  sensor-path Cisco-IOS-XR-ptp-oper:ptp/nodes/node/packet-counters\n
+    !\n subscription SUB-PTP\n  sensor-group-id PTP-OPER sample-interval 30000\n  destination-group-id
+    DG-PTP\n !\n destination-group DG-PTP\n  address-family ipv4 192.0.2.117 port
+    57500\n   encoding self-describing-gpb\n   protocol grpc no-tls\n  !\n !\n!"
+last_update_time: '2026-01-12T18:07:34.465Z'
+metadata:
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: c1c05063adb4829d
+trace_id: tr-a96715fdeefc8955058c30b94f55716e
+valid: true

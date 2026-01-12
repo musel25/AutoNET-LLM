@@ -1,0 +1,21 @@
+assessment_id: a-e1e471acaee941d5a8a4839ee46c8c0f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:22.744Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:57:22.744Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047159999999999997'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP (192.0.2.128) and port (57500)
+  and gRPC transport, but it incorrectly enables TLS instead of no TLS as requested.
+  The encoding is json instead of self-describing-gpb. The sensor-paths partially
+  match optics info but lack the required emphasis on thresholds and lane data. Sample
+  interval is 10000 ms (10 seconds) instead of 120000 ms (2 minutes). Overall, key
+  hard requirements are not met, and sensor-paths are incomplete for alarms.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5d19912ced00eb3c
+trace_id: tr-f3c9a5b0ba00fb5dc5e8161ec76138d5
+valid: true

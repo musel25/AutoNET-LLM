@@ -1,0 +1,14 @@
+artifact_uri: file:///home/pesim/uni/3sem/iscf/AutoNET-LLM/notebooks/mlruns/440272004736491373/06e9254b9bae47f0903c994702595503/artifacts
+end_time: 1768244251513
+entry_point_name: ''
+experiment_id: '440272004736491373'
+lifecycle_stage: active
+run_id: 06e9254b9bae47f0903c994702595503
+run_name: base|cisco-iosxr-telemetry-model_8B|t=0.0|4bit=False
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1768243806063
+status: 3
+tags: []
+user_id: pesim

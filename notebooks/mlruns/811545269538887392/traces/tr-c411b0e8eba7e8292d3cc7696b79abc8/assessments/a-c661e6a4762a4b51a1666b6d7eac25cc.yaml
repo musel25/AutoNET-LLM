@@ -1,0 +1,19 @@
+assessment_id: a-c661e6a4762a4b51a1666b6d7eac25cc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:56.230Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T20:08:56.230Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004052'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config uses sensor-paths unrelated to MPLS LSD operational
+  data, instead referencing BFD and traffic collector paths. Although IP, port, transport,
+  and encoding match the requirements, the sensor-paths do not correspond to the expected
+  MPLS LSD clients, interfaces, and label-range data, which is a hard requirement.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a8c33930e585b7be
+trace_id: tr-c411b0e8eba7e8292d3cc7696b79abc8
+valid: true

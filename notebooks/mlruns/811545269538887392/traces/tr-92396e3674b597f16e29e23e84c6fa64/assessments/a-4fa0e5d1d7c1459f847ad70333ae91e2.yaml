@@ -1,0 +1,21 @@
+assessment_id: a-4fa0e5d1d7c1459f847ad70333ae91e2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:59.034Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:30:59.034Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.013459999999999998'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: 'The candidate config does not match the hard requirements: it uses an
+  incorrect source-host IP (192.0.2.119 is correct but the sensor-path is invalid
+  and excessively repeated), the sensor-paths are unrelated and incorrect, and the
+  encoding and protocol details are missing or incorrect. The config is essentially
+  unusable for the requested telemetry model-driven configuration for SR-TE / XTC
+  operational monitoring.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b0ca38185a0b9160
+trace_id: tr-92396e3674b597f16e29e23e84c6fa64
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-3a38f8faedb14fd99d5c9ff096eb567c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:51.356Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:42:51.356Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004364'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, and includes the required sensor paths related to frequency synchronization
+  operational data. However, it uses a different format and naming conventions compared
+  to the reference, and the encoding is 'gpb' instead of 'self-describing-gpb'. The
+  sensor paths are correct but lack the full module prefix as in the reference. Overall,
+  it meets the hard requirements but differs in style and some details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 90de58ff82d0779c
+trace_id: tr-9537d77e6a616d9ec3672e55f6f1586d
+valid: true

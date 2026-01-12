@@ -1,0 +1,21 @@
+assessment_id: a-83b087b8f13d400987493678ee2f0073
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:33.186Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:38:33.186Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00043'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding, which meets the hard requirements. However, the sensor-paths are unrelated
+  to IP SLA operational monitoring; they reference ethernet statistics instead of
+  IP SLA operations, latest results, and summary statistics as requested. The naming
+  and ordering differences are acceptable, but the sensor-paths are clearly incorrect,
+  leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f338a001f3b89ccf
+trace_id: tr-f3e0e586bac3c4b105fb0d8d522b0e63
+valid: true

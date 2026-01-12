@@ -1,0 +1,25 @@
+assessment_id: a-be422966a0ca42af80df2d26a0d784ed
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:25.350Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:18:25.350Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005388'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: 'The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.128),
+  port (57500), and encoding (self-describing-gpb). The sample interval is set to
+  120000 ms (2 minutes) as requested. However, the sensor-paths differ from the reference:
+  the candidate uses generic paths optics/transceiver/state, thresholds, and lane-data,
+  while the reference uses more specific Cisco IOS XR model paths with full YANG model
+  prefixes. The candidate''s sensor paths are related but less specific and may not
+  fully capture the detailed optics and alarming data as requested. Naming differences
+  and ordering are acceptable. Overall, the config meets the hard requirements but
+  the sensor-paths are not fully aligned with the expectations, so a moderate score
+  is given.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bc2b2ac94dce6b21
+trace_id: tr-f3f5b473c574fd4b190b6f51e4f6dd2a
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-15821fddf08a451aad94a1958ba6ec4c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:47.124Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:47.124Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005492'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config uses the correct IP (192.0.2.136), port (57500), and
+  transport (grpc no TLS), and sets sample interval to 30000 ms as requested. However,
+  the sensor paths used (telemetry/oper/telemetry/active-subscriptions, etc.) do not
+  match the expected IOS XR model-driven paths (Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/subscriptions,
+  etc.). Also, the encoding is 'proto' instead of the expected 'self-describing-gpb'.
+  The candidate config structure is different and does not define destination-group
+  or subscription blocks as expected. Due to these mismatches in sensor paths and
+  encoding, the score is low despite correct transport and addressing.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 55a22590df12b51a
+trace_id: tr-e40d97a926ab0ddd2bd5f057b0e5ec73
+valid: true

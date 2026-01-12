@@ -1,0 +1,23 @@
+assessment_id: a-9ce1b9729cd84933a6f81fa4fa486dbb
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:54.981Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T20:08:54.981Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005059999999999999'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.136, port 57500,
+  and self-describing-gpb encoding as required. The sample interval is 30000 ms (30
+  seconds), matching the request. However, the sensor-paths differ significantly from
+  the expected ones; the candidate uses more granular paths under telemetry/MDT, while
+  the expectation uses broader paths under Cisco-IOS-XR-telemetry-model-driven-oper.
+  The sensor-group and destination-group names differ but that is acceptable. Overall,
+  the config meets hard requirements but sensor-paths are not closely aligned with
+  the reference, so partial credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 694bab4c81f7763f
+trace_id: tr-aa74f773f252645f461aaa2939ed2197
+valid: true

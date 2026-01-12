@@ -1,0 +1,22 @@
+assessment_id: a-246814ee67f24e288290b6e2224c6e93
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:30.559Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:07:30.559Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000486'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses the specified IP (192.0.2.132), port
+  (57500), transport protocol (grpc no tls), and encoding (self-describing-gpb). Sensor
+  paths mostly match the PTP operational data requested, though some names differ
+  slightly (e.g., 'port-state' vs 'ports', 'foreign-master' vs 'foreign-masters',
+  and an extra 'best-master' path). Naming and ordering differences are acceptable.
+  Sample interval is correctly set to 30000 ms (30 seconds). Overall, the config meets
+  the hard requirements with minor acceptable deviations in sensor-path naming.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d8a582219866eabc
+trace_id: tr-9804317e101732d7c1450accab7b23c2
+valid: true

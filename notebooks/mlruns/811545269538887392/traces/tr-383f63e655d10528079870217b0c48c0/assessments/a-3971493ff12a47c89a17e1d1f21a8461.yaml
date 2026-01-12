@@ -1,0 +1,19 @@
+assessment_id: a-3971493ff12a47c89a17e1d1f21a8461
+assessment_name: expected_response
+create_time: '2026-01-12T18:04:45.214Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group MPLS-TE-OPER\n sensor-path Cisco-IOS-XR-mpls-te-oper:mpls-te/tunnels\n
+    sensor-path Cisco-IOS-XR-mpls-te-oper:mpls-te/tunnel-statistics\n sensor-path
+    Cisco-IOS-XR-mpls-te-oper:mpls-te/summary\n !\n destination-group DG-MPLS-TE\n
+    address-family ipv4\n destination 192.0.2.122\n port 57500\n encoding self-describing-gpb\n
+    protocol grpc no-tls\n !\n subscription SUB-MPLS-TE\n sensor-group-id MPLS-TE-OPER
+    sample-interval 60000\n destination-group-id DG-MPLS-TE\n !\n!"
+last_update_time: '2026-01-12T18:04:45.214Z'
+metadata:
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: ec826e045febb11b
+trace_id: tr-383f63e655d10528079870217b0c48c0
+valid: true

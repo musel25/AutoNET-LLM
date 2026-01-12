@@ -1,0 +1,20 @@
+assessment_id: a-1cf8b84c0ac344f49f62d969c1feda7d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:51.132Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:51.132Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006196'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is unrelated to the user request. It streams BGP and
+  NCS4K interface data, not NCS4K frequency synchronization operational data as requested.
+  The sensor-paths do not match the expected frequency synchronization paths. The
+  destination IP, port, and protocol are incorrect in format and placement. Overall,
+  the candidate config fails to meet the hard requirements and is not acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0b2a838450171d90
+trace_id: tr-1ed2e514baf8fa9840ebdbdce0bcfe94
+valid: true

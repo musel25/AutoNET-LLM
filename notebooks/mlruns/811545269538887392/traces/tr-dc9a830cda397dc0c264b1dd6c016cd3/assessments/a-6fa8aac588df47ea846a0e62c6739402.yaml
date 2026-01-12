@@ -1,0 +1,24 @@
+assessment_id: a-6fa8aac588df47ea846a0e62c6739402
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:26:03.117Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:26:03.117Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005252'
+  mlflow.assessment.sourceRunId: e41af719a0d24784b6bf3c80a5f6109a
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sensor-paths focus on CPU and memory utilization for processes
+  and summary, which aligns with the user request. However, the sensor-paths differ
+  from the reference, which uses different operational models (procfs and wdsysmon)
+  and broader system monitoring paths. The candidate's sensor-paths are relevant but
+  not the same as the reference, indicating partial alignment. Overall, the candidate
+  meets the core requirements but diverges in sensor-path selection, warranting a
+  moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0cf159137015a7e5
+trace_id: tr-dc9a830cda397dc0c264b1dd6c016cd3
+valid: true

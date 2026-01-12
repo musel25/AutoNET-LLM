@@ -1,0 +1,20 @@
+assessment_id: a-825b91d2a94542a1b311c85d5a14abda
+assessment_name: expected_response
+create_time: '2026-01-12T20:11:58.435Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group OPTICS-ALARMING\n sensor-path Cisco-IOS-XR-controller-optics-oper:optics-oper/optics-ports/optics-port/optics-info\n
+    sensor-path Cisco-IOS-XR-controller-optics-oper:optics-oper/optics-ports/optics-port/optics-info/lanes\n
+    sensor-path Cisco-IOS-XR-controller-optics-oper:optics-oper/optics-ports/optics-port/optics-info/thresholds\n
+    !\n destination-group DG-OPTICS2\n address-family ipv4\n destination 192.0.2.128\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-OPTICS2\n sensor-group-id OPTICS-ALARMING sample-interval 120000\n destination-group-id
+    DG-OPTICS2\n !\n!"
+last_update_time: '2026-01-12T20:11:58.435Z'
+metadata:
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 6e55d296e9738ce8
+trace_id: tr-a8b82302e67472d682ef86064c325327
+valid: true

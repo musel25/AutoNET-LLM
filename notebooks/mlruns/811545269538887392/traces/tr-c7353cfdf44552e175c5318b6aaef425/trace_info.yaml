@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create a single Cisco IOS XR 7.0.1 telemetry configuration
+  that streams BOTH (1) interface generic counters and data-rate and (2) BGP neighbor/session
+  operational views to the SAME collector. Use gRPC with no TLS. Collector is 192.0.2.127:57500.
+  Use 30s sampling for interfaces and 15s sampling for BGP."}'
+request_time: '2026-01-12T18:45:41.818Z'
+response_preview: '"```iosxr\ntelemetry model-driven\n destination-group COLLECTOR-GROUP\n  address-family
+  ipv4 192.0.2.127 57500\n  protocol grpc no-tls\n !\n subscription INTERFACE-COUNTERS\n  sensor-path
+  Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters\n  sensor-path
+  Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/data-rate\n  sample-interval
+  30000\n  destination-id COLLECTOR-GROUP\n !\n subscription BGP-OPER\n  sensor-path
+  Cisco-IOS-XR-bgp-oper:bgp/instances/instance/instance-active/neighbors/neighbor\n  sample-interval
+  15000\n  destination-id COLLECTOR-GROUP\n !\n!\n```"'
+state: OK
+trace_id: tr-c7353cfdf44552e175c5318b6aaef425
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

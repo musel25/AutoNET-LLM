@@ -1,0 +1,21 @@
+assessment_id: a-5c34071303a3467f95b78e989a0b3583
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:37.581Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:33:37.581Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000454'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, and includes relevant sensor-paths for NTP peer status and associations. The
+  sensor-paths match the expected ones except the candidate omits 'associations-detail',
+  which is a minor omission. The encoding is correct as self-describing-gpb. Naming
+  and ordering differ but are acceptable. Overall, the config meets the hard requirements
+  with a slight penalty for missing one sensor-path.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 361c15b8cd77b55d
+trace_id: tr-43fe785849a32aa050762d84e776705a
+valid: true

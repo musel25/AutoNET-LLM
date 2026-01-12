@@ -1,0 +1,24 @@
+assessment_id: a-84833c42f8b44aaab9600417d48d4a3d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:48.798Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:00:48.798Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006448'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.128),
+  and port (57500). The sample interval is set to 120 seconds (2 minutes), matching
+  the request. Encoding is self-describing-gpb as expected. Sensor paths focus on
+  optics ports, extended alarms, lane data, and optics lanes, which aligns well with
+  the emphasis on thresholds and lane data for alarms, though the exact sensor paths
+  differ slightly from the reference (which includes thresholds explicitly). The candidate
+  includes a filter with relevant paths, enhancing focus on alarms and lane data.
+  Minor differences in sensor-path naming and grouping are acceptable. Overall, the
+  candidate meets the hard requirements and captures the intent effectively.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 342ab7f6a6908524
+trace_id: tr-74615eccc1386596ae3a92656fe4b168
+valid: true

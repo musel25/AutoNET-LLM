@@ -1,0 +1,22 @@
+assessment_id: a-0832670100e74a6d8eead04f9cc37440
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:33.766Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:07:33.766Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004588'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses gRPC no TLS to the specified IPv4 address
+  and port with the correct encoding, meeting the hard requirements. However, it incorrectly
+  sets the address-family to ipv4 while the user requested IPv6 Neighbor Discovery
+  monitoring, and the sensor-path is a single generic path rather than the detailed
+  multiple sensor-paths specified in the expectation. The sample-interval is different
+  but that is acceptable. Overall, the config partially meets the requirements but
+  lacks the detailed sensor-paths and correct address-family.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3badc12763bde8ee
+trace_id: tr-74a30cb43cd2c0c1fc4b3a0ab0864521
+valid: true

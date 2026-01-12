@@ -1,0 +1,22 @@
+assessment_id: a-7f1232b148ae4c748fe746102f92a7f4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:47.893Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:43:47.893Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006624'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses incorrect sensor-paths unrelated to ARP operational
+  state and ARP-GMP VRF info, which is the core user request. The IP and port are
+  correct, and the protocol grpc no-tls is used as required. However, the sensor-paths
+  are from a different context (BGP-related), and the destination-group and subscription
+  naming do not match the expected ARP context. The ordering and sample-interval are
+  acceptable, but the main telemetry data monitored is incorrect, leading to a low
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 231eac5e63dce1e3
+trace_id: tr-ecf5aabe4870934deb1a4c07a4bde2ee
+valid: true

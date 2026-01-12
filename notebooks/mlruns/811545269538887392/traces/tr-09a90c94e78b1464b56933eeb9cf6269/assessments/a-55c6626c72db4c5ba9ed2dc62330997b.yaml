@@ -1,0 +1,25 @@
+assessment_id: a-55c6626c72db4c5ba9ed2dc62330997b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:19.982Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:45:19.982Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006544'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses the specified IP (192.0.2.127), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. It defines two sensor groups for interfaces and BGP, and two
+  subscriptions with the correct sample intervals (30s for interfaces, 15s for BGP).
+  However, the sensor-paths used are from a different model (Cisco-IOS-XR-manageability-perfmgmt-cfg)
+  and do not match the expected operational model sensor-paths for interface generic
+  counters/data-rate and BGP neighbor/session views. The sensor-paths are related
+  to performance management but not the requested operational views, which is a partial
+  mismatch. Also, the destination-group name differs but that is acceptable. Overall,
+  the config is functional but does not fully meet the expected sensor-path requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 81e3040b305f467a
+trace_id: tr-09a90c94e78b1464b56933eeb9cf6269
+valid: true

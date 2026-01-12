@@ -1,0 +1,22 @@
+assessment_id: a-6bc61176f7e24815a9a48582d401aa70
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:01.918Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:06:01.918Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006812'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: 'The candidate config uses incorrect sensor-paths that do not match the
+  expected ones for MPLS TE operational monitoring; it includes paths like p2mp tunnels
+  and signalling counters which are unrelated. The destination-group syntax is incorrect:
+  ''address-family ipv4 192.0.2.122 port 57500'' is invalid, missing separate ''destination''
+  and ''port'' lines. The protocol line is correct as ''protocol grpc no-tls''. Sample
+  interval and subscription naming are acceptable. Overall, the config fails hard
+  requirements on sensor-paths and destination-group syntax, resulting in a low score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 76eea97d1e08e2d6
+trace_id: tr-1a990484d53431075e45b378e3001b44
+valid: true

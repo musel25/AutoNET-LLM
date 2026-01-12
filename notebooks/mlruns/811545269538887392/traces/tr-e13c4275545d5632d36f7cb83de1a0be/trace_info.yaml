@@ -1,0 +1,20 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor LLDP operational state (neighbors + interface LLDP status + counters).
+  Use gRPC with no TLS. Telemetry collector is 192.0.2.120 on port 57500. Choose relevant
+  sensor-paths and use a 30s sample interval."}'
+request_time: '2026-01-12T18:13:45.986Z'
+response_preview: '"telemetry-model-driven {\n  sensor-groups {\n    sensor-group
+  LLDP-STATE {\n      sensor-paths {\n        sensor-path {\n          path \"lldp-snoop-data/ethernet-controller-names/ethernet-controller-name\";\n        }\n        sensor-path
+  {\n          path \"lldp-snoop-data/ethernet-controller-names/ethernet-controller-name/neighbors\";\n        }\n        sensor-path
+  {\n          path \"lldp-snoop-data/ethernet-controller-names/ethernet-controller-name/counters\";\n        }\n      }\n    }\n  }\n  destinations
+  {\n    destination GRPC-DEST {\n      address 192.0.2.120;\n      port 57500;\n      protocol
+  grpc;\n      no-tls;\n    }\n  }\n  subscriptions {\n    subscription LLDP-SUBSCRIPTION
+  {\n      sensor-profile LLDP-STATE;\n      destination GRPC-DEST;\n      sample-interval
+  30000;\n    }\n  }\n}"'
+state: OK
+trace_id: tr-e13c4275545d5632d36f7cb83de1a0be
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

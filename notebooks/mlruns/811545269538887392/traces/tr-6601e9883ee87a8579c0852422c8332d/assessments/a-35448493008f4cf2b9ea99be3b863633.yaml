@@ -1,0 +1,22 @@
+assessment_id: a-35448493008f4cf2b9ea99be3b863633
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:23.581Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:18:23.581Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00044759999999999993'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.124, port 57500,
+  and a 2-minute sample interval, meeting the hard requirements. However, the sensor
+  paths differ significantly from the expected ones, referencing different operational
+  models and entities that are not clearly related to the requested platform inventory
+  and hardware state. The sensor-group and destination-group names differ but that
+  is acceptable. Due to the unrelated sensor paths, the score is low despite correct
+  transport and addressing.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: fab6f82677d166ca
+trace_id: tr-6601e9883ee87a8579c0852422c8332d
+valid: true

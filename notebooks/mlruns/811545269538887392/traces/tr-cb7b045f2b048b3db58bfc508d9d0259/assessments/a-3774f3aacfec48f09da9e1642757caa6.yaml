@@ -1,0 +1,24 @@
+assessment_id: a-3774f3aacfec48f09da9e1642757caa6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:04.879Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:48:04.879Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005192'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config uses the correct IP (192.0.2.115), port (57500), and
+  gRPC protocol with TLS disabled, matching the hard requirements. It includes relevant
+  sensor-paths for NTP peer status and associations, though it splits them into multiple
+  sensor-groups rather than a single sensor-group as in the expectation. The candidate
+  also includes additional sensor-groups (NtpPeerDetailInfo and NtpPeerSummaryInfo)
+  which are related but not explicitly requested. The candidate lacks explicit 'model-driven'
+  keyword and sample-interval settings, and the naming and structure differ from the
+  expectation. Overall, the core telemetry data and transport are correct, but the
+  configuration structure and some details differ.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 48d12d63bb9219d1
+trace_id: tr-cb7b045f2b048b3db58bfc508d9d0259
+valid: true

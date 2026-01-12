@@ -1,0 +1,23 @@
+assessment_id: a-f7b622d6432245fcaf9244d82301d22a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:47.517Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:23:47.517Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005047999999999999'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.116),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths are generic and do not match the detailed and specific
+  sensor-paths in the expectation, which include neighbor-summary, neighbor-interfaces,
+  and interfaces under the Cisco-IOS-XR-ipv6-nd-oper model. The candidate's sensor-paths
+  are less specific and may not fully capture the requested operational monitoring
+  data. Naming and ordering differences are acceptable, but the sensor-paths are somewhat
+  unrelated to the expected detailed paths, leading to a moderate penalty.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: faa67254a6cb1c10
+trace_id: tr-4cfde008a035fcc7b7acf0bb4c15cbe6
+valid: true

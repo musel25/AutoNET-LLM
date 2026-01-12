@@ -1,0 +1,24 @@
+assessment_id: a-cc73092d243a445e8e60bdc9dc749938
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:43.075Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:35:43.075Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005528'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config uses the correct IP (192.0.2.117), port (57500), and
+  transport protocol (grpc no-tls) as required. However, the encoding is grpc instead
+  of the expected self-describing-gpb, which is a hard requirement. The sensor paths
+  in the candidate config are unrelated to the expected PTP operational data paths;
+  they reference different modules and data (platform-ptp and traffic-collector) rather
+  than the specified PTP global summary, node summary, and packet counters. The candidate
+  also lacks the sensor-group and destination-group structure expected. Overall, the
+  candidate meets transport and addressing requirements but fails on encoding and
+  sensor-path relevance, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 40084b24edbbfdb6
+trace_id: tr-72d28cd9eaa99b629b625076172f0786
+valid: true

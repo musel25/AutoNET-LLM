@@ -1,0 +1,24 @@
+assessment_id: a-c861d83a562f4645a1751adb8dfabb5d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:03.576Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:21:03.576Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005156'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: 'The candidate config correctly uses gRPC with no TLS, the specified IP
+  address 192.0.2.131, and port 57500. It includes relevant sensor-paths for NTP operational
+  state: clock status, associations, and statistics, matching the user''s request.
+  The sample interval is set to 60 seconds as requested, which is acceptable despite
+  the reference using 60000 ms (equivalent). The candidate uses slightly different
+  syntax and naming conventions but these are acceptable. The only minor issue is
+  the lack of explicit encoding specification (self-describing-gpb) in the candidate
+  config, but this is not a hard requirement. Overall, the candidate meets the hard
+  requirements and is closely aligned with the expectations.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8fa9bb52969012da
+trace_id: tr-063771e21e7bfd89c11b1b07bb07cc82
+valid: true

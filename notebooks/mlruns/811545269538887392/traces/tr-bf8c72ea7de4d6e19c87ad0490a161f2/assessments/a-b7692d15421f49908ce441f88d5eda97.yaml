@@ -1,0 +1,19 @@
+assessment_id: a-b7692d15421f49908ce441f88d5eda97
+assessment_name: expected_response
+create_time: '2026-01-12T18:47:58.364Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group ACL-OPER\n sensor-path Cisco-IOS-XR-acl-oper:acl/active\n
+    sensor-path Cisco-IOS-XR-acl-oper:acl/active/vrfs/vrf\n sensor-path Cisco-IOS-XR-acl-oper:acl/active/interfaces/interface\n
+    !\n destination-group DG-ACL\n address-family ipv4\n destination 192.0.2.114\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-ACL\n sensor-group-id ACL-OPER sample-interval 60000\n destination-group-id
+    DG-ACL\n !\n!"
+last_update_time: '2026-01-12T18:47:58.364Z'
+metadata:
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: bd1f8b5e7f0e5ec1
+trace_id: tr-bf8c72ea7de4d6e19c87ad0490a161f2
+valid: true

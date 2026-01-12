@@ -1,0 +1,22 @@
+assessment_id: a-139904d8840441b7a70d61c50d68841f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:43.949Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:35:43.949Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047079999999999995'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses the IP 192.0.2.119, port 57500, and
+  gRPC no-tls transport as required. However, it lacks the proper telemetry model-driven
+  syntax and does not include the expected sensor-paths related to SR-TE, forwarding,
+  and SRMS operational data. Instead, it uses unrelated EVPN sensor-paths. The sample-interval
+  and heartbeat-interval are present but differ from the expectation, which is acceptable.
+  Overall, the key hard requirements on sensor-paths are not met, resulting in a low
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b1e802f4740ece4b
+trace_id: tr-34c20ba8982a0116a9ef77b55ab3207e
+valid: true

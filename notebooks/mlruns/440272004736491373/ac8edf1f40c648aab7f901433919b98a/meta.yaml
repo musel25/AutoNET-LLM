@@ -1,0 +1,14 @@
+artifact_uri: file:///home/pesim/uni/3sem/iscf/AutoNET-LLM/notebooks/mlruns/440272004736491373/ac8edf1f40c648aab7f901433919b98a/artifacts
+end_time: 1768243432409
+entry_point_name: ''
+experiment_id: '440272004736491373'
+lifecycle_stage: active
+run_id: ac8edf1f40c648aab7f901433919b98a
+run_name: parent_sweep_hf
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1768242568493
+status: 3
+tags: []
+user_id: pesim

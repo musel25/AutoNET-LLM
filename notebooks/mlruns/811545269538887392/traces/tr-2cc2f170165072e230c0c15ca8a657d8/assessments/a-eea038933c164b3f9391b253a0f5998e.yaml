@@ -1,0 +1,22 @@
+assessment_id: a-eea038933c164b3f9391b253a0f5998e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:06.667Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T19:06:06.667Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005304'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config uses incorrect sensor paths related to LLDP instead
+  of LDP, which is the main focus of the request. The IP address, port, and transport
+  method (grpc no-tls) are correct. The sample interval is acceptable. However, the
+  sensor paths are clearly unrelated to LDP neighbors, label bindings, and per-node
+  LDP stats, which is a critical error. The candidate also splits sensor groups differently
+  and uses different naming, which is acceptable, but the sensor paths must be relevant
+  to LDP telemetry as requested.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1afb8cec16a5c28a
+trace_id: tr-2cc2f170165072e230c0c15ca8a657d8
+valid: true

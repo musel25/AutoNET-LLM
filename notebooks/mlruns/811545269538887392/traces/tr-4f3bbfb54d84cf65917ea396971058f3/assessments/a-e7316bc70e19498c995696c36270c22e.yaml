@@ -1,0 +1,20 @@
+assessment_id: a-e7316bc70e19498c995696c36270c22e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:52.279Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:30:52.279Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006263999999999999'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate output is a YANG module defining telemetry configuration
+  schema, not an IOS XR CLI configuration as requested. It does not specify the IP,
+  port, transport (grpc no-tls), or encoding in the required CLI format. Sensor-paths
+  and other required elements are missing or not clearly related. Therefore, it does
+  not meet the hard requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c2b6a37b421cbea8
+trace_id: tr-4f3bbfb54d84cf65917ea396971058f3
+valid: true

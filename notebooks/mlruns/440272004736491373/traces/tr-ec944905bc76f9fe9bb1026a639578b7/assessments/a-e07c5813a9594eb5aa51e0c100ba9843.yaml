@@ -1,0 +1,22 @@
+assessment_id: a-e07c5813a9594eb5aa51e0c100ba9843
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:45.013Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:45.013Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000642'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate configuration does not match the user's request or the expected
+  configuration. It incorrectly includes BGP and filesystem sensor paths unrelated
+  to system resource pressure monitoring. The destination-group and subscription names
+  differ, and the destination-group syntax is incorrect (address-family line includes
+  IP and port, which is invalid). The required sensor paths for CPU utilization, memory
+  utilization, and processes are missing. The transport protocol is correct (grpc
+  no-tls), but the overall configuration is unrelated and incorrect.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1a6606c236ca9d58
+trace_id: tr-ec944905bc76f9fe9bb1026a639578b7
+valid: true

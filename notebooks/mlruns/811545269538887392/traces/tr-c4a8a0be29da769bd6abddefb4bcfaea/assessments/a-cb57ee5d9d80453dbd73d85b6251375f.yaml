@@ -1,0 +1,22 @@
+assessment_id: a-cb57ee5d9d80453dbd73d85b6251375f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:14.399Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:11:14.399Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000482'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.110), and port (57500). It also specifies relevant sensor-paths related
+  to L2VPN xconnect and pseudowire operational state, though the exact sensor-paths
+  differ from the reference. The candidate uses JSON encoding instead of the expected
+  self-describing GPB encoding. The sample interval is 30 seconds instead of 60000
+  ms (60 seconds) in the reference, but this is acceptable. Overall, the core requirements
+  are met, but differences in encoding and sensor-paths reduce the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d944c12b29ae4d37
+trace_id: tr-c4a8a0be29da769bd6abddefb4bcfaea
+valid: true

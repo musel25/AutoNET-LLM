@@ -1,0 +1,23 @@
+assessment_id: a-0c214a6152d4434694d304996a3d9a8f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:25.850Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:25.850Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000572'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config includes a sensor-group with one relevant sensor-path
+  for interface generic counters but misses QoS policy-map stats sensor-paths entirely.
+  It only configures one destination-group with the primary collector's IP and port,
+  but incorrectly uses 'tls' instead of 'no-tls' and lacks the backup collector configuration.
+  Sample intervals are partially correct for interfaces but QoS sampling is missing.
+  Encoding is set to 'json' instead of 'self-describing-gpb' as expected. Overall,
+  critical elements like backup collector, QoS sensor-paths, and correct transport
+  settings are missing or incorrect, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: dad895ab852c80e0
+trace_id: tr-95e6beadde4b0fb4ad9c421cf3986c96
+valid: true

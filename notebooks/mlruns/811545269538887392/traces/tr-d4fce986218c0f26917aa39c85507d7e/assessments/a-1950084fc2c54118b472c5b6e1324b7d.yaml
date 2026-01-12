@@ -1,0 +1,24 @@
+assessment_id: a-1950084fc2c54118b472c5b6e1324b7d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:38.031Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T19:23:38.031Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000564'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config correctly uses the specified IP (192.0.2.111), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), meeting
+  the hard requirements. However, the sensor-paths focus on BGP RIB data rather than
+  the general routing information base (RIB) summary and route counters as requested.
+  The reference uses Cisco-IOS-XR-rib-oper paths which are more appropriate for RIB
+  summary and counters. The candidate's sensor-paths are related but more specific
+  to BGP and may not fully satisfy the user's request for routing information base
+  summary and route counters for IPv4/IPv6. Sample-interval and naming differences
+  are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d035a4674914d2a2
+trace_id: tr-d4fce986218c0f26917aa39c85507d7e
+valid: true

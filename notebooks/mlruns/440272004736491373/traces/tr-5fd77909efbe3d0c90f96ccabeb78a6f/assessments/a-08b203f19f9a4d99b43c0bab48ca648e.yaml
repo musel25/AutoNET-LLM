@@ -1,0 +1,22 @@
+assessment_id: a-08b203f19f9a4d99b43c0bab48ca648e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:19.636Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:36:19.636Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004812'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), and transport protocol (grpc no-tls). It includes sensor-paths related
+  to CPU utilization and memory summary, which are relevant to the request. However,
+  it misses the process-level memory utilization sensor-path and uses a different
+  encoding (gpB instead of self-describing-gpb). The sensor-group and destination-group
+  names differ, but that is acceptable. Overall, the config is mostly correct but
+  incomplete and slightly deviates in encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d767af7531bbfd6a
+trace_id: tr-5fd77909efbe3d0c90f96ccabeb78a6f
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-b272ee91fa6141e28930a395395383d7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:01.227Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T19:03:01.227Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00046399999999999995'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config uses gRPC no-tls and correct IP and port, which matches
+  hard requirements. However, the encoding is 'gpb' instead of 'self-describing-gpb'
+  as expected. The sensor-paths are unrelated to CPU and memory utilization; they
+  monitor traffic and environmental data instead of processes and system monitoring.
+  The source-interface 'gRPC' is not standard or expected. Overall, the config does
+  not meet the key functional requirements for CPU and memory telemetry.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 27a1705d2868a2f1
+trace_id: tr-a8cedd16fce7ae661cabde742b450ba2
+valid: true

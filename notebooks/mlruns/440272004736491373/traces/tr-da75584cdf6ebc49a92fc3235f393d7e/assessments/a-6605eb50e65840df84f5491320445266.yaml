@@ -1,0 +1,24 @@
+assessment_id: a-6605eb50e65840df84f5491320445266
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:05:59.889Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:05:59.889Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007155999999999999'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses the correct IP (192.0.2.114), port (57500), and
+  transport protocol (grpc no-tls) as required. However, the sensor-paths used are
+  from Cisco-IOS-XR-ip-pfilter-oper and relate to access-list sequence numbers, which
+  is not aligned with the expected Cisco-IOS-XR-acl-oper sensor-paths for ACL operational
+  counters including hit counts per ACE and interface bindings. The destination-group
+  and subscription names differ but that is acceptable. The sample-interval is defaulted
+  to 30000ms instead of 60000ms, which is leniently acceptable. Overall, the sensor-paths
+  are related to ACL but not the expected operational counters, so the score is low
+  but not zero.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2966580b7e7da3bd
+trace_id: tr-da75584cdf6ebc49a92fc3235f393d7e
+valid: true

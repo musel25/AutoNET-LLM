@@ -1,0 +1,21 @@
+assessment_id: a-263a141379f04c3abfa6e0d4b485e893
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:20.327Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:45:20.327Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004368'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses the specified IP (192.0.2.134), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The
+  sensor-paths are relevant to IP SLA operational monitoring, though the exact model
+  names differ slightly from the expectation but are clearly related. Sample interval
+  is correctly set to 30000 ms (30 seconds). Minor differences in naming and sensor-path
+  details do not affect the core correctness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 01ab2aaf15cefd4d
+trace_id: tr-93bef4c88a3e30774a22ae85d526169f
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-d65606e725e548658e4d8fa090bc2129
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:49.336Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:13:49.336Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005047999999999999'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: 'The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.122),
+  and port (57500), and sets the sample interval to 60000 ms (60s). Sensor paths mostly
+  match the requested MPLS TE operational data, but differ slightly: ''tunnel-states''
+  vs ''tunnels'', and ''te-summary'' vs ''summary''. These differences are minor but
+  notable. The candidate omits encoding specification, which is present in the expectation
+  (self-describing-gpb). Naming and ordering differences are acceptable. Overall,
+  the config meets the hard requirements but has minor deviations in sensor paths
+  and encoding.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5417cbbef124b612
+trace_id: tr-b39950eba9154abf381729f309a4d81d
+valid: true

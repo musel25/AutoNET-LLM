@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  monitor RSVP-TE operational state: RSVP interfaces, neighbors, and sessions (for
+  signaling health). Use gRPC with no TLS. Telemetry server is 192.0.2.123 port 57500.
+  Sample every 30 seconds."}'
+request_time: '2026-01-12T19:03:01.346Z'
+response_preview: '"telemetry\n  subscription RSVP-TE-Operational-State\n    source-interface
+  default\n    destination-group 192.0.2.123 57500\n    encoding gpb\n    sample-interval
+  30000\n  sensor-group RSVP-TE-Sensors\n    sensor-path Cisco-IOS-XR-ip-rsvp-oper:rsvp/interfaces/interface\n    sensor-path
+  Cisco-IOS-XR-ip-rsvp-oper:rsvp/neighbors/neighbor\n    sensor-path Cisco-IOS-XR-ip-rsvp-oper:rsvp/session-detaileds/session-detailed/compact/session\n  sensor-group
+  RSVP-TE-Standby-Sensors\n    sensor-path Cisco-IOS-XR-ip-rsvp-oper:rsvp-standby/frrs/frr/session\n    sensor-path
+  Cisco-IOS-XR-ip-rsvp-oper:rsvp-standby/rsb-detaileds/rsb-detailed/session\n    sensor-path
+  Cisco-IOS-XR-ip-rsvp-oper:rsvp-standby/rsb-briefs/rsb-brief/session"'
+state: OK
+trace_id: tr-5f60d25ff257d0fa25448b17fe7399a1
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

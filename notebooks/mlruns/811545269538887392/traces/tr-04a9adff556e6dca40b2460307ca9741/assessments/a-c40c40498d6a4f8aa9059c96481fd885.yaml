@@ -1,0 +1,24 @@
+assessment_id: a-c40c40498d6a4f8aa9059c96481fd885
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:21.457Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:21:21.457Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00057'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. However, the sensor-paths used are from 'Cisco-IOS-XR-telemetry-model-driven-oper'
+  and focus on process and summary CPU/memory utilization, which are related but not
+  the exact sensor-paths expected. The reference uses 'Cisco-IOS-XR-procfs-oper' and
+  'Cisco-IOS-XR-wdsysmon-fd-oper' with broader system monitoring paths. The candidate's
+  sensor-paths are somewhat relevant but not fully aligned with the expected model-driven
+  telemetry paths for CPU and memory utilization monitoring. Naming and ordering differences
+  are acceptable, but the sensor-paths differ significantly, warranting a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4be104e52e98ab1d
+trace_id: tr-04a9adff556e6dca40b2460307ca9741
+valid: true

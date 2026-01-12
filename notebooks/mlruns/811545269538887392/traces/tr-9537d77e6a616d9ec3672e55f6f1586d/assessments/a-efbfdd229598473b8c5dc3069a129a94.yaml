@@ -1,0 +1,20 @@
+assessment_id: a-efbfdd229598473b8c5dc3069a129a94
+assessment_name: expected_response
+create_time: '2026-01-12T18:42:51.357Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group FREQSYNC-OPER\n  sensor-path Cisco-IOS-XR-ncs4k-freqsync-oper:frequency-synchronization/summary\n
+    \ sensor-path Cisco-IOS-XR-ncs4k-freqsync-oper:frequency-synchronization/nodes/node/ssm-summary\n
+    \ sensor-path Cisco-IOS-XR-ncs4k-freqsync-oper:frequency-synchronization/interface-datas/interface-data\n
+    !\n subscription SUB-FREQSYNC\n  sensor-group-id FREQSYNC-OPER sample-interval
+    60000\n  destination-group-id DG-FREQSYNC\n !\n destination-group DG-FREQSYNC\n
+    \ address-family ipv4 192.0.2.118 port 57500\n   encoding self-describing-gpb\n
+    \  protocol grpc no-tls\n  !\n !\n!"
+last_update_time: '2026-01-12T18:42:51.357Z'
+metadata:
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 90de58ff82d0779c
+trace_id: tr-9537d77e6a616d9ec3672e55f6f1586d
+valid: true

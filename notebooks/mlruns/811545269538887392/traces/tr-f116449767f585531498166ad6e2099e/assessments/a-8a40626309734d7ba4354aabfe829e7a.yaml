@@ -1,0 +1,23 @@
+assessment_id: a-8a40626309734d7ba4354aabfe829e7a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:50.533Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:00:50.533Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000534'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.133, port 57500,
+  and self-describing-gpb encoding as required. Sample interval is 60000 ms (60 seconds)
+  as requested. Sensor-paths cover Ethernet CFM operational data but differ in hierarchy
+  and specificity from the reference; candidate uses global domains and local-meps,
+  while reference uses nodes/node/maintenance-domains, meps, and statistics. The candidate
+  includes an extra sensor-path (cfm/global) which is broad but related. Naming and
+  ordering differ but are acceptable. Overall, the config meets hard requirements
+  but sensor-paths are not exactly aligned, so partial credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 055bda14e577c7aa
+trace_id: tr-f116449767f585531498166ad6e2099e
+valid: true

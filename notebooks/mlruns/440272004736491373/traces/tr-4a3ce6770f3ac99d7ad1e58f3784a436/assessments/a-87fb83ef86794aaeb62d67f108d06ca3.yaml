@@ -1,0 +1,24 @@
+assessment_id: a-87fb83ef86794aaeb62d67f108d06ca3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:26.927Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:36:26.927Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005876'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate config correctly uses the specified IP (192.0.2.133), port
+  (57500), and transport protocol (grpc no-tls). The sample interval is set to 60000
+  ms (60 seconds) as requested. However, the sensor paths differ significantly from
+  the expected ones; the candidate includes unrelated or incorrect sensor paths (e.g.,
+  cmd-pfi/commands, ethernet-cfm-collaborators) instead of the required maintenance
+  domains, MEP database/status, and CFM counters/statistics paths. The encoding used
+  is gpb instead of the expected self-describing-gpb, which is a minor deviation but
+  notable. Overall, the config meets the hard requirements but the sensor paths are
+  not aligned with the request, leading to a partial score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: def5283f4b07b0d2
+trace_id: tr-4a3ce6770f3ac99d7ad1e58f3784a436
+valid: true

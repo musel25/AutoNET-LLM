@@ -1,0 +1,23 @@
+assessment_id: a-1df845a88c3e4d0aa6f5672fe7f9cdbc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:20.866Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:11:20.866Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004896'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC with no TLS, and the IP address
+  and port match the requirements. However, the sensor-paths are different and not
+  clearly aligned with the expected Cisco-IOS-XR-mpls-lsd-oper paths; the candidate
+  uses generic /mpls-lsd paths rather than the fully qualified sensor paths. Also,
+  the encoding is 'grpc' instead of 'self-describing-gpb' as expected. The candidate
+  includes additional interface and label-range details not requested. Overall, the
+  hard requirements on IP, port, and transport are met, but the sensor-paths and encoding
+  differ significantly, leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: e1dbeef1e76b4875
+trace_id: tr-4ea4941651224b41af06eae907b1820c
+valid: true

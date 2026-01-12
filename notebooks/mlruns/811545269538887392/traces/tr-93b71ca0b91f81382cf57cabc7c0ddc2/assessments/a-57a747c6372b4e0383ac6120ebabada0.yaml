@@ -1,0 +1,19 @@
+assessment_id: a-57a747c6372b4e0383ac6120ebabada0
+assessment_name: expected_response
+create_time: '2026-01-12T20:08:49.095Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group QOS-OPER\n sensor-path Cisco-IOS-XR-qos-ma-oper:qos/nodes/node/policy-map\n
+    sensor-path Cisco-IOS-XR-qos-ma-oper:qos/nodes/node/interfaces/interface\n sensor-path
+    Cisco-IOS-XR-qos-ma-oper:qos/nodes/node/class-map\n !\n destination-group DG-QOS\n
+    address-family ipv4\n destination 192.0.2.113\n port 57500\n encoding self-describing-gpb\n
+    protocol grpc no-tls\n !\n subscription SUB-QOS\n sensor-group-id QOS-OPER sample-interval
+    30000\n destination-group-id DG-QOS\n !\n!"
+last_update_time: '2026-01-12T20:08:49.095Z'
+metadata:
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 0b5ff9f498fe6f2f
+trace_id: tr-93b71ca0b91f81382cf57cabc7c0ddc2
+valid: true

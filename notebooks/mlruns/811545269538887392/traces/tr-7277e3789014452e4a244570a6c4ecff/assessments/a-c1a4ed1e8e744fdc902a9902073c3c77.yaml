@@ -1,0 +1,22 @@
+assessment_id: a-c1a4ed1e8e744fdc902a9902073c3c77
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:13.217Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:34:13.217Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004068'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port with the correct encoding. It includes relevant RSVP sensor-paths, though the
+  exact sensor-paths differ from the reference, missing explicit ISSU status path
+  and full module prefixes. The sensor-group and destination-group names differ but
+  that is acceptable. Sample-interval is different but leniently accepted. Overall,
+  the config is mostly correct but lacks some specific sensor-path details from the
+  reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c1fcdf3c562bcd08
+trace_id: tr-7277e3789014452e4a244570a6c4ecff
+valid: true

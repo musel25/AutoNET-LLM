@@ -1,0 +1,23 @@
+assessment_id: a-0996127cca744dd085a3d6ba63f208e7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:43.909Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:43.909Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005564'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.126), port
+  (57500), and gRPC with no TLS, and sets the sample interval to 60000 ms (60 seconds).
+  However, the sensor paths do not match the expected ones for ISIS deep operational
+  monitoring. The candidate uses paths under nsr-status/isis-nsr-infra (adjacency,
+  te, spf, summary), which are not the expected sensor paths (neighbors, interfaces,
+  statistics). Also, the encoding is 'proto' instead of 'self-describing-gpb' as expected.
+  The candidate config is partially correct on transport and addressing but fails
+  to meet the key requirement of correct sensor paths and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7a1bb50fc8382559
+trace_id: tr-2f966502bdf4ebee17cc3d4708eb6e7b
+valid: true

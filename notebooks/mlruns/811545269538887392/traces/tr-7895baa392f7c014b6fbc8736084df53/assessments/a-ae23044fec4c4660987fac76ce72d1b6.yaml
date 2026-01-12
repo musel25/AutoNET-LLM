@@ -1,0 +1,19 @@
+assessment_id: a-ae23044fec4c4660987fac76ce72d1b6
+assessment_name: expected_response
+create_time: '2026-01-12T18:47:57.784Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group FIB-OPER\n sensor-path Cisco-IOS-XR-fib-common-oper:fib/nodes/node/protocols\n
+    sensor-path Cisco-IOS-XR-fib-common-oper:fib/nodes/node/summary\n sensor-path
+    Cisco-IOS-XR-fib-common-oper:fib/nodes/node/statistics\n !\n destination-group
+    DG-FIB\n address-family ipv4\n destination 192.0.2.112\n port 57500\n encoding
+    self-describing-gpb\n protocol grpc no-tls\n !\n subscription SUB-FIB\n sensor-group-id
+    FIB-OPER sample-interval 60000\n destination-group-id DG-FIB\n !\n!"
+last_update_time: '2026-01-12T18:47:57.784Z'
+metadata:
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: aef6fef9b4174095
+trace_id: tr-7895baa392f7c014b6fbc8736084df53
+valid: true

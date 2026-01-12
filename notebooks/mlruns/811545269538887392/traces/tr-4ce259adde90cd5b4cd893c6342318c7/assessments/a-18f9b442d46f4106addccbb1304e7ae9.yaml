@@ -1,0 +1,25 @@
+assessment_id: a-18f9b442d46f4106addccbb1304e7ae9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:54.802Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:30:54.802Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007723999999999999'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly sets the collector IP (192.0.2.110), port
+  (57500), and uses gRPC with no TLS as requested. It defines sensor groups for ARP
+  operational state and statistics, which aligns with the request. However, the sensor
+  paths used (/arp/arp-oper-data and /arp/arp-statistics) are generic and do not match
+  the more specific and relevant Cisco IOS XR sensor paths in the expectation (e.g.,
+  Cisco-IOS-XR-ipv4-arp-oper:arp/nodes/node/arp-stats, arp-status-info, and arp-gmp/vrf-infos/vrf-info).
+  The candidate's sensor paths are somewhat related but less precise and may not fully
+  capture the ARP-GMP VRF info as requested. Naming and ordering differences are acceptable.
+  Overall, the config meets the hard requirements but lacks the detailed sensor paths
+  expected, resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8c35fd09fc8a9ffc
+trace_id: tr-4ce259adde90cd5b4cd893c6342318c7
+valid: true

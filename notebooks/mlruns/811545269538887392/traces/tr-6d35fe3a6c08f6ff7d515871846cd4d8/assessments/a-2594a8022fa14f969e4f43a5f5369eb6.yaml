@@ -1,0 +1,24 @@
+assessment_id: a-2594a8022fa14f969e4f43a5f5369eb6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:49.546Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:13:49.546Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005124'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.123),
+  and port (57500), and sets the sample interval to 30000 ms as requested. The sensor
+  paths are related to RSVP operational data but use a different module prefix (Cisco-IOS-XR-ip-rsvp-oper
+  vs Cisco-IOS-XR-mpls-rsvp-oper). The encoding is encode-kvgpb instead of the expected
+  self-describing-gpb. The candidate config uses a direct subscription model-driven
+  subscription with sensor-paths, while the expectation uses sensor-groups and destination-groups,
+  but this is acceptable as the user did not specify naming or grouping requirements.
+  Overall, the key hard requirements are met, but some differences in encoding and
+  sensor module naming reduce the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1fcd353f2ec0d351
+trace_id: tr-6d35fe3a6c08f6ff7d515871846cd4d8
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-3e3911fbf43b477e86b98edeae16cff7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:02.769Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:06:02.769Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006912'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses gRPC no-tls and the correct IP and port, which
+  meets hard requirements. However, it incorrectly formats the destination-group section
+  (combining address-family, IP, and port in one line), which is not IOS XR syntax.
+  The sample-interval is 10000 ms (10 seconds) instead of the requested 120000 ms
+  (2 minutes). Sensor paths are related to optics but do not include the required
+  lane and threshold paths explicitly. Sensor-group and subscription names differ
+  but that is acceptable. Overall, the config partially meets requirements but has
+  significant syntax and completeness issues.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5ae4589142e0e9f6
+trace_id: tr-8e9f4b1c88a904764fff7980a0937479
+valid: true

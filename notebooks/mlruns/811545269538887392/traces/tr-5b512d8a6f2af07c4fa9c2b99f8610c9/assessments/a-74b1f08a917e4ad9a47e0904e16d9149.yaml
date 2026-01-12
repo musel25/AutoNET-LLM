@@ -1,0 +1,20 @@
+assessment_id: a-74b1f08a917e4ad9a47e0904e16d9149
+assessment_name: expected_response
+create_time: '2026-01-12T19:21:28.734Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group BGP-L3VPN-OPER\n sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/vrfs/vrf\n
+    sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/vrfs/vrf/neighbors\n
+    sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/vrfs/vrf/afs/af\n
+    !\n destination-group DG-BGP-L3VPN\n address-family ipv4\n destination 192.0.2.137\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-BGP-L3VPN\n sensor-group-id BGP-L3VPN-OPER sample-interval 60000\n destination-group-id
+    DG-BGP-L3VPN\n !\n!"
+last_update_time: '2026-01-12T19:21:28.734Z'
+metadata:
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: ebc350a4e420ab6d
+trace_id: tr-5b512d8a6f2af07c4fa9c2b99f8610c9
+valid: true

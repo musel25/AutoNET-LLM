@@ -1,0 +1,22 @@
+assessment_id: a-de89aad94be64e23af298531e91dd694
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:23.381Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:36:23.381Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005384'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate config uses the correct IP (192.0.2.128), port (57500), and
+  transport protocol (grpc no-tls) as requested. However, it uses a different sensor-group
+  name and sensor-paths that do not include lane data or thresholds, which are critical
+  for alarms. The sample interval is 300000ms (5 minutes) instead of the requested
+  120000ms (2 minutes). Encoding is gpb instead of self-describing-gpb. Overall, the
+  config partially meets the hard requirements but misses key sensor-paths and sample
+  interval, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f229890cb786222f
+trace_id: tr-7cfb58ea574a48c68d82d68016b17cbd
+valid: true

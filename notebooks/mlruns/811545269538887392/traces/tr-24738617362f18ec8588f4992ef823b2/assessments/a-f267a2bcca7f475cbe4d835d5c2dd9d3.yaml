@@ -1,0 +1,23 @@
+assessment_id: a-f267a2bcca7f475cbe4d835d5c2dd9d3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:08.013Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:34:08.013Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00046639999999999995'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: 'The candidate config correctly uses gRPC no-tls, IP 192.0.2.124, port
+  57500, and encoding self-describing-gpb, meeting the hard requirements. The sample
+  interval is 120000 ms (2 minutes), which matches the request. However, the sensor-paths
+  differ: candidate uses ''inventory-fru-entity'' and ''inventory-fru-oper-status''
+  while the expectation uses more specific Cisco IOS XR model paths related to platform
+  inventory and hardware state. The candidate''s sensor-paths are related but less
+  specific and do not fully match the expected model-driven paths, so partial credit
+  is given.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c08b145518f0d52a
+trace_id: tr-24738617362f18ec8588f4992ef823b2
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-80b0534f3d804ceaa77998c6ffd4bae4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:08.464Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:06:08.464Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00066'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate configuration is completely unrelated to the user request.
+  The user asked for ARP operational state and statistics telemetry configuration,
+  but the candidate config is for BGP telemetry. The IP, port, transport, and encoding
+  are correct, but the sensor-paths are unrelated and do not match the expected ARP
+  sensor-paths. The destination-group and subscription names also do not match the
+  expected ones, but that is less critical. Overall, the candidate fails to meet the
+  core requirement of monitoring ARP telemetry.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: adf8d6420dc339ac
+trace_id: tr-257952e8a2ae603312b05337537dc516
+valid: true

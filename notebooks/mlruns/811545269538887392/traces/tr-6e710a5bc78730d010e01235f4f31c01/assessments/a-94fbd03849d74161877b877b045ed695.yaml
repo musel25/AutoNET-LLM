@@ -1,0 +1,23 @@
+assessment_id: a-94fbd03849d74161877b877b045ed695
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:24.527Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:45:24.527Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048039999999999997'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses the specified IP (192.0.2.117), port
+  (57500), and transport protocol (grpc no-tls) with the correct encoding (self-describing-gpb).
+  However, the sensor-paths are not aligned with the expected model-driven telemetry
+  paths for PTP operational data; they are generic and lack the Cisco IOS XR specific
+  module prefixes and correct hierarchy. The sensor-group and destination-group names
+  differ but that is acceptable. The sample-interval is present but not critical.
+  Overall, the key hard requirements are met except for the sensor-paths, which are
+  only loosely related, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a9c33e37277ceea4
+trace_id: tr-6e710a5bc78730d010e01235f4f31c01
+valid: true

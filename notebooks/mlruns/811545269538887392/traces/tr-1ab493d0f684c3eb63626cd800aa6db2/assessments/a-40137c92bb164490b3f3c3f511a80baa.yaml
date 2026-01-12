@@ -1,0 +1,23 @@
+assessment_id: a-40137c92bb164490b3f3c3f511a80baa
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:58.304Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T20:11:58.304Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005152'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses the specified IP (192.0.2.131), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). Sensor-paths
+  mostly match the expected ones, covering clock status and associations. However,
+  the candidate omits the 'statistics' sensor-path under 'ntp/nodes/node/statistics'
+  and uses 'ntp' instead of 'ntp/nodes/node/statistics' for statistics, which is less
+  precise. Naming differences (sensor-group, destination-group, subscription) and
+  ordering are acceptable. Sample interval matches the requested 60 seconds (60000
+  ms). Overall, the config is very close but slightly incomplete on sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3c2e4c2d41ab866a
+trace_id: tr-1ab493d0f684c3eb63626cd800aa6db2
+valid: true

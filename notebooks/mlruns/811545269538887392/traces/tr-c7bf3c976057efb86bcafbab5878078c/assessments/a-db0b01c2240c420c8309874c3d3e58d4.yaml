@@ -1,0 +1,24 @@
+assessment_id: a-db0b01c2240c420c8309874c3d3e58d4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:36.159Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:38:36.159Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000654'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses the specified IP (192.0.2.137), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). It includes
+  relevant sensor-paths for BGP VPNv4/VPNv6 operational views, including per-VRF neighbors
+  and AFI/SAFI details, matching the user's request. The sample-interval is set to
+  60000 ms (60 seconds), as requested. However, the candidate uses multiple sensor-groups
+  and sensor-paths that are more granular and do not use the exact Cisco IOS XR model
+  prefixes as in the expectation, which is acceptable but slightly different. The
+  naming and ordering differ but are not penalized. Overall, the configuration meets
+  the hard requirements and is relevant to the request, so a high score is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9d24cbfdda4d14d1
+trace_id: tr-c7bf3c976057efb86bcafbab5878078c
+valid: true

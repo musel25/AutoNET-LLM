@@ -1,0 +1,19 @@
+assessment_id: a-7907f4acfa09401b95f4c03d5bfb2414
+assessment_name: expected_response
+create_time: '2026-01-12T18:38:27.990Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group RIB-OPER\n sensor-path Cisco-IOS-XR-rib-oper:rib/vrfs/vrf/afi-safi/ipv4-unicast\n
+    sensor-path Cisco-IOS-XR-rib-oper:rib/vrfs/vrf/afi-safi/ipv6-unicast\n sensor-path
+    Cisco-IOS-XR-rib-oper:rib/summary\n !\n destination-group DG-RIB\n address-family
+    ipv4\n destination 192.0.2.111\n port 57500\n encoding self-describing-gpb\n protocol
+    grpc no-tls\n !\n subscription SUB-RIB\n sensor-group-id RIB-OPER sample-interval
+    60000\n destination-group-id DG-RIB\n !\n!"
+last_update_time: '2026-01-12T18:38:27.990Z'
+metadata:
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 8cef20ca879849a0
+trace_id: tr-f9903a3b064a0ca2d2924071a914ff3f
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-708b01d86a32444098c2b59dc19a4047
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:32.675Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:33:32.675Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048479999999999997'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.126),
+  and port (57500). Encoding is self-describing-gpb as expected. Sensor paths are
+  related to ISIS operational data but differ in module names and specific paths compared
+  to the reference; however, they cover adjacencies, interfaces, and summary statistics
+  as requested. Sample interval is 60000 ms (60 seconds), matching the request. Minor
+  differences in sensor-path namespaces and naming conventions are acceptable. Overall,
+  the config meets the hard requirements and is functionally aligned with the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1807204ba11dc2d3
+trace_id: tr-ff63ff2bdfca6c8d7c172744563e72c1
+valid: true

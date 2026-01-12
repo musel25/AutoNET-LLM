@@ -1,0 +1,22 @@
+assessment_id: a-85ff45355d3f47c8ad78c2124d97e624
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:34.493Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:23:34.493Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00045239999999999994'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.114),
+  and port (57500). It includes relevant sensor-paths related to ACL operational counters
+  (hit counts per ACE and interface bindings). However, the encoding differs (encode-kvgpb
+  vs expected self-describing-gpb), and the structure/naming of sensor-groups and
+  subscriptions differ from the reference. Sample-interval is different but leniently
+  accepted. Overall, the core requirements are met but some deviations in encoding
+  and naming reduce the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b8269016f80b8095
+trace_id: tr-94fd925f59a23e7676b41234ca9b8317
+valid: true

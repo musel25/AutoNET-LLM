@@ -1,0 +1,20 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven config
+  to stream IPv4 ACL and prefix-list operational data (counters/entries and OOR details).
+  Use gRPC no TLS to 192.0.2.111:57500. Pick relevant sensor-paths."}'
+request_time: '2026-01-12T18:45:47.229Z'
+response_preview: '"```iosxr\ntelemetry model-driven\n destination-group IPv4_ACL_PrefixList_Dest\n  address
+  ipv4 192.0.2.111 57500\n  encoding self-describing-gpb\n  transport grpc no-tls\n
+  !\n sensor-group IPv4_ACL_PrefixList_SG\n  sensor-path Cisco-IOS-XR-ipv4-acl-oper:acl/ipv4/acl-sets/acl-set\n  sensor-path
+  Cisco-IOS-XR-ipv4-acl-oper:acl/ipv4/acl-sets/acl-set/entries\n  sensor-path Cisco-IOS-XR-ipv4-acl-oper:acl/ipv4/acl-sets/acl-set/entries/entry/counters\n  sensor-path
+  Cisco-IOS-XR-ipv4-acl-oper:acl/ipv4/acl-sets/acl-set/entries/entry/oor\n  sensor-path
+  Cisco-IOS-XR-ipv4-acl-oper:acl/ipv4/acl-sets/acl-set/oor\n  sensor-path Cisco-IOS-XR-ipv4-acl-oper:prefixes/ipv4/prefix-list-sets/prefix-list-set\n  sensor-path
+  Cisco-IOS-XR-ipv4-acl-oper:prefixes/ipv4/prefix-list-sets/prefix-list-set/entries\n  sensor-path
+  Cisco-IOS-XR-ipv4-acl-oper:prefixes/ipv4/prefix-list-sets/prefix-list-set/entries/entry/counters\n  sensor-path
+  Cisco-IOS-XR-ipv4-acl-oper:prefixes/ipv4/prefix-list-sets/prefix-list-set/oor\n...'
+state: OK
+trace_id: tr-84cff6638eff05860d5ab77f0f3bcf5a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

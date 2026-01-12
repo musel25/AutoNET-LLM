@@ -1,0 +1,19 @@
+assessment_id: a-58db2c8cc59940df8c5ee5b7a17a2c19
+assessment_name: expected_response
+create_time: '2026-01-12T20:08:54.535Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group SYSLOG-OPER\n sensor-path Cisco-IOS-XR-infra-syslog-oper:syslog/status\n
+    sensor-path Cisco-IOS-XR-infra-syslog-oper:syslog/logging\n sensor-path Cisco-IOS-XR-infra-syslog-oper:syslog/statistics\n
+    !\n destination-group DG-SYSLOG\n address-family ipv4\n destination 192.0.2.135\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-SYSLOG\n sensor-group-id SYSLOG-OPER sample-interval 120000\n destination-group-id
+    DG-SYSLOG\n !\n!"
+last_update_time: '2026-01-12T20:08:54.535Z'
+metadata:
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 91e1d89e89b8ce22
+trace_id: tr-e343134cab6d0f839d05e2a41ca630d2
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-79a50b99436d4b37a4cfad7224b9569e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:24.567Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:24.567Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00043039999999999994'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses incorrect sensor paths unrelated to IP SLA operational
+  monitoring; it includes IPv4 ICMP and ACL paths instead of IP SLA operations, latest
+  results, and statistics. The transport protocol is grpc with TLS enabled, not grpc
+  no-tls as requested. The encoding is gpb instead of self-describing-gpb. The IP
+  and port are correct, and the sample interval is acceptable. Overall, the config
+  does not meet the hard requirements for sensor paths, transport, and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c01c7c18dc76ee56
+trace_id: tr-1fb68a9d70e4c3ceb2d40b448a7ea5dc
+valid: true

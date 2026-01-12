@@ -1,0 +1,24 @@
+assessment_id: a-570765f865f74484ab379fe053e7e597
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:04.865Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:03:04.865Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005388'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses the IP 192.0.2.123 and port 57500,
+  and the sample interval of 30000 ms matches the request. It uses gpb encoding but
+  does not specify 'self-describing-gpb' as in the expectation, and the transport
+  protocol 'grpc no-tls' is missing explicit mention. Sensor paths are related to
+  RSVP but differ in module names and paths from the expectation, which uses Cisco-IOS-XR-mpls-rsvp-oper,
+  while candidate uses Cisco-IOS-XR-ip-rsvp-oper. The candidate includes additional
+  standby sensor groups not requested. Overall, the core requirements are met but
+  with deviations in sensor paths, encoding detail, and protocol specification, resulting
+  in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a0b3e4bcf535dbc2
+trace_id: tr-5f60d25ff257d0fa25448b17fe7399a1
+valid: true

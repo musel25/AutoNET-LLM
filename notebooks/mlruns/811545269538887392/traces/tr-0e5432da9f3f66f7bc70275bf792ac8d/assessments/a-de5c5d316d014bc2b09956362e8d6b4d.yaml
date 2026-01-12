@@ -1,0 +1,19 @@
+assessment_id: a-de5c5d316d014bc2b09956362e8d6b4d
+assessment_name: expected_response
+create_time: '2026-01-12T18:30:51.855Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group NTP-OPER\n sensor-path Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status\n
+    sensor-path Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/associations\n sensor-path
+    Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/statistics\n !\n destination-group DG-NTP\n
+    address-family ipv4\n destination 192.0.2.131\n port 57500\n encoding self-describing-gpb\n
+    protocol grpc no-tls\n !\n subscription SUB-NTP\n sensor-group-id NTP-OPER sample-interval
+    60000\n destination-group-id DG-NTP\n !\n!"
+last_update_time: '2026-01-12T18:30:51.855Z'
+metadata:
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 6e31308fbf998d32
+trace_id: tr-0e5432da9f3f66f7bc70275bf792ac8d
+valid: true

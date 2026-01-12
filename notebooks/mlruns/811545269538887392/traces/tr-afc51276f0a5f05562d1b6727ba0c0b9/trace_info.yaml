@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "I need Cisco IOS XR 7.0.1 model-driven telemetry config
+  for NTP operational health (peer status + associations). Use gRPC no TLS to collector
+  192.0.2.115:57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T20:08:55.169Z'
+response_preview: '"telemetry model-driven\n sensor-group NTP-PEER-STATUS\n  sensor-path
+  Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/clock-period\n  sensor-path Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/frac\n  sensor-path
+  Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/int\n  sensor-path Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/is-auth-enabled\n  sensor-path
+  Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/is-ntp-enabled\n  sensor-path Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/is-updated\n  sensor-path
+  Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/last-update\n  sensor-path Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/loop-filter-state\n  sensor-path
+  Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/poll-interval\n  sensor-path Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/sys-dispersion\n  sensor-path
+  Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/sys-leap\n  sensor-path Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status/sys-offset\n  sensor-path
+  Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/...'
+state: OK
+trace_id: tr-afc51276f0a5f05562d1b6727ba0c0b9
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

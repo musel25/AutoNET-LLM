@@ -1,0 +1,21 @@
+assessment_id: a-7805132fd22f4fdaac59700b7d2ad46a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:34.251Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:23:34.251Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00041319999999999996'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.119),
+  and port (57500). It includes CPU and memory sensor-paths, but the sensor-paths
+  differ from the expected ones and do not include process monitoring. The encoding
+  is missing (expected self-describing-gpb). Naming and sample-interval differences
+  are acceptable. Overall, it partially meets the requirements but misses some key
+  sensor-paths and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d429c6cd1e056af8
+trace_id: tr-ffec0551048ddd124117169b79c69b23
+valid: true

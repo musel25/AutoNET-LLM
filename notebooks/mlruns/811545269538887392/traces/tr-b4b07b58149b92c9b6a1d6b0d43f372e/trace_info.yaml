@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "I need Cisco IOS XR 7.0.1 model-driven telemetry config
+  for NTP operational health (peer status + associations). Use gRPC no TLS to collector
+  192.0.2.115:57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:07:31.717Z'
+response_preview: '"telemetry-model-driven {\n  sensor-groups {\n    sensor-group
+  sensor-group-1 {\n      sensor-paths {\n        sensor-path {\n          path \"ntp/peer-status\";\n        }\n        sensor-path
+  {\n          path \"ntp/associations\";\n        }\n      }\n    }\n  }\n  destinations
+  {\n    destination destination-1 {\n      address {\n        ip-address 192.0.2.115;\n        port
+  57500;\n      }\n      protocol grpc;\n      no-tls;\n    }\n  }\n  subscriptions
+  {\n    subscription subscription-1 {\n      sensor-profile sensor-group-1;\n      destination
+  destination-1;\n      sample-interval 10000;  // 10 seconds sample interval, adjust
+  as needed\n    }\n  }\n}"'
+state: OK
+trace_id: tr-b4b07b58149b92c9b6a1d6b0d43f372e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

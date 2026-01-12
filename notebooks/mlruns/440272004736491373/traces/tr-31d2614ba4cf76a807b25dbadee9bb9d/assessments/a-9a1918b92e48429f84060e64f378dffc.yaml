@@ -1,0 +1,19 @@
+assessment_id: a-9a1918b92e48429f84060e64f378dffc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:11.312Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:15:11.312Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00041119999999999997'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate configuration is for ISIS statistics, not IP SLA operational
+  monitoring as requested. The IP address, port, and transport protocol match, but
+  the sensor paths are unrelated to IP SLA. The encoding is gpb instead of self-describing-gpb
+  as expected. Overall, the configuration does not meet the user's request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4e7aa380166bd509
+trace_id: tr-31d2614ba4cf76a807b25dbadee9bb9d
+valid: true

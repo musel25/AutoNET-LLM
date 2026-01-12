@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  monitor LDP at higher fidelity: LDP neighbors, label bindings, and per-node LDP
+  stats. Use gRPC with no TLS. Collector 192.0.2.125 on port 57500. Sample every 60
+  seconds."}'
+request_time: '2026-01-12T18:07:25.942Z'
+response_preview: '"telemetry-model-driven 100\n sensor-group LDP-Group\n  sensor-path
+  Cisco-IOS-XR-infra-rcmd-oper:ldp/sessions/session\n  sensor-path Cisco-IOS-XR-infra-rcmd-oper:ldp/label-bindings\n  sensor-path
+  Cisco-IOS-XR-infra-rcmd-oper:ldp/node-statistics\n !\n subscription LDP-Sub\n  sensor-group-id
+  100\n  sample-interval 60000\n !\n destination-group DG1\n  address-family ipv4
+  192.0.2.125 57500\n  transport-method grpc no-tls\n !\n profile P1\n  destination-group
+  DG1\n !\n telemetry-model-driven destination-profile P1\n telemetry-model-driven
+  subscription LDP-Sub profile P1 sensor-group LDP-Group sample-interval 60000\n!"'
+state: OK
+trace_id: tr-68a3353e40453418d8a4a3617f481e1a
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

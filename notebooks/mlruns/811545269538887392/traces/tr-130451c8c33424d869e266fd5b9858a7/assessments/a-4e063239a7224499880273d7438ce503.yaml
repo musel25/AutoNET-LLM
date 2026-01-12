@@ -1,0 +1,24 @@
+assessment_id: a-4e063239a7224499880273d7438ce503
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:47.337Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:30:47.337Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006735999999999999'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly specifies the server IP (192.0.2.114), port
+  (57500), and uses gRPC with no TLS, meeting the hard requirements. However, it uses
+  a custom YANG module and generic sensor-paths (/telemetry/acl/counters) rather than
+  the expected Cisco IOS XR operational sensor-paths (Cisco-IOS-XR-acl-oper:acl/active
+  and related). The encoding is not explicitly stated as self-describing-gpb as in
+  the expectation. The candidate config lacks the detailed sensor-paths for ACL operational
+  counters and interface bindings as requested, which is a significant deviation from
+  the reference. Therefore, while transport and connection details are correct, the
+  sensor-paths and encoding do not match the expectations, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 50ea7eb157fcfc42
+trace_id: tr-130451c8c33424d869e266fd5b9858a7
+valid: true

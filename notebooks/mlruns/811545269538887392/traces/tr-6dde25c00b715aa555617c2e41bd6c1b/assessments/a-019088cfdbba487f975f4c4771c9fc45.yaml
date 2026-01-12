@@ -1,0 +1,26 @@
+assessment_id: a-019088cfdbba487f975f4c4771c9fc45
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:46.505Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:30:46.505Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005476000000000001'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses the specified IP (192.0.2.113), port
+  (57500), and transport protocol (grpc no-tls), fulfilling the hard requirements.
+  It enables telemetry model-driven and defines sensor-paths related to QoS policy-map
+  statistics, including drops, packets, and bytes counters, which are relevant to
+  the user's request. However, the sensor-paths differ from the reference, which uses
+  Cisco-IOS-XR-qos-ma-oper namespace and broader paths including policy-map, interfaces,
+  and class-map nodes, while the candidate uses a more detailed and nested path structure.
+  The candidate also lacks explicit encoding configuration (self-describing-gpb) and
+  subscription/destination-group constructs present in the reference. Overall, the
+  candidate meets the core requirements but misses some structural and naming conventions
+  expected in the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a0e74a8f9a7b04fd
+trace_id: tr-6dde25c00b715aa555617c2e41bd6c1b
+valid: true

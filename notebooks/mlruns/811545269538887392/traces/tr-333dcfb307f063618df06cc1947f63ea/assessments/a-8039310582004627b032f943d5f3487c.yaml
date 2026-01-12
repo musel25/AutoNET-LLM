@@ -1,0 +1,25 @@
+assessment_id: a-8039310582004627b032f943d5f3487c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:37.633Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:23:37.633Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005683999999999999'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses the specified IP (192.0.2.125), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). It includes
+  sensor paths related to LDP neighbors, label bindings, and node stats, but the sensor
+  paths use a different model namespace (Cisco-IOS-XR-infra-rcmd-oper) instead of
+  the expected Cisco-IOS-XR-mpls-ldp-oper and have a different path structure. This
+  indicates a mismatch in the telemetry data targeted, which is a significant deviation
+  from the expectation. Naming and ordering differences are acceptable, and the sample
+  interval matches the requested 60 seconds. Overall, the config meets the hard requirements
+  but the sensor paths are not aligned with the expected LDP telemetry data model,
+  resulting in a moderate penalty.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ecd12e22e06bc7b9
+trace_id: tr-333dcfb307f063618df06cc1947f63ea
+valid: true

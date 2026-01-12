@@ -1,0 +1,21 @@
+assessment_id: a-a09b51456d674e54ad97184b3cbffc63
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:44.474Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:43:44.474Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006299999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses incorrect sensor paths unrelated to MPLS TE operational
+  monitoring; it references BGP and P2MP tunnels instead of MPLS TE tunnel states,
+  statistics, and summary. The destination-group and subscription names differ but
+  that is acceptable. The IP, port, transport (grpc no-tls), and encoding are correct.
+  Sample interval is correct. Overall, the config fails to meet the core requirement
+  of correct sensor paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4033e650eea828ad
+trace_id: tr-bdb1cb697f9fafff3f49cfb263275d1f
+valid: true

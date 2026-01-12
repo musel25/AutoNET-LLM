@@ -1,0 +1,24 @@
+assessment_id: a-705e91974b4347ebbae8adadc59a5ac9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:08.987Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:21:08.987Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006083999999999999'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC with no TLS, and the collector
+  IP and port match the user request. However, the sensor paths in the candidate config
+  are different from the expected ones; the candidate uses '/ptp:ptp/ptp:global-oper-data'
+  etc., while the expectation uses 'Cisco-IOS-XR-ptp-oper:ptp/summary' and similar
+  paths. The candidate's sensor paths are related to PTP operational data but do not
+  match the expected YANG model paths exactly. The sample interval is 60 seconds in
+  the candidate versus 30000 ms (30 seconds) in the expectation, but this is not penalized.
+  Overall, the candidate meets the hard requirements but the sensor paths are not
+  fully aligned with the reference, so the score is moderate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f442aa4b6036dafd
+trace_id: tr-25be94d2e79f37373062c32a440f6304
+valid: true

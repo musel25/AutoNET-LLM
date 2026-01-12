@@ -1,0 +1,23 @@
+assessment_id: a-e19ef00ea1434878be88de220d3c2217
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:36.684Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:23:36.684Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004976'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  192.0.2.122, and port 57500, and sets the sample interval to 60000 ms (60s). The
+  sensor paths mostly match the requested MPLS TE operational data, though the candidate
+  uses more specific paths (tunnel/state, tunnel/statistics) rather than the broader
+  'tunnels' and 'tunnel-statistics' paths in the expectation. The naming of groups
+  and subscriptions differs but is acceptable. Overall, the config meets the hard
+  requirements and is functionally correct, with minor differences in sensor-path
+  granularity and naming.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c78196817142c52a
+trace_id: tr-d8feb0a2259952739e767f201c698c72
+valid: true

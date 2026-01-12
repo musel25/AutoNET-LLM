@@ -1,0 +1,21 @@
+assessment_id: a-470bbe167d424e58979c3e60363f969e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:05.873Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:15:05.873Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00046199999999999995'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate config uses the correct IP, port, and transport (grpc no-tls),
+  but the sensor-paths are unrelated to LACP/EtherChannel operational monitoring;
+  they reference l2vpn instead. Also, encoding is gpb instead of self-describing-gpb
+  as expected. The config structure is incomplete and missing key elements like destination
+  and subscription details. Overall, it fails to meet the core requirement of relevant
+  sensor-paths and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 24ff3fdc84fe2acd
+trace_id: tr-6021998a3725a171940ff01153fba14c
+valid: true

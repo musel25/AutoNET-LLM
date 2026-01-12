@@ -1,0 +1,23 @@
+assessment_id: a-0d53663b561e42ac88d4ca2f0382a316
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:37.103Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:33:37.103Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006044'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.137),
+  and port (57500). Encoding is self-describing-gpb as expected. Sensor-paths are
+  relevant to BGP VPNv4/v6 operational views per VRF, neighbors, and AFI/SAFI summary,
+  matching the intent. However, the candidate uses UDP under destination-group which
+  is incorrect for gRPC. Also, sample-interval is 60 seconds (candidate) vs 60000
+  ms (reference), but this is acceptable as lenient. Naming differences and ordering
+  are acceptable. Overall, the config is mostly correct but the UDP line is a clear
+  error, so score is reduced.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 64f3b67c86f6aeeb
+trace_id: tr-e10dea9a7f4bee98a65eba54f1d4075e
+valid: true

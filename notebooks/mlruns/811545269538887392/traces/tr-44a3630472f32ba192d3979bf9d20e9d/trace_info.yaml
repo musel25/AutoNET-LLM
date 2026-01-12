@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  monitor syslog operational state: logging status/config summary plus recent message
+  counters. Use gRPC with no TLS. Server 192.0.2.135 port 57500. Choose relevant sensor-paths
+  and sample every 2 minutes."}'
+request_time: '2026-01-12T19:26:04.361Z'
+response_preview: '"telemetry model-driven\n sensor-group SYSLOG-STATE\n  sensor-path
+  Cisco-IOS-XR-infra-syslog-oper:syslog/summary\n  sensor-path Cisco-IOS-XR-infra-syslog-oper:syslog/message-counters\n
+  !\n destination-group DG-GRPC\n  address-family ipv4\n   destination 192.0.2.135\n    port
+  57500\n    encoding self-describing-gpb\n    protocol grpc no-tls\n !\n subscription
+  SUB-SYSLOG-STATE\n  sensor-group-id SYSLOG-STATE sample-interval 120000\n  destination-group-id
+  DG-GRPC\n !"'
+state: OK
+trace_id: tr-44a3630472f32ba192d3979bf9d20e9d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

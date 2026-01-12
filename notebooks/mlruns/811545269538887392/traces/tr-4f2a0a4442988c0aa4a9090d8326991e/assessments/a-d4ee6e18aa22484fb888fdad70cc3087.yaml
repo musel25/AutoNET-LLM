@@ -1,0 +1,23 @@
+assessment_id: a-d4ee6e18aa22484fb888fdad70cc3087
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:05.703Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:21:05.703Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005863999999999999'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC with no TLS, the specified IP
+  192.0.2.110, and port 57500, meeting the hard requirements. It includes sensor-paths
+  related to ARP operational state and ARP-GMP VRF info, which are relevant. However,
+  the sensor-paths differ from the reference, which uses Cisco-IOS-XR-ipv4-arp-oper
+  paths, while the candidate uses arp-oper paths that may not be standard or expected.
+  Also, the candidate config lacks explicit encoding specification and subscription/destination-group
+  structure present in the reference. Overall, the candidate partially meets the requirements
+  but misses some key details and standard sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 120acf3e9b0ff208
+trace_id: tr-4f2a0a4442988c0aa4a9090d8326991e
+valid: true

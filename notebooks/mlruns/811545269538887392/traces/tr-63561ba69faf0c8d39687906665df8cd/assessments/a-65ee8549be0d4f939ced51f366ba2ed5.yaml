@@ -1,0 +1,22 @@
+assessment_id: a-65ee8549be0d4f939ced51f366ba2ed5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:14.587Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:06:14.587Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004364'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC no TLS to collector 192.0.2.115:57500
+  with self-describing-gpb encoding, matching the hard requirements. Sensor-paths
+  are relevant to NTP operational health, including peer status and associations,
+  though it includes an extra detailed peer info path which is acceptable. Naming
+  and ordering differ but are not penalized. Sample-interval and destination-group
+  are missing but not explicitly required. Overall, the config meets the core requirements
+  with minor deviations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3abfc511f90e6a23
+trace_id: tr-63561ba69faf0c8d39687906665df8cd
+valid: true

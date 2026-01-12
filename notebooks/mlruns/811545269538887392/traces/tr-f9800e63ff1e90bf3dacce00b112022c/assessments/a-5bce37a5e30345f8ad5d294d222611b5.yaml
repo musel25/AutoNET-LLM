@@ -1,0 +1,23 @@
+assessment_id: a-5bce37a5e30345f8ad5d294d222611b5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:40.685Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:23:40.685Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005336'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding as required. However, the sensor-paths are from a different model (Cisco-IOS-XR-telemetry-model-driven-oper:lldp-snoop-data)
+  rather than the expected Cisco-IOS-XR-ethernet-lldp-oper model paths for neighbors,
+  interfaces, and statistics. The sensor-paths do relate to LLDP operational data
+  but are not the expected or standard ones for LLDP neighbors, interface status,
+  and counters. The sample interval is correctly set to 30000 ms (30s). Overall, the
+  config meets transport and destination requirements but uses less appropriate sensor-paths,
+  leading to a partial score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5c52a0439a81e302
+trace_id: tr-f9800e63ff1e90bf3dacce00b112022c
+valid: true

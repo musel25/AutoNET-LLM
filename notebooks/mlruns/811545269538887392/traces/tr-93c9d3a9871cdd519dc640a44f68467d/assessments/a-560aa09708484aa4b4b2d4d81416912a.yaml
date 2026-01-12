@@ -1,0 +1,24 @@
+assessment_id: a-560aa09708484aa4b4b2d4d81416912a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:31.873Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:38:31.873Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006972'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct server
+  IP (192.0.2.124), and port (57500), and the encoding self-describing-gpb, meeting
+  the hard requirements. The sample interval is approximately correct (120 seconds
+  vs 120000 ms expected, which is equivalent). However, the sensor-paths differ significantly
+  from the expected ones; the candidate uses detailed FRU info paths under Cisco-IOS-XR-invmgr-oper,
+  while the expectation uses broader platform inventory and hardware state paths under
+  Cisco-IOS-XR-plat-chas-invmgr-oper and Cisco-IOS-XR-platforms-ofa-oper. This difference
+  in sensor-paths is notable but not completely unrelated, so a partial penalty is
+  applied. Naming and ordering differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: eada2afed058028a
+trace_id: tr-93c9d3a9871cdd519dc640a44f68467d
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-c46896669b0d47aaa2c35ddfda3895b5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:07.038Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:03:07.038Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005704'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config uses the correct IP (192.0.2.130), port (57500), and
+  transport protocol (grpc no-tls) as requested. However, the sensor-paths are unrelated
+  to OSPFv3 operational state for areas, interfaces, and neighbors; they reference
+  infra-xtc and pce topology nodes instead of the expected Cisco-IOS-XR-ipv6-ospfv3-oper
+  paths. Encoding is JSON instead of the expected self-describing-gpb, but encoding
+  was not a hard requirement. Sample interval is 30 seconds as requested. Overall,
+  the config meets transport and destination requirements but fails on relevant sensor-paths,
+  resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3f86ef50f1445af7
+trace_id: tr-7c41f9897748c042e23cf8fec7c63aad
+valid: true

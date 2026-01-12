@@ -1,0 +1,23 @@
+assessment_id: a-12e8e2ff81964e4f9f5f8d4d6cdd6333
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:57.115Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:30:57.115Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004868'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: 'The candidate config correctly specifies the IP address, port, and transport
+  protocol (gRPC no-tls) as required. However, the sensor paths are not fully accurate:
+  it uses a single path with filters named ''summary'', ''ipv4-virtual-routers'',
+  and ''ipv6-virtual-routers'' instead of separate sensor-path entries for summary,
+  ipv4/virtual-routers, and ipv6/virtual-routers as in the reference. Also, the encoding
+  is not explicitly specified in the candidate config, which is a hard requirement.
+  The sample-interval and naming differences are acceptable. Overall, the config partially
+  meets the requirements but misses key sensor-path details and encoding.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: aa91a69fb76a817f
+trace_id: tr-28eea5d5ea0594ca642992b5875e3095
+valid: true

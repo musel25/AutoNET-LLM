@@ -1,0 +1,24 @@
+assessment_id: a-3aa60a4842ef45f1a0736fd81b9d4ca3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:18.122Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:11:18.122Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005872'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.130), port
+  (57500), and gRPC with no TLS. The sample interval is 30000 ms as requested. However,
+  the sensor-paths differ from the expected ones: candidate uses ''ospfv3/instances/instance/areas/area''
+  and related paths, while the expectation uses ''ospfv3/processes/process/vrfs/vrf/areas''
+  and related paths. The candidate''s sensor-paths are related to OSPFv3 operational
+  state but do not match the expected model hierarchy exactly. Encoding is not explicitly
+  specified in the candidate config, which is a minor omission. Overall, the config
+  is mostly correct but sensor-paths do not fully align with the reference, so partial
+  credit is given.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ae2c53f907a4a408
+trace_id: tr-a27cd0674f2301439db81da64e44329e
+valid: true

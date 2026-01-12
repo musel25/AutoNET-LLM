@@ -1,0 +1,26 @@
+assessment_id: a-5880d3cb45954fa4bf34ec97d02bdc8f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:29.859Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:07:29.859Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005792'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.124), and port (57500), and sets the sample interval to 120 seconds (2
+  minutes), meeting the hard requirements. However, the sensor-paths differ significantly
+  from the expected ones; the candidate uses 'Cisco-IOS-XR-platform-inventory-oper'
+  and 'Cisco-IOS-XR-platform-hardware-oper' paths, while the expectation is for 'Cisco-IOS-XR-plat-chas-invmgr-oper'
+  and 'Cisco-IOS-XR-platforms-ofa-oper' paths. The candidate's sensor-paths are related
+  to platform inventory and hardware state but do not match the expected FRU inventory
+  entities and operational status paths. Also, the candidate config uses a different
+  structure (subscription and sensor-group) compared to the expected destination-group
+  and subscription format. Given the correct transport details but mismatched sensor-paths,
+  a moderate score is appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ff42dec411e5f025
+trace_id: tr-51ff0c9fd481ce8a448d473e3ea59372
+valid: true

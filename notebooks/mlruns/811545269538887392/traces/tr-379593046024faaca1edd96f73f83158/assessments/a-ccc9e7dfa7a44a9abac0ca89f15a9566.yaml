@@ -1,0 +1,23 @@
+assessment_id: a-ccc9e7dfa7a44a9abac0ca89f15a9566
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:52.720Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:13:52.720Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004904'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.134), port
+  (57500), transport (grpc no-tls), and sample interval (30000 ms). However, the encoding
+  is 'encode-kvgpb' instead of the expected 'self-describing-gpb'. The sensor-paths
+  are related to IP SLA operational data but differ in naming and structure from the
+  reference, which uses 'Cisco-IOS-XR-ipsla-oper' and slightly different paths. The
+  candidate's sensor-group and sensor-paths are acceptable but not an exact match.
+  Overall, the config meets the hard requirements but deviates in encoding and sensor-path
+  naming, warranting a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4d30746a5db9a5b4
+trace_id: tr-379593046024faaca1edd96f73f83158
+valid: true

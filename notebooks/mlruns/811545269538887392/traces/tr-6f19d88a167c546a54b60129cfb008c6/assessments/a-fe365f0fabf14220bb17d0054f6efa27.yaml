@@ -1,0 +1,22 @@
+assessment_id: a-fe365f0fabf14220bb17d0054f6efa27
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:12.351Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T20:01:12.351Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004632'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.118, and port
+  57500, and self-describing-gpb encoding, meeting the hard requirements. However,
+  the sensor-paths are from the bundlemgr-cfg model, which is configuration data,
+  not operational data as requested. The reference uses operational models (bundle-information,
+  lacp-oper) which are more relevant for LACP/EtherChannel operational monitoring.
+  The candidate's sensor-paths are related but not the expected operational paths,
+  so partial credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 32a206a10444cd1b
+trace_id: tr-6f19d88a167c546a54b60129cfb008c6
+valid: true

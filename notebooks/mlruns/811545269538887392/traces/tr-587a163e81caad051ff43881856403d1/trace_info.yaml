@@ -1,0 +1,22 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create a single Cisco IOS XR 7.0.1 telemetry configuration
+  that streams BOTH (1) interface generic counters and data-rate and (2) BGP neighbor/session
+  operational views to the SAME collector. Use gRPC with no TLS. Collector is 192.0.2.127:57500.
+  Use 30s sampling for interfaces and 15s sampling for BGP."}'
+request_time: '2026-01-12T19:34:04.807Z'
+response_preview: '"telemetry model-driven\n sensor-group INTERFACE-GENERIC-COUNTERS\n  sensor-path
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/external-interfaces/external-interface/enable\n  sensor-path
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/external-interfaces/external-interface/interface-name\n  sensor-path
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/traffic-collector/summary-oc-aft\n  sensor-path
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/traffic-collector/external-interfaces/external-interface\n  sensor-path
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/traffic-collector/statistics\n  sensor-path
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/traffic-collector/views\n  sensor-path
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/traffic-collector/config\n  sensor-path
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/traffic-collector/external-interfaces/external-interface/interface-name\n  sensor-path
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/traffic-collector/external-interfaces/external-inte...'
+state: OK
+trace_id: tr-587a163e81caad051ff43881856403d1
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

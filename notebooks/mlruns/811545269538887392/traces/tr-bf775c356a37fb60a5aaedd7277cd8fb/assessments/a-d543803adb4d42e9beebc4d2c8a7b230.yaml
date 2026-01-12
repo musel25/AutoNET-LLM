@@ -1,0 +1,20 @@
+assessment_id: a-d543803adb4d42e9beebc4d2c8a7b230
+assessment_name: expected_response
+create_time: '2026-01-12T18:35:39.029Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group MDT-HEALTH\n sensor-path Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/subscriptions\n
+    sensor-path Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/destination-groups\n
+    sensor-path Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/counters\n
+    !\n destination-group DG-MDT\n address-family ipv4\n destination 192.0.2.136\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-MDT\n sensor-group-id MDT-HEALTH sample-interval 30000\n destination-group-id
+    DG-MDT\n !\n!"
+last_update_time: '2026-01-12T18:35:39.029Z'
+metadata:
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 38e9466a7612ceb6
+trace_id: tr-bf775c356a37fb60a5aaedd7277cd8fb
+valid: true

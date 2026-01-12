@@ -1,0 +1,24 @@
+assessment_id: a-e38b0cd23579418882bc703a24424235
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:08.525Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:06:08.525Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007623999999999999'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config correctly uses gRPC no-tls, the correct IP 192.0.2.111,
+  and port 57500, and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths used are from a different YANG module (Cisco-IOS-XR-ip-pfilter-oper)
+  and do not match the expected sensor-paths from Cisco-IOS-XR-ipv4-acl-oper, which
+  are more relevant to the request (IPv4 ACL and prefix-list operational data including
+  OOR details). The sample-interval is defaulted to 30000 ms instead of 60000 ms as
+  in the reference, but this is acceptable. The naming and ordering are acceptable.
+  The sensor-paths are related to ACL but not the exact expected ones, so partial
+  credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5baf759cf25c9a0e
+trace_id: tr-0d63641e38a45f8f4daa29904af47577
+valid: true

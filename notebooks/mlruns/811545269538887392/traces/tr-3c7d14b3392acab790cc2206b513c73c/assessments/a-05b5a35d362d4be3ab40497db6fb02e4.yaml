@@ -1,0 +1,22 @@
+assessment_id: a-05b5a35d362d4be3ab40497db6fb02e4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:04.114Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:34:04.114Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005548'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding as required. However, the sensor-paths are mostly unrelated to multicast
+  PIM/IGMP operational monitoring; many paths relate to MPLS-TE which is irrelevant.
+  The expected config uses specific Cisco IOS XR model sensor-paths for IGMP and PIM
+  active states and interfaces, which are more appropriate. The candidate's sensor-paths
+  for IGMP neighbors and groups are partially relevant but incomplete and mixed with
+  unrelated paths. Naming and sample-interval differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9bf24830d6bc38ad
+trace_id: tr-3c7d14b3392acab790cc2206b513c73c
+valid: true

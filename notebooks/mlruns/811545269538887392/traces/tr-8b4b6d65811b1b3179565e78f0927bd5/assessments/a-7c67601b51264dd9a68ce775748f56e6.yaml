@@ -1,0 +1,22 @@
+assessment_id: a-7c67601b51264dd9a68ce775748f56e6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:43.864Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:04:43.864Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004864'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config uses gRPC with no TLS, correct IP and port, which
+  meets the hard requirements. However, it uses JSON encoding instead of the expected
+  self-describing-gpb encoding. The sensor paths are unrelated to the expected LDP
+  neighbors, label bindings, and per-node stats paths, and the sample interval is
+  60 seconds instead of 60000 milliseconds (though leniency on sample interval is
+  allowed). Overall, the config does not align well with the expected telemetry model
+  and sensor paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 165b9ffaa1120cff
+trace_id: tr-8b4b6d65811b1b3179565e78f0927bd5
+valid: true

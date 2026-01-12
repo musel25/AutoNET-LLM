@@ -1,0 +1,20 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry configuration
+  for CEF/FIB operational monitoring (forwarding entries and statistics). Use gRPC
+  with no TLS. Telemetry server 192.0.2.112 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:23:34.347Z'
+response_preview: '"telemetry model-driven\n sensor-group CEF-FIB-OPERATIONAL\n  sensor-path
+  Cisco-IOS-XR-infra-eth-cfg:ethernet-interface\n  sensor-path Cisco-IOS-XR-infra-eth-cfg:ipv4-address\n  sensor-path
+  Cisco-IOS-XR-infra-eth-cfg:ipv6-address\n  sensor-path Cisco-IOS-XR-infra-eth-cfg:mtu\n  sensor-path
+  Cisco-IOS-XR-infra-eth-cfg:shutdown\n  sensor-path Cisco-IOS-XR-infra-eth-cfg:mac-address\n  sensor-path
+  Cisco-IOS-XR-infra-eth-cfg:encapsulation\n  sensor-path Cisco-IOS-XR-infra-eth-cfg:arp\n  sensor-path
+  Cisco-IOS-XR-infra-eth-cfg:arp-entries\n  sensor-path Cisco-IOS-XR-infra-eth-cfg:arp-entries/arp-entry\n  sensor-path
+  Cisco-IOS-XR-infra-eth-cfg:arp-entries/arp-entry/entry-type\n  sensor-path Cisco-IOS-XR-infra-eth-cfg:arp-entries/arp-entry/mac-address\n  sensor-path
+  Cisco-IOS-XR-infra-eth-cfg:arp-entries/arp-entry/ip-address\n  sensor-path Cisco-IOS-XR-infra-eth-cfg:arp-entries/arp-entry/interface-name\n  sensor-path
+  Cisco-IOS-XR-infra-eth-cfg:arp-entries/arp-entry/age\n  sensor-path Cisco-IO...'
+state: OK
+trace_id: tr-1a594b1d6515a9178279ebd24922e8bd
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

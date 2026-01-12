@@ -1,0 +1,22 @@
+assessment_id: a-dffb6e64140649b38ccb9a5fb45728ad
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:05:59.405Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:05:59.405Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006467999999999999'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses gRPC no-tls and the correct IP and port, but
+  the destination-group and subscription names differ from expectations. The sensor-paths
+  are unrelated to NetFlow/flow monitor operational statistics; they monitor interface
+  statistics and flow-monitor interfaces, which is not aligned with the user's request.
+  The sample-interval is defaulted to 30000 ms, while the expectation uses 60000 ms,
+  but this is less critical. Overall, the key sensor-paths for NetFlow are missing,
+  leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a6657e03847d3d81
+trace_id: tr-ad368d9a6c5d85c2efff41fd726031ee
+valid: true

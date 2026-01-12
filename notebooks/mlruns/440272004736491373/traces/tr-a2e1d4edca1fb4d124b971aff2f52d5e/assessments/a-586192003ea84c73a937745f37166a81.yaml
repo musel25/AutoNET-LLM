@@ -1,0 +1,23 @@
+assessment_id: a-586192003ea84c73a937745f37166a81
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:45.221Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:43:45.221Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000676'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses correct IP, port, encoding, and protocol (grpc
+  no-tls) as required. However, it has multiple syntax errors such as incorrect indentation
+  and missing keywords (e.g., 'destination' keyword missing before IP, 'address-family
+  ipv4' line malformed). Sensor paths are related but differ from expected ones; candidate
+  uses 'adjacencies' and 'statistics-global' instead of 'neighbors', 'interfaces',
+  and 'statistics'. Also, the destination-group and subscription names differ, but
+  that is acceptable. Overall, the config is partially correct but contains significant
+  syntax and sensor-path deviations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: dbea9841077f1feb
+trace_id: tr-a2e1d4edca1fb4d124b971aff2f52d5e
+valid: true

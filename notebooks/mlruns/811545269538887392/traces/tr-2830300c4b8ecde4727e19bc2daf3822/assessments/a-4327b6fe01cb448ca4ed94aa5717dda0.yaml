@@ -1,0 +1,22 @@
+assessment_id: a-4327b6fe01cb448ca4ed94aa5717dda0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:47:56.784Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:47:56.784Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005068'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config uses the correct IP (192.0.2.111), port (57500), transport
+  protocol (grpc no-tls), and encoding (gpb) which is close to self-describing-gpb.
+  However, the sensor-paths are mostly unrelated to the expected RIB summary and route
+  counters; they include L2RIB client details which are irrelevant. The source-address
+  is incorrectly used instead of destination. Overall, the config partially meets
+  transport and connection requirements but fails to provide relevant sensor-paths
+  and correct destination semantics.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6595e5a298bd2af8
+trace_id: tr-2830300c4b8ecde4727e19bc2daf3822
+valid: true

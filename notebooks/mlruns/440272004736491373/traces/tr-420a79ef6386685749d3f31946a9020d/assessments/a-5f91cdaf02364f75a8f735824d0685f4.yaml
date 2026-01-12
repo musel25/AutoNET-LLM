@@ -1,0 +1,20 @@
+assessment_id: a-5f91cdaf02364f75a8f735824d0685f4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:13.098Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:15:13.098Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00044239999999999997'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: 'The candidate config does not match the hard requirements: it uses incorrect
+  sensor-paths unrelated to NCS4K frequency synchronization, uses gpb encoding and
+  protocol instead of grpc no-tls, and lacks the correct transport and encoding settings.
+  The IP and port are correct, but the core telemetry data and transport protocol
+  are incorrect, resulting in a complete mismatch.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f94c61e4ae441db7
+trace_id: tr-420a79ef6386685749d3f31946a9020d
+valid: true

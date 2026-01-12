@@ -1,0 +1,22 @@
+assessment_id: a-c1f00b368bf5461a9e67e1d628ae6210
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:02.950Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:48:02.950Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005068'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config uses the correct IP (192.0.2.125), port (57500), and
+  transport (grpc no-tls) as required. However, the encoding is json instead of the
+  expected self-describing-gpb. The sensor-paths in the candidate config are unrelated
+  to LDP; they reference LLDP and rcmd instead of MPLS LDP neighbors, bindings, and
+  statistics. Sample interval is 60 seconds in candidate vs 60000 ms (60 seconds)
+  in expectation, which is acceptable. Overall, the key telemetry data paths are incorrect
+  and encoding mismatches, leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6ab60b34b461dba0
+trace_id: tr-f9a93f6b183413b52c66a25423492251
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-54146371158b45068aee1bd3c60f29b1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:32.326Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:33:32.326Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004852'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses the specified IP (192.0.2.123), port
+  (57500), transport protocol (grpc no-tls), and sample interval (30000 ms). The sensor
+  paths are related to RSVP telemetry but use a different module name (Cisco-IOS-XR-ip-rsvp-oper
+  vs Cisco-IOS-XR-mpls-rsvp-oper), which is a minor discrepancy but still relevant.
+  Encoding is set to encode-gpb instead of self-describing-gpb, which is acceptable
+  as both are GPB encodings. Naming and ordering differences are acceptable. Overall,
+  the config meets the hard requirements with minor acceptable deviations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 82fed7d333e53f86
+trace_id: tr-765d18b80975334e4ec20b6ad08957e9
+valid: true

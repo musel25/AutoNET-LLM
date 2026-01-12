@@ -1,0 +1,24 @@
+assessment_id: a-c65e7d23b03d4f959461bed5df945d32
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:17.616Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T20:01:17.616Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005876'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses the specified IP (192.0.2.130), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 30000 ms as requested. Sensor-paths are relevant to OSPFv3 operational
+  state (areas, interfaces, neighbors) but differ in exact paths and hierarchy compared
+  to the reference. The candidate uses 'ospfv3/instances/instance/...' while the reference
+  uses 'ospfv3/processes/process/vrfs/vrf/...'. This is a minor discrepancy but still
+  related to OSPFv3 operational data. Naming and ordering differences are acceptable.
+  Overall, the candidate meets the hard requirements and provides relevant sensor-paths,
+  so a high score is given with slight penalty for sensor-path differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c93b50f635243785
+trace_id: tr-366245c1f19e37eda3586e0f7336725b
+valid: true

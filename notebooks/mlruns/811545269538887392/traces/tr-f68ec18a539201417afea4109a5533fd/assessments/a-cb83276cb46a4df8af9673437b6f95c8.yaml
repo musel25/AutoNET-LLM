@@ -1,0 +1,20 @@
+assessment_id: a-cb83276cb46a4df8af9673437b6f95c8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:48.847Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:42:48.847Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004452'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config uses the correct IP, port, and transport (grpc no-tls),
+  but the sensor-paths are unrelated to IPv4 ACL and prefix-list operational data.
+  The expected config specifically requires sensor-paths under Cisco-IOS-XR-ipv4-acl-oper
+  for ACLs, prefixes, and OOR details, which are missing in the candidate config.
+  Instead, unrelated sensor-paths are used, so the config does not meet the hard requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6de722651a695a00
+trace_id: tr-f68ec18a539201417afea4109a5533fd
+valid: true

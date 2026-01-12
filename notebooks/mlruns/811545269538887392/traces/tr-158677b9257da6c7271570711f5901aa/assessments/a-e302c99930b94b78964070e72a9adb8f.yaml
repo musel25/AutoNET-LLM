@@ -1,0 +1,24 @@
+assessment_id: a-e302c99930b94b78964070e72a9adb8f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:48.826Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:52:48.826Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005644000000000001'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: The candidate config correctly uses the specified IP (192.0.2.128), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is approximately 2 minutes (120000 ms). The sensor paths focus on optics/transceivers
+  with emphasis on thresholds and lane data, which aligns with the request. However,
+  the sensor paths and group names differ from the reference, using a different model
+  and path structure. The candidate's sensor paths are related and appropriate, but
+  not exactly matching the reference model. Overall, the config meets the hard requirements
+  and is relevant to the request, so a high score is given with minor penalty for
+  differing sensor paths and naming.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b76028856db1e5ef
+trace_id: tr-158677b9257da6c7271570711f5901aa
+valid: true

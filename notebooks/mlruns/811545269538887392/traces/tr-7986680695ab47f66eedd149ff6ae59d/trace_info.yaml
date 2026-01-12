@@ -1,0 +1,21 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor telemetry/MDT operational health itself: active subscriptions, destination
+  states, and internal counters (drops/errors). Use gRPC with no TLS. Collector 192.0.2.136
+  port 57500. Sample every 30 seconds."}'
+request_time: '2026-01-12T18:48:01.608Z'
+response_preview: '"telemetry:\n  subscription:\n    active-subscriptions:\n      id:
+  \"active-subscriptions\"\n      destination-group: \"dest-group\"\n      sensor-group:
+  \"sensor-group\"\n      sample-interval: 30000  # 30 seconds in milliseconds\n      filter:\n        path:
+  /Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs/af/counters\n        path: /Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs\n        path:
+  /Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table/default-vrf/afs/af/counters/tunnels/tunnel\n        path:
+  /Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table/default-vrf/afs/af/counters/tunnels/tunnel/base-counter-statistics\n        path:
+  /Cisco-IOS-XR-ip-bfd-oper:bfd/ipv4bf-do-mplste-head-counters\n        path: /Cisco-IOS-XR-ip-bfd-oper:bfd/ipv4bf-do-mplste-head-packet-counters\n        path:
+  /Cisco-IOS-XR-iedge4710-oper:subscriber/session/nodes/node/mac-summaries/mac-summary/state-xr/ip-subscriber-packet\n        path:
+  /Cisco-IOS-XR-iedge4710-oper:subscriber/session/nodes...'
+state: OK
+trace_id: tr-7986680695ab47f66eedd149ff6ae59d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

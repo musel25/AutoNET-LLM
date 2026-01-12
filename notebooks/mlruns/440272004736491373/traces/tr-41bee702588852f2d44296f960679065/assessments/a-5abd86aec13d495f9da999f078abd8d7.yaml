@@ -1,0 +1,22 @@
+assessment_id: a-5abd86aec13d495f9da999f078abd8d7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:22.571Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:08:22.571Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004984'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config uses the correct IP (192.0.2.112), port (57500), and
+  transport protocol (grpc no-tls) as required. However, the sensor-paths are unrelated
+  to CEF/FIB operational monitoring; they reference interface and ethernet interface
+  info instead of FIB nodes, protocols, summary, and statistics. The encoding is gpb
+  instead of self-describing-gpb as in the expectation, which is a minor deviation
+  but relevant. Overall, the config meets transport and destination requirements but
+  fails to select relevant sensor-paths and encoding, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 33787e889c34423e
+trace_id: tr-41bee702588852f2d44296f960679065
+valid: true

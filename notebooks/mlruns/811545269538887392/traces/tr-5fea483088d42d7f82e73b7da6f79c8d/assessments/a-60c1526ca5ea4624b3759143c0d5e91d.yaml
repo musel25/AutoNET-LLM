@@ -1,0 +1,22 @@
+assessment_id: a-60c1526ca5ea4624b3759143c0d5e91d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:52.669Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:00:52.669Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.110),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths focus only on arp-gmp and its VRF info, missing the ARP
+  operational state and statistics paths (arp/nodes/node/arp-stats and arp/nodes/node/arp-status-info)
+  expected in the reference. The sensor-group and subscription names differ but that
+  is acceptable. Overall, the config is partially correct but incomplete in sensor-path
+  coverage.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f704ba3df37b227e
+trace_id: tr-5fea483088d42d7f82e73b7da6f79c8d
+valid: true

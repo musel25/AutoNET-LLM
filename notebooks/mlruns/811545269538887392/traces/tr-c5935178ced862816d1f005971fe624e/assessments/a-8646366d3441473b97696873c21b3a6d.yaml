@@ -1,0 +1,25 @@
+assessment_id: a-8646366d3441473b97696873c21b3a6d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:35.588Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:07:35.588Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005284'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), and transport protocol (grpc no-tls) as required. It includes relevant
+  sensor-paths related to SR-TE and XTC operational monitoring, though the exact sensor-paths
+  differ somewhat from the reference, with some namespaces and paths not matching
+  exactly but still related. The candidate uses a destination-group and sensor-group
+  with appropriate naming, and includes a subscription with sample and heartbeat intervals.
+  The reference uses encoding self-describing-gpb which is missing in the candidate,
+  but this was not explicitly required. Overall, the candidate meets the hard requirements
+  and includes relevant sensor-paths, but slight deviations in sensor-path namespaces
+  and missing encoding reduce the score slightly.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5b47a252de00ccc8
+trace_id: tr-c5935178ced862816d1f005971fe624e
+valid: true

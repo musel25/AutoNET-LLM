@@ -1,0 +1,21 @@
+assessment_id: a-556621baf0d54fddb9f91d94211ec389
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:27.932Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:07:27.932Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000468'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.121, port 57500,
+  and self-describing-gpb encoding as required. Sensor-paths are relevant to IPv4
+  ARP operational data but differ in hierarchy and naming from the expectation (e.g.,
+  'arp/entries/entry' vs 'arp/nodes/node/entries'). Sample interval is 60000 ms (60s)
+  as requested. Naming and ordering differences are acceptable. Overall, the config
+  meets the hard requirements with minor deviations in sensor-path specificity.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ff6fc2ac451da6bd
+trace_id: tr-95a640fed4c7736dc6fe441ed62016c5
+valid: true

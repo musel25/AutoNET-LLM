@@ -1,0 +1,27 @@
+assessment_id: a-d6030fb9ee8940d689635a5e4979e52b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:45.031Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:04:45.031Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006604'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses the specified IP (192.0.2.126), port
+  (57500), and transport protocol (grpc no-tls), meeting the hard requirements. However,
+  the sensor paths differ significantly from the expected ones; the candidate uses
+  paths under Cisco-IOS-XR-isis-cfg and Cisco-IOS-XR-interfaces-oper, while the expectation
+  is for Cisco-IOS-XR-clns-isis-oper paths related to neighbors, interfaces, and statistics.
+  The candidate's sensor paths are related to adjacencies, interface state, and SPF
+  summaries, which are somewhat related but not matching the expected sensor paths.
+  Also, the candidate uses a different sensor-group name and does not specify encoding
+  as self-describing-gpb as expected. Sample interval is 60 seconds in candidate vs
+  60000 ms (60 seconds) in expectation, which is acceptable. Overall, the candidate
+  meets transport and destination requirements but diverges on sensor paths and encoding,
+  leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 78368ef7ea82c9c5
+trace_id: tr-8396f9c69826f161173f92169e34087a
+valid: true

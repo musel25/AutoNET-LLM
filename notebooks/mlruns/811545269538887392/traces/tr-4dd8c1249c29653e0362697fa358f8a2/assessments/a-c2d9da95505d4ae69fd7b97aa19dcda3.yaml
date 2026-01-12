@@ -1,0 +1,26 @@
+assessment_id: a-c2d9da95505d4ae69fd7b97aa19dcda3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:44.926Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:23:44.926Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005751999999999999'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding, which meets the hard requirements. However, the sensor-paths are from
+  the configuration model (Cisco-IOS-XR-ethernet-cfm-cfg) rather than the operational
+  model (Cisco-IOS-XR-ethernet-cfm-oper) as requested. The user specifically asked
+  for operational data including maintenance domains, MEP database/status, and counters/statistics,
+  which are represented in the operational model paths in the expectation. The candidate's
+  sensor-paths are related to configuration and do not clearly match the operational
+  data requested, which is a significant deviation. Naming and ordering differences
+  are acceptable, but the sensor-paths must reflect the correct data source. Sample
+  interval is acceptable. Overall, the config partially meets the requirements but
+  fails on the critical sensor-path correctness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: fe88d0c65dcda79c
+trace_id: tr-4dd8c1249c29653e0362697fa358f8a2
+valid: true

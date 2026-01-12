@@ -1,0 +1,24 @@
+assessment_id: a-27c07dffb2f24db7b68b4677c298af50
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:39.592Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:33:39.592Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005012'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: 'The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, and includes sensor paths related to frequency synchronization summary, SSM,
+  and interface data. However, the sensor paths differ from the expected ones: the
+  candidate uses ''ssm'' and ''interface-data'' directly, while the expectation includes
+  more specific paths like ''ssm-summary'' under nodes and ''interface-datas/interface-data''.
+  The candidate also lacks the sensor-group and destination-group structure present
+  in the expectation, which is important for IOS XR telemetry configuration. Encoding
+  and transport are correct. Overall, the candidate meets the hard requirements but
+  misses some structural and sensor-path details, resulting in a moderate score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c9a33c07e474eda2
+trace_id: tr-c8de212ccf77183c3100a1bf856e8f93
+valid: true

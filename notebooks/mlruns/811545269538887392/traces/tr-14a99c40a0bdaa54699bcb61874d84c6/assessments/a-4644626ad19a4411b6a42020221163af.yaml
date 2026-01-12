@@ -1,0 +1,24 @@
+assessment_id: a-4644626ad19a4411b6a42020221163af
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:54.293Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T20:11:54.293Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005671999999999999'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses the specified IP (192.0.2.113), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. However, the sensor-paths are from Cisco-IOS-XR-infra-policymgr-oper
+  and focus on transient policy maps and policy actions, which are related to QoS
+  policy-map statistics but differ from the expected Cisco-IOS-XR-qos-ma-oper paths
+  that directly monitor policy-map, interfaces, and class-map counters. The candidate's
+  sensor-paths are somewhat relevant but not the standard or most appropriate ones
+  for QoS policy-map statistics monitoring as per the reference. Naming and ordering
+  differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8e9802832e3734b8
+trace_id: tr-14a99c40a0bdaa54699bcb61874d84c6
+valid: true

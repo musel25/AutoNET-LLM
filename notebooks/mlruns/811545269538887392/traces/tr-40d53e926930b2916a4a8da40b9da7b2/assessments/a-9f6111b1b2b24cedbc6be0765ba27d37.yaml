@@ -1,0 +1,24 @@
+assessment_id: a-9f6111b1b2b24cedbc6be0765ba27d37
+assessment_name: expected_response
+create_time: '2026-01-12T19:21:25.037Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group IFACE-FAST\n sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters\n
+    sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/data-rate\n
+    sensor-path Cisco-IOS-XR-pfi-im-cmd-oper:interfaces/interface-xr/interface\n !\n
+    sensor-group BGP-FAST\n sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/default-vrf/neighbors\n
+    sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/default-vrf/sessions\n
+    sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/default-vrf/process-info\n
+    !\n destination-group DG-SHARED\n address-family ipv4\n destination 192.0.2.127\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-IFACE-FAST\n sensor-group-id IFACE-FAST sample-interval 30000\n destination-group-id
+    DG-SHARED\n !\n subscription SUB-BGP-FAST\n sensor-group-id BGP-FAST sample-interval
+    15000\n destination-group-id DG-SHARED\n !\n!"
+last_update_time: '2026-01-12T19:21:25.037Z'
+metadata:
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: e2633a4fad62e663
+trace_id: tr-40d53e926930b2916a4a8da40b9da7b2
+valid: true

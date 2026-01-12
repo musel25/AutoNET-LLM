@@ -1,0 +1,19 @@
+assessment_id: a-3f588d1e4e87418c8f1d6e6c9a29a175
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:12.120Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:45:12.120Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000352'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config uses sensor-paths unrelated to ACL operational counters;
+  it monitors console statistics instead. Although IP, port, transport, and encoding
+  match the requirements, the sensor-paths do not correspond to ACL hit counts or
+  interface bindings as requested.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2dd256ef7e544def
+trace_id: tr-357f538a7b81a4f707b12f20b234adf6
+valid: true

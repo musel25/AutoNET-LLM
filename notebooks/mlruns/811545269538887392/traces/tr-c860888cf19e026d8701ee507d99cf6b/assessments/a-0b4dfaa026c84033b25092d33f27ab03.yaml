@@ -1,0 +1,19 @@
+assessment_id: a-0b4dfaa026c84033b25092d33f27ab03
+assessment_name: expected_response
+create_time: '2026-01-12T20:12:00.935Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group VRRP-OPER\n  sensor-path Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/summary\n
+    \ sensor-path Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv4/virtual-routers\n  sensor-path
+    Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv6/virtual-routers\n !\n subscription SUB-VRRP\n
+    \ sensor-group-id VRRP-OPER sample-interval 30000\n  destination-group-id DG-VRRP\n
+    !\n destination-group DG-VRRP\n  address-family ipv4 192.0.2.114 port 57500\n
+    \  encoding self-describing-gpb\n   protocol grpc no-tls\n  !\n !\n!"
+last_update_time: '2026-01-12T20:12:00.935Z'
+metadata:
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 1a8c42066981b74e
+trace_id: tr-c860888cf19e026d8701ee507d99cf6b
+valid: true

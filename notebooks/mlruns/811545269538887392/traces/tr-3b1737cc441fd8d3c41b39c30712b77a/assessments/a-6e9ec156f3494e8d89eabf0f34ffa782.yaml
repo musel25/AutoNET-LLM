@@ -1,0 +1,24 @@
+assessment_id: a-6e9ec156f3494e8d89eabf0f34ffa782
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:44.770Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:04:44.770Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000716'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.128),
+  port (57500), and sample interval (120 seconds). However, the sensor-paths in the
+  candidate are generic and do not match the specific Cisco IOS XR optics operational
+  model sensor-paths expected (e.g., Cisco-IOS-XR-controller-optics-oper:optics-oper/optics-ports/optics-port/optics-info).
+  The candidate includes thresholds and lane data as requested, but the sensor-paths
+  are not aligned with the reference model, which is critical for IOS XR telemetry.
+  Encoding is 'gpb' in candidate vs 'self-describing-gpb' in expectation, which is
+  acceptable as both are GPB encodings. Overall, the candidate meets transport and
+  addressing requirements but falls short on correct sensor-paths and model adherence.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 48b22017079f8ce0
+trace_id: tr-3b1737cc441fd8d3c41b39c30712b77a
+valid: true

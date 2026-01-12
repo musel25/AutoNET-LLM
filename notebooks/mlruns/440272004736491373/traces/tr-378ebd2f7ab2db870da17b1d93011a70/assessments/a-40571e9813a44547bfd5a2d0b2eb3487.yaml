@@ -1,0 +1,19 @@
+assessment_id: a-40571e9813a44547bfd5a2d0b2eb3487
+assessment_name: expected_response
+create_time: '2026-01-12T18:15:08.027Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group INVENTORY-OPER\n sensor-path Cisco-IOS-XR-plat-chas-invmgr-oper:inventory/entities\n
+    sensor-path Cisco-IOS-XR-plat-chas-invmgr-oper:inventory/summary\n sensor-path
+    Cisco-IOS-XR-platforms-ofa-oper:platforms/platform\n !\n destination-group DG-INVENTORY\n
+    address-family ipv4\n destination 192.0.2.124\n port 57500\n encoding self-describing-gpb\n
+    protocol grpc no-tls\n !\n subscription SUB-INVENTORY\n sensor-group-id INVENTORY-OPER
+    sample-interval 120000\n destination-group-id DG-INVENTORY\n !\n!"
+last_update_time: '2026-01-12T18:15:08.027Z'
+metadata:
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: a10d280e08e0ce74
+trace_id: tr-378ebd2f7ab2db870da17b1d93011a70
+valid: true

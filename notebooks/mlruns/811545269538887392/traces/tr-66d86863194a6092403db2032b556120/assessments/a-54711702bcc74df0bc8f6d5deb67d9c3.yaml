@@ -1,0 +1,23 @@
+assessment_id: a-54711702bcc74df0bc8f6d5deb67d9c3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:51.919Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:04:51.919Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004856'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.116 port 57500
+  and sets encoding to gpb, matching the hard requirements. However, the sensor-path
+  is a single generic path (/ipv6-nd-oper:ipv6-node-discovery) with filters for neighbors
+  and interfaces, rather than the specific sensor-paths expected (neighbor-summary,
+  neighbor-interfaces/host-addresses, interfaces). The candidate's sensor-path is
+  related but less precise and does not explicitly match the detailed sensor-paths
+  in the expectations. Sample-interval and naming differences are acceptable. Overall,
+  the config is functional but less specific than expected.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 995656dd67afe631
+trace_id: tr-66d86863194a6092403db2032b556120
+valid: true

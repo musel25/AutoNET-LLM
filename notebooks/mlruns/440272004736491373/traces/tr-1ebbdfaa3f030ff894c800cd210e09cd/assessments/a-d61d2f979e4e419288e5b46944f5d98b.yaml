@@ -1,0 +1,22 @@
+assessment_id: a-d61d2f979e4e419288e5b46944f5d98b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:23.985Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:57:23.985Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004504'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses gRPC and the correct IP and port, but incorrectly
+  specifies 'tls' instead of 'no-tls'. The encoding is 'gpb' instead of 'self-describing-gpb'
+  as expected. Sensor paths are related to Ethernet CFM but differ significantly from
+  the expected paths, missing key operational data like MEP database/status and maintenance
+  domains in the expected structure. Sample interval is correct. Overall, the config
+  partially meets requirements but has critical mismatches in transport security,
+  encoding, and sensor paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 63dea8614104a519
+trace_id: tr-1ebbdfaa3f030ff894c800cd210e09cd
+valid: true

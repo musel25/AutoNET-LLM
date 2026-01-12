@@ -1,0 +1,23 @@
+assessment_id: a-fd5566c516ff4d0583fa25d89cece58a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:00.898Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:21:00.898Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006892'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config specifies the correct IP (192.0.2.123), port (57500),
+  and transport protocol (grpc) with no TLS, meeting the hard requirements. However,
+  it lacks explicit sensor-paths for RSVP interfaces, neighbors, and sessions as requested;
+  it only has a generic path to /Cisco-IOS-XR-ip-rsvp-oper:rsvp-oper, which is insufficiently
+  specific and does not match the expected sensor-paths. The encoding is json instead
+  of the expected self-describing-gpb. Sample interval is 30 seconds as requested,
+  which is acceptable. Overall, the config partially meets the requirements but misses
+  key sensor-path details and encoding format.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4cc3f7aee771f9ff
+trace_id: tr-b676a0e3781e5b85243fa6973c1fff72
+valid: true

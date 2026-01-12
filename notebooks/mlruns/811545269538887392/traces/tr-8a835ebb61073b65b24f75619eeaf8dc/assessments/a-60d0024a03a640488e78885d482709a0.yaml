@@ -1,0 +1,23 @@
+assessment_id: a-60d0024a03a640488e78885d482709a0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:49.070Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:04:49.070Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005947999999999999'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.137),
+  and port (57500). It includes sensor-paths related to BGP VPNv4 and VPNv6 neighbor
+  session states and AFI/SAFI summaries, matching the user's request. However, the
+  sensor-paths differ from the reference, which uses 'instance-active' and includes
+  broader VRF and neighbor paths, while the candidate uses 'instance' and more specific
+  paths. The sample interval is 60000 ms as requested. Overall, the config meets the
+  hard requirements but the sensor-paths are somewhat different and less comprehensive
+  than the reference, so a partial penalty is applied.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0f2c9d8570e328ef
+trace_id: tr-8a835ebb61073b65b24f75619eeaf8dc
+valid: true

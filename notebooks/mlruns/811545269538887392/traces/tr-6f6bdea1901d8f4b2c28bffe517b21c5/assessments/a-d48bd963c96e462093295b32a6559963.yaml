@@ -1,0 +1,21 @@
+assessment_id: a-d48bd963c96e462093295b32a6559963
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:52.863Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:00:52.863Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004784'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.114),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, it lacks the summary sensor-path requested by the user and uses multiple
+  subscriptions instead of a sensor-group with multiple sensor-paths as in the reference.
+  The sample-interval is 10000 instead of 30000, but this is acceptable. Overall,
+  the config is mostly correct but misses the summary path and the grouping structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: df30815909120970
+trace_id: tr-6f6bdea1901d8f4b2c28bffe517b21c5
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-947179fa5ad8499088a677404d5852f1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:03.218Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:06:03.218Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005112'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.113),
+  and port (57500). However, the encoding is 'encode-gpb' instead of the expected
+  'self-describing-gpb'. The sensor-path used is from 'Cisco-IOS-XR-asr9k-qos-oper'
+  and focuses on policy details, which is relevant but less comprehensive than the
+  expected multiple sensor-paths covering policy-map, interfaces, and class-map from
+  'Cisco-IOS-XR-qos-ma-oper'. The destination-group and subscription naming differ
+  but that is acceptable. Overall, the config meets the hard requirements but the
+  sensor-paths and encoding are not fully aligned with expectations, resulting in
+  a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d82de780aa7ca27c
+trace_id: tr-654755151d9fa116a0c15c5b6dea8b56
+valid: true

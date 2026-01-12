@@ -1,0 +1,20 @@
+assessment_id: a-a468a619bb7a4d39894cc638b2d7dcb7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:27.621Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:36:27.621Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004832'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate config uses the correct IP, port, and transport (grpc no-tls),
+  which meets hard requirements. However, the sensor-paths are unrelated to ARP operational
+  state and ARP-GMP VRF info; they monitor interface statistics instead. The encoding
+  is 'gpb' instead of 'self-describing-gpb' as expected, which is a minor deviation.
+  Overall, the config fails to monitor the requested ARP data, leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 57f53e6d60f7b194
+trace_id: tr-ad24e2a59777858ffcb99040aa657b4d
+valid: true

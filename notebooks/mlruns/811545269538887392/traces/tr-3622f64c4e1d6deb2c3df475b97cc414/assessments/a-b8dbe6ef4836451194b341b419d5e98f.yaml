@@ -1,0 +1,23 @@
+assessment_id: a-b8dbe6ef4836451194b341b419d5e98f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:20:58.135Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:20:58.135Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004888'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config uses the correct IP (192.0.2.112), port (57500), and
+  transport (grpc no-tls) as required. However, the sensor-paths are unrelated to
+  the expected FIB operational data; they reference cef-lb forwarding entries and
+  statistics, which do not match the expected Cisco-IOS-XR-fib-common-oper paths for
+  forwarding entries and statistics. The candidate also lacks encoding specification
+  and proper subscription/destination-group structure as per expectations. Overall,
+  the key hard requirements on sensor-path relevance and encoding are not met, resulting
+  in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3f99a9e8c888560f
+trace_id: tr-3622f64c4e1d6deb2c3df475b97cc414
+valid: true

@@ -1,0 +1,25 @@
+assessment_id: a-a546c72df3c64ccd9d1c544a379aa554
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:44.784Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:04:44.784Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006720000000000001'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config uses the correct IP (192.0.2.127), port (57500), and
+  transport (gRPC no-tls) as required. However, it lacks explicit sensor-paths for
+  interface generic counters, data-rate, and BGP neighbor/session operational views,
+  instead using generic sensor-group-attributes without specifying the exact sensor-paths.
+  The sample intervals are mentioned as attributes but not clearly tied to subscriptions
+  or sensor-groups as in the reference. The candidate config also does not show the
+  use of encoding (self-describing-gpb) or destination groups and subscriptions, which
+  are important for a complete IOS XR telemetry config. Overall, the config partially
+  meets the hard requirements but misses critical details and structure, leading to
+  a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0f9444ba4982addf
+trace_id: tr-4a304dd8f2a2701f41093a0466fbfbd4
+valid: true

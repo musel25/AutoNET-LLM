@@ -1,0 +1,19 @@
+assessment_id: a-e705de03813b44078d2e49f1edb981fe
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:04.124Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:03:04.124Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005283999999999999'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config does not match the required sensor-paths for interface
+  generic counters and BGP neighbor/session operational views. It uses unrelated source-rpc
+  paths and lacks the correct sensor groups. Although IP, port, transport, and encoding
+  are correct, the sensor paths are clearly unrelated to the expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b97c80357aace0bf
+trace_id: tr-1219ab301c6fa322df7a2709ce38f7de
+valid: true

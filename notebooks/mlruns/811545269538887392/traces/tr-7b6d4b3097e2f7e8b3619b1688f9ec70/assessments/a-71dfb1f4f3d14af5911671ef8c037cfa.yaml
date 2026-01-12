@@ -1,0 +1,23 @@
+assessment_id: a-71dfb1f4f3d14af5911671ef8c037cfa
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:56.120Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T20:08:56.120Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00052'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config correctly uses the specified IP (192.0.2.110), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. It includes relevant ARP-GMP VRF sensor-paths, which aligns with
+  the request. However, it misses key ARP operational state sensor-paths present in
+  the expectation (arp/nodes/node/arp-stats and arp/nodes/node/arp-status-info), and
+  includes an unrelated sensor-path (traffic-collector/vrf-table/default-vrf). Naming
+  and ordering differences are acceptable. Overall, the config partially fulfills
+  the request but lacks some critical ARP operational data.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a879f738b95097a6
+trace_id: tr-7b6d4b3097e2f7e8b3619b1688f9ec70
+valid: true

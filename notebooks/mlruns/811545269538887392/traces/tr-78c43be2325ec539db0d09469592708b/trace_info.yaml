@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor system resource pressure: CPU utilization, memory utilization, and top
+  processes (process list). Use gRPC with no TLS. Collector 192.0.2.129:57500. Use
+  a 30s sample interval."}'
+request_time: '2026-01-12T19:21:22.947Z'
+response_preview: '"telemetry model-driven\n sensor-group SYS-RESOURCE-PRESSURE\n  sensor-path
+  Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization\n  sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/memory-utilization\n  sensor-path
+  Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/processes\n !\n destination-group
+  DG-GRPC\n  address-family ipv4\n   destination 192.0.2.129\n    port 57500\n    encoding
+  self-describing-gpb\n    protocol grpc no-tls\n !\n subscription SUB-SYS-RESOURCE-PRESSURE\n  sensor-group-id
+  SYS-RESOURCE-PRESSURE sample-interval 30000\n  destination-group-id DG-GRPC\n !"'
+state: OK
+trace_id: tr-78c43be2325ec539db0d09469592708b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

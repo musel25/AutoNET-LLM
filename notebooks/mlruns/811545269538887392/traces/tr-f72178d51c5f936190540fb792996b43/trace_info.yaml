@@ -1,0 +1,21 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for IP SLA operational monitoring: configured operations, latest results, and summary
+  statistics. Use gRPC with no TLS. Telemetry collector is 192.0.2.134 on port 57500.
+  Sample every 30 seconds."}'
+request_time: '2026-01-12T19:52:48.088Z'
+response_preview: '"telemetry model-driven\n sensor-group IP-SLA-MONITORING\n  sensor-path
+  Cisco-IOS-XR-infra-rcmd-oper:icmp-operation-statistics\n  sensor-path Cisco-IOS-XR-infra-rcmd-oper:icmp-operation-details\n  sensor-path
+  Cisco-IOS-XR-infra-rcmd-oper:icmp-operation-latest\n  sensor-path Cisco-IOS-XR-infra-rcmd-oper:udp-operation-statistics\n  sensor-path
+  Cisco-IOS-XR-infra-rcmd-oper:udp-operation-details\n  sensor-path Cisco-IOS-XR-infra-rcmd-oper:udp-operation-latest\n  sensor-path
+  Cisco-IOS-XR-infra-rcmd-oper:tcp-operation-statistics\n  sensor-path Cisco-IOS-XR-infra-rcmd-oper:tcp-operation-details\n  sensor-path
+  Cisco-IOS-XR-infra-rcmd-oper:tcp-operation-latest\n  sensor-path Cisco-IOS-XR-infra-rcmd-oper:icmp-ping-operation-statistics\n  sensor-path
+  Cisco-IOS-XR-infra-rcmd-oper:icmp-ping-operation-details\n  sensor-path Cisco-IOS-XR-infra-rcmd-oper:icmp-ping-operation-latest\n
+  !\n destination-group DG-GRPC\n  address-family ipv4\n   destination 192.0.2.134\n    port
+  57500\n    encoding self-d...'
+state: OK
+trace_id: tr-f72178d51c5f936190540fb792996b43
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

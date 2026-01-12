@@ -1,0 +1,22 @@
+assessment_id: a-8c4a6eb2966e4700bdb28f0b726e4a44
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:26:10.348Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:26:10.348Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004852'
+  mlflow.assessment.sourceRunId: e41af719a0d24784b6bf3c80a5f6109a
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.118),
+  and port (57500), and includes the required sensor paths for summary, SSM, and interface
+  data under the correct model. The sensor paths differ slightly from the reference
+  (e.g., ssm vs ssm-summary, interface-data vs interface-datas/interface-data), but
+  they are closely related and relevant. Naming and ordering differences are acceptable.
+  Sample interval and group names differ but are not critical. Overall, the config
+  meets the hard requirements with minor deviations in sensor-path specifics.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5b9b798279ff508d
+trace_id: tr-e3843dd667ccb3db84ba1e0090c6c3c3
+valid: true

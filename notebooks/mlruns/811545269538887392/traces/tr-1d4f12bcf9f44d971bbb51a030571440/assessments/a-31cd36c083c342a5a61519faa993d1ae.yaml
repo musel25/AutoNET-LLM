@@ -1,0 +1,23 @@
+assessment_id: a-31cd36c083c342a5a61519faa993d1ae
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:58.569Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T20:11:58.569Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005424'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses the specified IP (192.0.2.132), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), fulfilling
+  the hard requirements. However, the sensor-paths differ significantly from the expected
+  ones; the candidate uses 'Cisco-IOS-XR-asr9k-ptp-pd-oper' paths which are related
+  to PTP but not the exact expected paths for clock, ports, and foreign-masters. The
+  sample interval matches the requested 30 seconds (30000 ms). The destination group
+  name differs but that is acceptable. Overall, the config is functional but the sensor-paths
+  are not the exact expected ones, so a moderate score is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: aaf7c09099e995ad
+trace_id: tr-1d4f12bcf9f44d971bbb51a030571440
+valid: true

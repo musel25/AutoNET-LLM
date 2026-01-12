@@ -1,0 +1,22 @@
+assessment_id: a-243d3906560342e6a87b1821c09238f6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:25.296Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:25.296Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004792'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP, port, and transport (grpc no-tls)
+  as requested, which meets the hard requirements. However, the sensor-paths are unrelated
+  to BGP VPNv4/VPNv6 operational views; instead, they monitor L2VPN xconnects and
+  collaborators, which is not relevant to the user's request. The encoding is json
+  instead of self-describing-gpb as in the expectation, which is a minor deviation
+  but notable. Overall, the config fails to address the core telemetry data requested,
+  resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9463f88633ea7e18
+trace_id: tr-3cb6ef65bce8aef21b5bbf8f91232b6b
+valid: true

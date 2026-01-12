@@ -1,0 +1,24 @@
+assessment_id: a-e52e4fd615ff489b9504aacfdeb28635
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:22.373Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:11:22.373Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005128'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC with no TLS, and the collector
+  IP and port match the requirements. However, the sensor paths differ from the expected
+  ones; the candidate uses '/Cisco-IOS-XR-ptp-oper:ptp-oper-data' and related paths,
+  while the expectation uses more specific paths like 'Cisco-IOS-XR-ptp-oper:ptp/summary'
+  and node-specific paths. The encoding is grpc in the candidate, but the expectation
+  uses self-describing-gpb, which is a notable difference. Naming and ordering differences
+  are acceptable, but the sensor paths are somewhat related though not exact. Overall,
+  the candidate meets the hard requirements but diverges on sensor paths and encoding,
+  resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b67da9db7e7a7332
+trace_id: tr-d282af25320fce3d88dcca36d95e7183
+valid: true

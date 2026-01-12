@@ -1,0 +1,20 @@
+assessment_id: a-fc7d2f480431450e944d86a9ecbfc928
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:26.259Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:57:26.259Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004104'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses incorrect sensor paths related to MPLS LS tunnels
+  instead of MPLS LSD operational data (clients, interfaces, label-range). It also
+  specifies 'tls' instead of 'no-tls' for the gRPC protocol and uses 'gpB' encoding
+  instead of 'self-describing-gpb'. These are hard mismatches to the requirements,
+  resulting in a failing score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0e444f85bc4b8cc0
+trace_id: tr-f4a1c1074c83e09cd9a5c7e37d08d22c
+valid: true

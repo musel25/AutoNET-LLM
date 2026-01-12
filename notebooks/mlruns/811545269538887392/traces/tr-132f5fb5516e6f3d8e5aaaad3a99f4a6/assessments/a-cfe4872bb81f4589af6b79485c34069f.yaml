@@ -1,0 +1,22 @@
+assessment_id: a-cfe4872bb81f4589af6b79485c34069f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:08.705Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:21:08.705Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004408'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, fulfilling the hard requirements. It includes frequency synchronization data
+  paths, but the sensor-paths are less specific and do not exactly match the detailed
+  paths in the reference (e.g., missing node-level SSM summary and interface-data
+  paths). Sample interval is 60 seconds instead of 60000 ms (60 seconds), which is
+  acceptable. Overall, the config is mostly correct but lacks some specificity in
+  sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 41ea2f11d279f441
+trace_id: tr-132f5fb5516e6f3d8e5aaaad3a99f4a6
+valid: true

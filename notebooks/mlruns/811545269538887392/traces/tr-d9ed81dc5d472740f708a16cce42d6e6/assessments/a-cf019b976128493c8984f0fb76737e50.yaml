@@ -1,0 +1,24 @@
+assessment_id: a-cf019b976128493c8984f0fb76737e50
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:21.799Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:11:21.799Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005092'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP address
+  (192.0.2.116), and port (57500), and enables model-driven telemetry. However, it
+  lacks the detailed sensor-paths specified in the expectations, which include multiple
+  sensor-paths for neighbor-summary, neighbor-interfaces, and interfaces. The candidate
+  uses a single generic path '/ipv6-node-discovery' which is less specific and does
+  not fully meet the requirement for monitoring neighbors and interfaces. Encoding
+  is gpb instead of self-describing-gpb as in the expectations, which is a minor difference
+  but notable. Overall, the core transport and destination details are correct, but
+  the sensor-paths and encoding are not fully aligned with the expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7c415b1a9dc9e537
+trace_id: tr-d9ed81dc5d472740f708a16cce42d6e6
+valid: true

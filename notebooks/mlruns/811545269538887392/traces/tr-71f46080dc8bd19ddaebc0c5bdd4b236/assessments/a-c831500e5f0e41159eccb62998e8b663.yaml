@@ -1,0 +1,26 @@
+assessment_id: a-c831500e5f0e41159eccb62998e8b663
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:01.604Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:48:01.604Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005816'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.123), and port (57500). The sample interval is set to 30000 ms as requested.
+  The sensor paths mostly correspond to RSVP interfaces, neighbors, and sessions,
+  though the candidate includes additional detailed session paths and standby paths
+  not explicitly requested but related to RSVP-TE operational state. The reference
+  uses Cisco-IOS-XR-mpls-rsvp-oper namespace, while the candidate uses Cisco-IOS-XR-ip-rsvp-oper,
+  which is a minor difference but still relevant. The encoding in the candidate is
+  'grpc' which is acceptable as it implies gRPC encoding, though the reference specifies
+  'self-describing-gpb'. Overall, the candidate meets the hard requirements and monitors
+  the requested RSVP-TE operational state adequately, with minor deviations in sensor
+  paths and encoding naming.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9055e56728c009d0
+trace_id: tr-71f46080dc8bd19ddaebc0c5bdd4b236
+valid: true

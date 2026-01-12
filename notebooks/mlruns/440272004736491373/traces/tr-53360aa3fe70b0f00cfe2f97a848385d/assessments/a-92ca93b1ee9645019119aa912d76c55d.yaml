@@ -1,0 +1,22 @@
+assessment_id: a-92ca93b1ee9645019119aa912d76c55d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:50.667Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:43:50.667Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006307999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: 'The candidate config fails to meet several hard requirements: it uses
+  incorrect sensor-paths unrelated to MPLS LSD clients, interfaces, and label-range;
+  the destination-group syntax is incorrect (address-family line includes IP and port
+  incorrectly); the subscription references destination-group without ''-id''; the
+  protocol line is correct but the overall structure and sensor-paths do not match
+  the request. Only the transport and encoding are correct. Significant deviations
+  from expectations reduce the score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 41a71cb8a58e075d
+trace_id: tr-53360aa3fe70b0f00cfe2f97a848385d
+valid: true

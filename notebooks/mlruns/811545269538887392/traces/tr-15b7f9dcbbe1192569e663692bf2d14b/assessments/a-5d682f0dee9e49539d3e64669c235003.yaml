@@ -1,0 +1,20 @@
+assessment_id: a-5d682f0dee9e49539d3e64669c235003
+assessment_name: expected_response
+create_time: '2026-01-12T20:08:56.919Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group IPV6-ND-OPER\n  sensor-path Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/nodes/node/neighbor-summary\n
+    \ sensor-path Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/nodes/node/neighbor-interfaces/neighbor-interface/host-addresses\n
+    \ sensor-path Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/nodes/node/interfaces/interface\n
+    !\n subscription SUB-IPV6-ND\n  sensor-group-id IPV6-ND-OPER sample-interval 30000\n
+    \ destination-group-id DG-IPV6-ND\n !\n destination-group DG-IPV6-ND\n  address-family
+    ipv4 192.0.2.116 port 57500\n   encoding self-describing-gpb\n   protocol grpc
+    no-tls\n  !\n !\n!"
+last_update_time: '2026-01-12T20:08:56.919Z'
+metadata:
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 446d2442d4818f0d
+trace_id: tr-15b7f9dcbbe1192569e663692bf2d14b
+valid: true

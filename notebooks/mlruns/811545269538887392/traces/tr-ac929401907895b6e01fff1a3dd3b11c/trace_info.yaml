@@ -1,0 +1,23 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 model-driven telemetry configuration
+  to monitor RSVP operational data (including ISSU status and standby). Use gRPC no
+  TLS to 192.0.2.113:57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:21:04.217Z'
+response_preview: '"module Cisco-IOS-XR-telemetry-model-driven-cfg {\n  namespace
+  \"http://cisco.com/ns/yang/Cisco-IOS-XR-telemetry-model-driven-cfg\";\n  prefix
+  telemetry-model-driven-cfg;\n\n  import ietf-inet-types {\n    prefix inet;\n  }\n  import
+  Cisco-IOS-XR-types {\n    prefix xr;\n  }\n  import cisco-semver {\n    prefix semver;\n  }\n\n  organization\n    \"Cisco
+  Systems, Inc.\";\n  contact\n    \"Cisco Systems, Inc.\n     Customer Service\n     Postal:
+  170 West Tasman Drive\n     San Jose, CA 95134\n     Tel: +1 800 553-NETS\n     E-mail:
+  cs-yang@cisco.com\";\n\n  description\n    \"Telemetry configuration for Cisco IOS
+  XR 7.0.1 to monitor RSVP operational data, ISSU status, and standby, using gRPC
+  no TLS to 192.0.2.113:57500.\";\n\n  revision 2019-06-10 {\n    description\n      \"Establish
+  semantic version baseline.\";\n    semver:module-version \"1.0.0\";\n  }\n\n  container
+  telemetry {\n    description \"Telemetry configuration container\";\n\n    // Enable
+  gRPC transport with no TLS\n ...'
+state: OK
+trace_id: tr-ac929401907895b6e01fff1a3dd3b11c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

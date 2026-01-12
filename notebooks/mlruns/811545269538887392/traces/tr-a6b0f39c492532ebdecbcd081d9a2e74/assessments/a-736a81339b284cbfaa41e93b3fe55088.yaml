@@ -1,0 +1,22 @@
+assessment_id: a-736a81339b284cbfaa41e93b3fe55088
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:37.895Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:35:37.895Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006724'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses the specified IP (192.0.2.130), port
+  (57500), and gRPC with no TLS transport, fulfilling the hard requirements. However,
+  the sensor-paths are mostly unrelated to the expected OSPFv3 operational state paths;
+  they reference different models and include IPv4 OSPF and TE statistics rather than
+  the IPv6 OSPFv3 areas, interfaces, and neighbors as requested. The sample interval
+  is correctly set to 30000 ms. Overall, the config meets transport and destination
+  criteria but fails to provide relevant sensor-paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 33d5581d0d5e17e4
+trace_id: tr-a6b0f39c492532ebdecbcd081d9a2e74
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-4ac81e5b0b274fe699697a70e35071e1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:25.111Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:45:25.111Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047559999999999996'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. However, the sensor-paths are from different operational models
+  (performance-measurement, mpls-te) rather than the expected XTC, forwarding, and
+  SRMS models. The sensor-paths are related to SR-TE but not the exact or clearly
+  relevant ones requested, which reduces the score significantly. Naming and ordering
+  differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ee9a106d63077903
+trace_id: tr-4733b6f9fdcdafb954fb6afdec01f350
+valid: true

@@ -1,0 +1,21 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for VRRP operational monitoring (summary + IPv4/IPv6 virtual routers). Use gRPC
+  with no TLS. Destination is 192.0.2.114 port 57500."}'
+request_time: '2026-01-12T18:08:26.356Z'
+response_preview: '"system\n\nCutting Knowledge Date: December 2023\nToday Date: 12
+  Jan 2026\n\nuser\n\nGenerate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for VRRP operational monitoring (summary + IPv4/IPv6 virtual routers). Use gRPC
+  with no TLS. Destination is 192.0.2.114 port 57500.\n\nReturn only IOS XR telemetry
+  configuration. No markdown. No explanation.assistant\n\ntelemetry model-driven\n
+  sensor-group VRRP-STATS\n  sensor-path Cisco-IOS-XR-vrrp-oper:vrrp/instances/instance/instance-active/default-vrrp-process/process-information\n  sensor-path
+  Cisco-IOS-XR-vrrp-oper:vrrp/instances/instance/instance-active/default-vrrp-process/neighbor-details/neighbor-detail\n!\n
+  subscription SUB-VRRP\n  sensor-group-id VRRP-STATS sample-interval 30000\n  destination-group
+  DG-VRRP\n!\n destination-group DG-VRRP\n  address-family ipv4 192.0.2.114 port 57500\n   encoding
+  gpb\n   protocol grpc no-tls\n !\n!\n!"'
+state: OK
+trace_id: tr-2d71ea19010a9df18ec3512635fde001
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

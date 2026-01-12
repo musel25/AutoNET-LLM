@@ -1,0 +1,23 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  monitor BGP VPNv4/VPNv6 operational views (L3VPN): per-VRF neighbor/session state
+  and AFI/SAFI summary. Use gRPC with no TLS. Telemetry server is 192.0.2.137 port
+  57500. Choose relevant sensor-paths and sample every 60 seconds."}'
+request_time: '2026-01-12T18:33:33.837Z'
+response_preview: '"telemetry model-driven\n sensor-group BGP-L3VPN-SG\n  sensor-path
+  Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/vrfs/vrf\n  sensor-path
+  Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/vrfs/vrf/neighbors/neighbor\n  sensor-path
+  Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/vrfs/vrf/afs/af\n  sensor-path
+  Cisco-IOS-XR-ipv6-bgp-oper:bgp/instances/instance/instance-active/vrfs/vrf\n  sensor-path
+  Cisco-IOS-XR-ipv6-bgp-oper:bgp/instances/instance/instance-active/vrfs/vrf/neighbors/neighbor\n  sensor-path
+  Cisco-IOS-XR-ipv6-bgp-oper:bgp/instances/instance/instance-active/vrfs/vrf/afs/af\n
+  !\n sensor-group-instance BGP-L3VPN-SG instance 1\n  sample-interval 60\n !\n destination-group
+  GRPC-DG\n  address-family ipv4\n  udp\n  destination 192.0.2.137 57500\n  encoding
+  self-describing-gpb\n  transport grpc\n  no-tls\n !\n subscription BGP-L3VPN-SUB\n  sensor-group-id
+  1\n  destination-id GRPC-DG\n  sample-interval 60\n !\nend"'
+state: OK
+trace_id: tr-e10dea9a7f4bee98a65eba54f1d4075e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

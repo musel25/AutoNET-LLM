@@ -1,0 +1,23 @@
+assessment_id: a-8c36e86b8f9649f9a7a54dc76f082504
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:14.729Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:34:14.729Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.013534'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config uses the correct IP, port, and transport (grpc no-tls)
+  as requested. However, the sensor-paths are incorrect and repetitive, lacking the
+  specific operational data paths for clients, interfaces, and label-range under the
+  Cisco IOS XR MPLS LSD model. The candidate's sensor-paths are mostly 'mpls-lsd:mpls-lsd'
+  repeated many times, which is unrelated and does not match the expected sensor-paths.
+  The candidate also lacks the subscription and destination-group sections present
+  in the reference. Due to the critical mismatch in sensor-paths, the score is low
+  despite correct transport and destination details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ac47df58e73eb307
+trace_id: tr-653f92ea9b641bae321d6068697b4b54
+valid: true

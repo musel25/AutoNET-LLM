@@ -1,0 +1,23 @@
+assessment_id: a-ce6baf0ffb604805865ee022e3554235
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:13.723Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T19:45:13.723Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005088'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.113),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths are from the 'Cisco-IOS-XR-qos-ma-sat-cfg' model which
+  is configuration data, not operational data as requested. The expectation is to
+  monitor QoS policy-map statistics (interfaces, class counters, drops) which are
+  operational data under 'Cisco-IOS-XR-qos-ma-oper'. The candidate's sensor-paths
+  are related to QoS but do not match the operational telemetry paths expected for
+  statistics monitoring, thus only partial credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 170f93a819e3b091
+trace_id: tr-b69760e25262e97f4e0b19a7077fb636
+valid: true

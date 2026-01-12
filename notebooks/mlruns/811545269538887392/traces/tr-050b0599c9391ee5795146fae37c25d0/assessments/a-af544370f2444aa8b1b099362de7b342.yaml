@@ -1,0 +1,21 @@
+assessment_id: a-af544370f2444aa8b1b099362de7b342
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:12:00.510Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:12:00.510Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00042079999999999993'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.117, and port
+  57500, matching the hard requirements. However, the sensor-path is incorrect and
+  unrelated to the requested PTP operational data paths (global summary, node summary,
+  packet counters). The sensor-group and subscription names differ but that is acceptable.
+  The encoding is correct. Due to the incorrect sensor-path, the score is low despite
+  correct transport and destination details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8ee5ff718971f9e5
+trace_id: tr-050b0599c9391ee5795146fae37c25d0
+valid: true

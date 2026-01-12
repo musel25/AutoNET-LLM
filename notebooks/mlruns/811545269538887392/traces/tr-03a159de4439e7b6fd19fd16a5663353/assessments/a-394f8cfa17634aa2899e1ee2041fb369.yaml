@@ -1,0 +1,22 @@
+assessment_id: a-394f8cfa17634aa2899e1ee2041fb369
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:51.295Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:08:51.295Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00049'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config uses the correct IP (192.0.2.125), port (57500), transport
+  (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements.
+  However, the sensor-paths are unrelated to LDP neighbors, label bindings, and per-node
+  LDP stats; they reference rcmd and lldp instead of mpls-ldp. The sensor-group name
+  and subscription name differ but that is acceptable. Sample interval is correct.
+  Overall, the config fails to monitor the requested LDP telemetry data, resulting
+  in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: dade435d3c86ea3e
+trace_id: tr-03a159de4439e7b6fd19fd16a5663353
+valid: true

@@ -1,0 +1,1 @@
+{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven config to stream NCS4K frequency synchronization operational data (summary, SSM, interface data). Use gRPC no TLS to 192.0.2.118:57500."}

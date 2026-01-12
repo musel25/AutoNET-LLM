@@ -1,0 +1,23 @@
+assessment_id: a-55c7e3cd9a07400d9cf04303b31fac0c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:52.876Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:00:52.876Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005176'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, and includes relevant sensor-paths related to IPv4 ACL and prefix-list operational
+  data, including counters and OOR details. However, the sensor-paths differ from
+  the reference, using different model paths and some additional unrelated paths (traffic-collector).
+  The destination-group and subscription naming and structure differ, and the encoding
+  is specified differently but acceptable. Overall, the core requirements are met,
+  but the sensor-paths and structure are not fully aligned with the reference, leading
+  to a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6f4e850eb7774eb7
+trace_id: tr-37d2548300149989be27f41771b36952
+valid: true

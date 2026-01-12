@@ -1,0 +1,23 @@
+assessment_id: a-5228939ef79646d8ac76f5f4d12cd970
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:25.081Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:08:25.081Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005176'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate configuration does not match the user's request or the expected
+  configuration. It configures telemetry for ISIS statistics and unrelated sensor
+  paths, not for platform inventory and hardware state (FRU inventory entities and
+  operational status). The server IP and port match, and the transport is grpc no-tls,
+  but the sensor paths are unrelated to the requested telemetry data. The sample interval
+  is 300000 ms (5 minutes) instead of the requested 120000 ms (2 minutes). Encoding
+  is gpb instead of self-describing-gpb as expected. Overall, the configuration is
+  incorrect and does not fulfill the user's request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d79e9d403957d1a8
+trace_id: tr-924816e9a6d5edc5648b9647f55efcf5
+valid: true

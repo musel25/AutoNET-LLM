@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry configuration
+  for CEF/FIB operational monitoring (forwarding entries and statistics). Use gRPC
+  with no TLS. Telemetry server 192.0.2.112 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:21:17.295Z'
+response_preview: '"telemetry model-driven\n sensor-group CEF-FIB-MONITOR\n  sensor-path
+  Cisco-IOS-XR-fib-common-oper:fib/forwarding-entries/forwarding-entry\n  sensor-path
+  Cisco-IOS-XR-fib-common-oper:fib/forwarding-statistics/forwarding-statistic\n !\n
+  destination-group DG-GRPC\n  address-family ipv4\n   destination 192.0.2.112\n    port
+  57500\n    encoding self-describing-gpb\n    protocol grpc no-tls\n !\n subscription
+  SUB-CEF-FIB\n  sensor-group-id CEF-FIB-MONITOR sample-interval 30000\n  destination-group-id
+  DG-GRPC\n !"'
+state: OK
+trace_id: tr-e4ab3d627866f02fda7d2677f2e01ba9
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

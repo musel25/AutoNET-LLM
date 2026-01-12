@@ -1,0 +1,21 @@
+assessment_id: a-7fa84b22e80848768a7054f16a6633a3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:26.591Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:18:26.591Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004548'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses the specified IP (192.0.2.131), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). Sensor-paths
+  include clock status and associations as requested, but uses 'associations-detail'
+  instead of 'statistics' which is slightly different but related. Sample interval
+  is 60000 ms (60 seconds) as requested. Naming differences and ordering are acceptable.
+  Overall, the config meets the hard requirements with minor deviation in sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: df51845668193673
+trace_id: tr-14170a9b8e18185a59ac4b889f262fa0
+valid: true

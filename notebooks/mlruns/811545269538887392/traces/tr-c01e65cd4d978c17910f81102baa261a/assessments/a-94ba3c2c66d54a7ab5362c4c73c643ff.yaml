@@ -1,0 +1,24 @@
+assessment_id: a-94ba3c2c66d54a7ab5362c4c73c643ff
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:09.731Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:06:09.731Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006115999999999999'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: 'The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.130),
+  and port (57500), and sets the sample interval to 30000 ms as requested. The encoding
+  is self-describing-gpb, matching expectations. However, the sensor-paths differ
+  significantly: the candidate uses Cisco-IOS-XR-ipv6-ospf-oper with paths ospf/instances/instance/areas,
+  interfaces/interface, neighbors/neighbor, while the expectation uses Cisco-IOS-XR-ipv6-ospfv3-oper
+  with paths ospfv3/processes/process/vrfs/vrf/areas, interfaces, neighbors. The candidate''s
+  sensor-paths are related to OSPFv3 but not the exact model or paths expected, which
+  may affect data relevance. Naming and ordering differences are acceptable. Overall,
+  the config meets transport and destination requirements but partially matches sensor-paths.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 20ab066bd5feef1a
+trace_id: tr-c01e65cd4d978c17910f81102baa261a
+valid: true

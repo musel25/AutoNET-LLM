@@ -1,0 +1,16 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for VRRP operational monitoring (summary + IPv4/IPv6 virtual routers). Use gRPC
+  with no TLS. Destination is 192.0.2.114 port 57500."}'
+request_time: '2026-01-12T19:03:09.079Z'
+response_preview: '"telemetry {\n  version: 2\n  destination_group {\n    name: \"vrrp_monitoring\"\n    type:
+  \"grpc\"\n    address: \"192.0.2.114\"\n    port: 57500\n    no_tls: true\n  }\n  subscription
+  {\n    name: \"vrrp_summary_subscription\"\n    destination_group: \"vrrp_monitoring\"\n    encoding:
+  \"proto\"\n    stream: \"telemetry\"\n    paths: [\n      \"/Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv4\",\n      \"/Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv6\",\n      \"/Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv4/virtual-routers/virtual-router\",\n      \"/Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv6/virtual-routers/virtual-router\",\n      \"/Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv4/virtual-routers\",\n      \"/Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv6/virtual-routers\",\n      \"/Cisco-IOS-XR-iedge4710-oper:subscriber/session/nodes/node/srg-roles/srg-role/ipv4-address-vrf-summaries/ipv4-address-vrf-summary\"\n    ]\n    sample_interval:
+  300000  // 5 minutes in milliseconds\n  }\n}"'
+state: OK
+trace_id: tr-bb50c7e93d04d4b005ea430832ea3c65
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

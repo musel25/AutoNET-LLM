@@ -1,0 +1,22 @@
+assessment_id: a-1bebf7921a12491d97e5ed2a64d0c954
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:04.264Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:48:04.264Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004504'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC with no TLS, and the IP address
+  and port match the user request. However, the candidate uses 'telemetry subscription'
+  instead of 'telemetry model-driven' and lacks the destination-group and address-family
+  structure expected. The sensor-paths are similar but differ in namespace and path
+  format, which may cause issues. Encoding is set to 'grpc' instead of 'self-describing-gpb'
+  as in the expectation. Overall, the core elements are present but the structure
+  and encoding differ from the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: e518e314aedf769b
+trace_id: tr-8019497fa730f6dadddea8f9a98ef9b3
+valid: true

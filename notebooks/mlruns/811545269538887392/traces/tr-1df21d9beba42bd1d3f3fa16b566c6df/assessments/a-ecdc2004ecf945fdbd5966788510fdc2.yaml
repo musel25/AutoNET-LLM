@@ -1,0 +1,23 @@
+assessment_id: a-ecdc2004ecf945fdbd5966788510fdc2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:41.521Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:04:41.521Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005156'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses the specified IP (192.0.2.117), port
+  (57500), and gRPC with no TLS, fulfilling the hard requirements. However, the sensor-paths
+  used are from the BGP operational model (/Cisco-IOS-XR-ipv4-bgp-oper:bgp/vrfs/vrf
+  and route-targets), which are related but not the expected VRF operational model
+  paths (/Cisco-IOS-XR-infra-rsi-oper:rsi/vrfs/vrf and related). The candidate includes
+  state variables which are not requested and misses the encoding specification (self-describing-gpb).
+  Overall, the config is partially correct but does not fully match the expected sensor-paths
+  and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bcd68b5a4a9a0991
+trace_id: tr-1df21d9beba42bd1d3f3fa16b566c6df
+valid: true

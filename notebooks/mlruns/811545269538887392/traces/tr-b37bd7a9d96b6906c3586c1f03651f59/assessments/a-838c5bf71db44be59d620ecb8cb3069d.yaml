@@ -1,0 +1,22 @@
+assessment_id: a-838c5bf71db44be59d620ecb8cb3069d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:30.237Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:21:30.237Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048359999999999994'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.116),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths differ from the expected ones; the candidate uses broader
+  paths (neighbors and interfaces) rather than the more specific paths under nodes/node/neighbor-summary
+  and neighbor-interfaces. This is a partial mismatch but still related to IPv6 Neighbor
+  Discovery operational data. Naming and ordering differences are acceptable. Overall,
+  the config is mostly correct but sensor-paths are not fully aligned with expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5dad3852dfc5bbde
+trace_id: tr-b37bd7a9d96b6906c3586c1f03651f59
+valid: true

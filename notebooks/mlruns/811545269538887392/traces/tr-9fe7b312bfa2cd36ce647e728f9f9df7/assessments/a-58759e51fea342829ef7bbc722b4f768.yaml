@@ -1,0 +1,22 @@
+assessment_id: a-58759e51fea342829ef7bbc722b4f768
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:52.876Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:52:52.876Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004632'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: The candidate config correctly uses gRPC no-tls, the correct IP (192.0.2.111),
+  and port (57500), and self-describing-gpb encoding, meeting the hard requirements.
+  However, the sensor-paths are generic and do not match the expected detailed Cisco
+  IOS XR model-driven paths for IPv4 ACL and prefix-list operational data including
+  counters and OOR details. The sample-interval is different but leniently accepted.
+  Overall, the config is functional but lacks precise sensor-paths as per expectations,
+  resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a2d7688f742c5ee0
+trace_id: tr-9fe7b312bfa2cd36ce647e728f9f9df7
+valid: true

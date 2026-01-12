@@ -1,0 +1,1103 @@
+trace_id,prompt,expected,candidate,score,rationale
+tr-6cc346fcde2d080d6ebf1bba9423495f,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for SR-TE / XTC operational monitoring (policies + forwarding + SRMS). Use gRPC with no TLS. Telemetry server is 192.0.2.119 port 57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for SR-TE / XTC operational monitoring (policies + forwarding + SRMS). Use gRPC with no TLS. Telemetry server is 192.0.2.119 port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group SR-TE-STATS
+  sensor-path Cisco-IOS-XR-segment-routing-srv6-oper:srv6/active/sids/sid
+  sensor-path Cisco-IOS-XR-segment-routing-srv6-oper:srv6/active/locators/locator
+  sensor-path Cisco-IOS-XR-signalling-namespaces-oper:signalling/counters
+!
+ subscription SUB-SR-TE
+  sensor-group-id SR-TE-STATS sample-interval 30000
+  destination-group DG-SR-TE
+!
+ destination-group DG-SR-TE
+  address-family ipv4 192.0.2.119 port 57500
+   encoding json
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses the correct IP, port, and transport (grpc no-tls) as required. However, the sensor-paths are unrelated to the requested SR-TE / XTC operational monitoring (policies + forwarding + SRMS). The candidate config uses sensor-paths related to srv6 and signalling counters, which do not match the expected sensor-paths for xtc/policies, xtc/forwarding, and srms. Encoding is json instead of self-describing-gpb as in the expectation, which is a minor deviation but noted. Overall, the config meets transport and destination requirements but fails on relevant sensor-paths and encoding, resulting in a low score."
+tr-420a79ef6386685749d3f31946a9020d,"Create Cisco IOS XR 7.0.1 telemetry model-driven config to stream NCS4K frequency synchronization operational data (summary, SSM, interface data). Use gRPC no TLS to 192.0.2.118:57500.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry model-driven config to stream NCS4K frequency synchronization operational data (summary, SSM, interface data). Use gRPC no TLS to 192.0.2.118:57500.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group NCS4K-STATS
+  sensor-path Cisco-IOS-XR-nto-misc-oper:memory-summary/nodes/node/summary
+  sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization
+  sensor-path Cisco-IOS-XR-pfi-im-cmd-oper:interfaces/interface-xr/interface
+!
+ subscription SUB-NCS4K
+  sensor-group-id NCS4K-STATS sample-interval 30000
+  destination-group DG-NCS4K
+!
+ destination-group DG-NCS4K
+  address-family ipv4 192.0.2.118 port 57500
+   encoding gpb
+   protocol gpb
+ !
+!
+!",0.0,"The candidate config does not match the hard requirements: it uses incorrect sensor-paths unrelated to NCS4K frequency synchronization, uses gpb encoding and protocol instead of grpc no-tls, and lacks the correct transport and encoding settings. The IP and port are correct, but the core telemetry data and transport protocol are incorrect, resulting in a complete mismatch."
+tr-8d931204b50c10d61dcb41da05c5552a,"Generate Cisco IOS XR 7.0.1 model-driven telemetry configuration for PTP operational data (global summary, node summary, packet counters). Use gRPC with no TLS. Collector is 192.0.2.117 port 57500.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 model-driven telemetry configuration for PTP operational data (global summary, node summary, packet counters). Use gRPC with no TLS. Collector is 192.0.2.117 port 57500.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group PTP-STATS
+  sensor-path Cisco-IOS-XR-ptp-oper:ptp/nodes/node/neighbor-details
+  sensor-path Cisco-IOS-XR-ptp-oper:ptp/nodes/node/statistics
+!
+ subscription SUB-PTP
+  sensor-group-id PTP-STATS sample-interval 30000
+  destination-group DG-PTP
+!
+ destination-group DG-PTP
+  address-family ipv4 192.0.2.117 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses the correct IP (192.0.2.117), port (57500), and transport protocol (grpc no-tls) as required. However, the sensor-paths are incorrect and unrelated to the requested PTP operational data (global summary, node summary, packet counters). The candidate uses 'neighbor-details' and 'statistics' instead of the expected 'summary', 'node summary', and 'packet-counters'. The encoding is 'gpb' instead of the expected 'self-describing-gpb'. The subscription and destination group naming differ but that is acceptable. Overall, the config meets hard requirements on IP, port, and transport but fails on sensor-paths and encoding, resulting in a low score."
+tr-5d8603bd95a5ac892b50db9bc7ba46ad,Create Cisco IOS XR 7.0.1 telemetry model-driven configuration for IPv6 Neighbor Discovery operational monitoring (neighbors + interfaces). Use gRPC no TLS to 192.0.2.116 port 57500.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry model-driven configuration for IPv6 Neighbor Discovery operational monitoring (neighbors + interfaces). Use gRPC no TLS to 192.0.2.116 port 57500.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group IPv6-ND-STATS
+  sensor-path Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/nodes/node/neighbor-interfaces/neighbor-interface/host-addresses/host-address
+  sensor-path Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/nodes/node/interfaces/interface
+!
+ subscription SUB-IPv6-ND
+  sensor-group-id IPv6-ND-STATS sample-interval 30000
+  destination-group DG-IPv6-ND
+!
+ destination-group DG-IPv6-ND
+  address-family ipv4 192.2.2.116 port 57500
+   encoding self-describing-gpb
+   protocol gRPC no-tls
+ !
+!
+!",0.3,"The candidate config uses incorrect IP address (192.2.2.116 instead of 192.0.2.116) and address-family ipv4 instead of ipv6 is acceptable since the prompt does not specify address-family but the IP is IPv4. The transport protocol is correct (gRPC no-tls) and encoding matches. Sensor-paths are related to IPv6 Neighbor Discovery but differ from the reference; candidate includes host-address specifically, while reference includes neighbor-summary and host-addresses. Naming and ordering differences are acceptable. Overall, the IP mismatch is a significant error, and sensor-paths are somewhat related but not fully aligned."
+tr-d40af74786166fe602ba16b598eb3a50,I need Cisco IOS XR 7.0.1 model-driven telemetry config for NTP operational health (peer status + associations). Use gRPC no TLS to collector 192.0.2.115:57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+I need Cisco IOS XR 7.0.1 model-driven telemetry config for NTP operational health (peer status + associations). Use gRPC no TLS to collector 192.0.2.115:57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group NTP-STATS
+  sensor-path Cisco-IOS-XR-ntp-oper:ntp/processes/process/default/volumes
+  sensor-path Cisco-IOS-XR-ntp-oper:ntp/processes/process/default/neighbors/neighbor
+  sensor-path Cisco-IOS-XR-ntp-oper:ntp/processes/process/default/statistics
+!
+ subscription SUB-NTP
+  sensor-group-id NTP-STATS sample-interval 30000
+  destination-group DG-NTP
+!
+ destination-group DG-NTP
+  address-family ipv4 192.0.2.115 port 57500
+   encoding gpb
+   protocol gRPC no-tls
+ !
+!
+!",0.4,"The candidate config uses the correct IP (192.0.2.115), port (57500), and transport protocol (gRPC no-tls), which meets the hard requirements. However, the sensor-paths are from a different YANG model (Cisco-IOS-XR-ntp-oper) and do not clearly correspond to the expected NTP operational health paths (peer status and associations) from Cisco-IOS-XR-ip-ntp-oper. The encoding is 'gpb' instead of 'self-describing-gpb' as expected, which is a minor deviation. The sample-interval is different but leniently accepted. Overall, the config partially meets the requirements but the sensor-paths are not clearly related to the requested operational health data, leading to a moderate penalty."
+tr-c50fed459e1f52d6c30b815396d8095a,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for VRRP operational monitoring (summary + IPv4/IPv6 virtual routers). Use gRPC with no TLS. Destination is 192.0.2.114 port 57500.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for VRRP operational monitoring (summary + IPv4/IPv6 virtual routers). Use gRPC with no TLS. Destination is 192.0.2.114 port 57500.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group VRRP-STATS
+  sensor-path Cisco-IOS-XR-vrrp-oper:vrrp/instances/instance/instance-active/default-vrrp-process/process-information
+  sensor-path Cisco-IOS-XR-vrrp-oper:vrrp/instances/instance/instance-active/default-vrrp-process/neighbor-details/neighbor-detail
+  sensor-path Cisco-IOS-XR-vrrp-oper:vrrp/instances/instance/instance-active/default-vrrp-process/statistics
+!
+ subscription SUB-VRRP
+  sensor-group-id VRRP-STATS sample-interval 300000
+  destination-group DG-VRRP
+!
+ destination-group DG-VRRP
+  address-family ipv4 192.0.2.114 port 57500
+   encoding self-describing-gpb
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses the correct IP (192.0.2.114), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb), which meets the hard requirements. However, the sensor-paths are from a different model (Cisco-IOS-XR-vrrp-oper) and do not match the expected sensor-paths for VRRP summary and IPv4/IPv6 virtual routers from Cisco-IOS-XR-ipv4-vrrp-oper. The sensor-paths are related to VRRP but are not the requested ones, so the config is partially correct but not fully aligned with the request."
+tr-a3a7446aca7dd6eeaa9a53ec999bcc0f,Create Cisco IOS XR 7.0.1 model-driven telemetry configuration to monitor RSVP operational data (including ISSU status and standby). Use gRPC no TLS to 192.0.2.113:57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 model-driven telemetry configuration to monitor RSVP operational data (including ISSU status and standby). Use gRPC no TLS to 192.0.2.113:57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group RSVP-STATS
+  sensor-path Cisco-IOS-XR-evp-oper:evp/nodes/node/summary
+  sensor-path Cisco-IOS-XR-rsvp-oper:rvp/active/active/xconnects
+!
+ subscription SUB-RSVP
+  sensor-group-id RSVP-STATS sample-interval 300000
+  destination-group DG-RSVP
+!
+ destination-group DG-RSVP
+  address-family ipv4 192.0.2.113 port 57500
+   encoding json
+   protocol gpb
+ !
+!
+!",0.2,"The candidate config uses incorrect sensor-paths unrelated to RSVP operational data and ISSU status. The transport protocol is 'gpb' instead of 'grpc no-tls', and encoding is 'json' instead of 'self-describing-gpb'. The IP and port are correct. Overall, the config does not meet the hard requirements and uses irrelevant sensor-paths."
+tr-f4e069a21de852a284da50a879e63019,"Generate Cisco IOS XR 7.0.1 MDT telemetry configuration for MPLS LSD operational data (clients, interfaces, and label-range). Use gRPC with no TLS. Collector 192.0.2.112 port 57500.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 MDT telemetry configuration for MPLS LSD operational data (clients, interfaces, and label-range). Use gRPC with no TLS. Collector 192.0.2.112 port 57500.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group MPLS-LSD-STATS
+  sensor-path Cisco-IOS-XR-mpls-spid-oper:mpls/signalling/counters
+  sensor-path Cisco-IOS-XR-mpls-l2vpn-oper:mpls/l2vpn/active/xconnects
+  sensor-path Cisco-IOS-XR-mpls-l2vpn-oper:mpls/l2vpn/active/l2vpn-collaborators
+!
+ subscription SUB-MPLS-LSD
+  sensor-group-id MPLS-LSD-STATS sample-interval 30000
+  destination-group DG-MPLS-LSD
+!
+ destination-group DG-MPLS-LSD
+  address-family ipv4 192.0.2.112 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.2,"The candidate config uses incorrect sensor-paths unrelated to MPLS LSD operational data; it includes MPLS signalling counters and L2VPN data instead of clients, interfaces, and label-range. The IP, port, and transport protocol (grpc no-tls) are correct, but encoding is 'gpb' instead of 'self-describing-gpb' as expected. Sensor-group and subscription names differ but are acceptable. Overall, the config fails to meet the core requirement of correct sensor-paths and encoding."
+tr-e922d43ca7b0646177894e7b7c0457fd,Create Cisco IOS XR 7.0.1 telemetry model-driven config to stream IPv4 ACL and prefix-list operational data (counters/entries and OOR details). Use gRPC no TLS to 192.0.2.111:57500. Pick relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry model-driven config to stream IPv4 ACL and prefix-list operational data (counters/entries and OOR details). Use gRPC no TLS to 192.0.2.111:57500. Pick relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group IPv4-ACL-STATS
+  sensor-path Cisco-IOS-XR-ip-pfilter-oper:ipv4-acl-and-prefix-list/access-list-manager/access-lists/access-list/sequence-numbers/sequence-number
+  sensor-path Cisco-IOS-XR-ip-pfilter-oper:ipv4-acl-and-prefix-list/access-lists/access-lists/access-list/latest/access-list-element
+!
+ subscription SUB-IPv4-ACL
+  sensor-group-id IPv4-ACL-STATS sample-interval 30000
+  destination-group DG-IPv4-ACL
+!
+ destination-group DG-IPv4-ACL
+  address-family ipv4 192.2.2.111 port 57500
+   encoding gpb
+   protocol gRPC no-tls
+ !
+!
+!",0.3,"The candidate config uses incorrect IP address (192.2.2.111 vs 192.0.2.111), wrong encoding (gpB vs self-describing-gpb), and has sensor-paths that do not match the expected model (Cisco-IOS-XR-ip-pfilter-oper vs Cisco-IOS-XR-ipv4-acl-oper). The transport protocol is correct (gRPC no-tls). Sensor-paths are related but not the expected ones, and the sample-interval differs but that is lenient. Overall, the config partially meets the requirements but has significant mismatches in key parameters."
+tr-8c9bf0104c22f45e33263e2358367814,Generate Cisco IOS XR 7.0.1 model-driven telemetry configuration to monitor ARP operational state and statistics (including ARP-GMP VRF info). Use gRPC with no TLS. Telemetry collector is 192.0.2.110 port 57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 model-driven telemetry configuration to monitor ARP operational state and statistics (including ARP-GMP VRF info). Use gRPC with no TLS. Telemetry collector is 192.0.2.110 port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group ARP-STATS
+  sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters
+  sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/data-rate
+  sensor-path Cisco-IOS-XR-arp-oper:arp/nodes/node/neighbor-details
+!
+ subscription SUB-ARP
+  sensor-group-id ARP-STATS sample-interval 30000
+  destination-group DG-ARP
+!
+ destination-group DG-ARP
+  address-family ipv4 192.0.2.110 port 57500
+   encoding self-describing-gpb
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses the correct IP, port, transport (grpc no-tls), and encoding, which meets the hard requirements. However, the sensor-paths are unrelated to ARP operational state and ARP-GMP VRF info; they reference interface statistics and generic counters instead of ARP-specific paths. The sensor-group and subscription names differ but that is acceptable. Due to incorrect sensor-paths, the score is low despite correct transport and destination settings."
+tr-72c33b1af9c2e6e586c37aea05b8d263,Create Cisco IOS XR 7.0.1 telemetry model-driven configuration that exports interface generic counters and QoS policy-map stats to TWO collectors (primary + backup). Use gRPC with no TLS. Primary collector is 192.0.2.139:57500 and backup collector is 192.0.2.140:57500. Sample interfaces every 30s and QoS every 60s. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry model-driven configuration that exports interface generic counters and QoS policy-map stats to TWO collectors (primary + backup). Use gRPC with no TLS. Primary collector is 192.0.2.139:57500 and backup collector is 192.0.2.140:57500. Sample interfaces every 30s and QoS every 60s. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group IFACE-STATS
+  sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters
+  sensor-path Cisco-IOS-XR-qos-ma-oper:qos/interface-table/interface/input/service-policy-names/service-policy-instance/statistics
+!
+ subscription SUB-IFACE
+  sensor-group-id IFACE-STATS sample-interval 30000
+  destination-group DG-IFACE
+!
+ destination-group DG-IFACE
+  address-family ipv4 192.0.2.139 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+ destination-group DG-IFACE
+  address-family ipv4 192.0.2.140 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.4,"The candidate config correctly uses gRPC no-tls, correct IPs and ports for primary and backup collectors, and includes interface generic counters and QoS policy-map stats sensor-paths. However, it merges both collectors under the same destination-group name 'DG-IFACE' instead of separate groups for primary and backup, which is a significant deviation. Also, the candidate config lacks separate subscriptions for interface and QoS with their respective sample intervals (30s and 60s). The sample interval is only set for interface stats (30000 ms) and QoS stats are not separately sampled at 60000 ms. The sensor-paths for QoS are less comprehensive and do not match the expected detailed QoS paths. Encoding is 'gpb' instead of 'self-describing-gpb' as in expectations, which is a minor mismatch but notable. Overall, the config partially meets requirements but misses key structural and sensor-path details."
+tr-9db4a9b3859530aca1db4234c51acb21,Generate a single Cisco IOS XR 7.0.1 telemetry configuration to stream BOTH (1) ARP entries/summary and (2) LLDP neighbors/interface state to the same collector. Use gRPC with no TLS. Collector is 192.0.2.138:57500. Sample ARP every 60s and LLDP every 30s.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate a single Cisco IOS XR 7.0.1 telemetry configuration to stream BOTH (1) ARP entries/summary and (2) LLDP neighbors/interface state to the same collector. Use gRPC with no TLS. Collector is 192.0.2.138:57500. Sample ARP every 60s and LLDP every 30s.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group ARP-STATS
+  sensor-path Cisco-IOS-XR-arp-oper:arp/nodes/node/neighbor-details/node/neighbor-detail
+  sensor-path Cisco-IOS-XR-arp-oper:arp/nodes/node/arp-interfaces/arp-interface/interface
+!
+ subscription SUB-ARP
+  sensor-group-id ARP-STATS sample-interval 60000
+  destination-group DG-ARP
+!
+ destination-group DG-ARP
+  address-family ipv4 192.0.2.138 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.2,"The candidate config only includes ARP telemetry and omits LLDP telemetry entirely, which is a major deviation from the user request to stream both ARP and LLDP data. The IP address, port, and transport protocol (gRPC no-tls) match the requirements, but the encoding is 'gpb' instead of 'self-describing-gpb' as in the expectation, which is a minor mismatch. Sample interval for ARP is correctly set to 60000 ms (60s), but LLDP sampling is missing. Sensor paths for ARP differ from the expected ones and are less comprehensive, and no LLDP sensor paths are present. Overall, the configuration is incomplete and only partially meets the hard requirements."
+tr-ed51ebf62ee065f1480c50f1b52af46c,Create Cisco IOS XR 7.0.1 telemetry configuration to monitor BGP VPNv4/VPNv6 operational views (L3VPN): per-VRF neighbor/session state and AFI/SAFI summary. Use gRPC with no TLS. Telemetry server is 192.0.2.137 port 57500. Choose relevant sensor-paths and sample every 60 seconds.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry configuration to monitor BGP VPNv4/VPNv6 operational views (L3VPN): per-VRF neighbor/session state and AFI/SAFI summary. Use gRPC with no TLS. Telemetry server is 192.0.2.137 port 57500. Choose relevant sensor-paths and sample every 60 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group L2VPN-STATS
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/active/xconnects
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/active/l2vpn-collaborators
+!
+ subscription SUB-L2VPN
+  sensor-group-id L2VPN-STATS sample-interval 60000
+  destination-group DG-L2VPN
+!
+ destination-group DG-L2VPN
+  address-family ipv4 192.0.2.137 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.0,"The candidate config monitors L2VPN operational data, not BGP VPNv4/VPNv6 L3VPN views as requested. Sensor-paths are unrelated to BGP VRF neighbor/session state or AFI/SAFI summary. IP, port, and transport match, but the core telemetry data is incorrect."
+tr-a0b88d7c76cf32a82a68d729a8c4e11e,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor telemetry/MDT operational health itself: active subscriptions, destination states, and internal counters (drops/errors). Use gRPC with no TLS. Collector 192.0.2.136 port 57500. Sample every 30 seconds.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor telemetry/MDT operational health itself: active subscriptions, destination states, and internal counters (drops/errors). Use gRPC with no TLS. Collector 192.0.2.136 port 57500. Sample every 30 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group ISIS-STATS
+  sensor-path Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/statistics-global
+  sensor-path Cisco-IOS-XR-ipv4-nto-oper:ipv4-tunnels/tunnels/tunnel-heads/tunnel-head
+!
+ subscription SUB-ISIS
+  sensor-group-id ISIS-STATS sample-interval 30000
+  destination-group DG-ISIS
+!
+ destination-group DG-ISIS
+  address-family ipv4 192.0.2.136 port 57500
+   encoding self-describing-gpb
+   protocol grpc no-tls
+ !
+!
+!",0.0,"The candidate config monitors unrelated sensor paths (ISIS and IPv4 tunnels) instead of telemetry/MDT operational health (subscriptions, destination states, counters). Although IP, port, transport, and encoding match, the sensor paths do not meet the hard requirement of monitoring telemetry/MDT health."
+tr-8c8b43b8bb12dd644132aed09f9f007a,Create Cisco IOS XR 7.0.1 telemetry configuration to monitor syslog operational state: logging status/config summary plus recent message counters. Use gRPC with no TLS. Server 192.0.2.135 port 57500. Choose relevant sensor-paths and sample every 2 minutes.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry configuration to monitor syslog operational state: logging status/config summary plus recent message counters. Use gRPC with no TLS. Server 192.0.2.135 port 57500. Choose relevant sensor-paths and sample every 2 minutes.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group SYS-STATS
+  sensor-path Cisco-IOS-XR-nto-misc-oper:memory-summary/nodes/node/summary
+  sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization
+!
+ subscription SUB-SYS-STATS
+  sensor-group-id SYS-STATS sample-interval 60000
+  destination-group DG-SYS-STATS
+!
+ destination-group DG-SYS-STATS
+  address-family ipv4 192.0.2.135 port 57500
+   encoding self-describing-gpb
+   protocol grpc no-tls
+ !
+!
+!",0.0,"The candidate config does not match the user request or expectations. It monitors memory summary and CPU utilization, unrelated to syslog operational state, logging status/config summary, or message counters. The IP, port, transport, and encoding are correct, but sensor-paths are clearly unrelated. Sample interval is 60000 ms (1 min) instead of requested 120000 ms (2 min). Overall, it fails to meet the core telemetry monitoring requirements."
+tr-31d2614ba4cf76a807b25dbadee9bb9d,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for IP SLA operational monitoring: configured operations, latest results, and summary statistics. Use gRPC with no TLS. Telemetry collector is 192.0.2.134 on port 57500. Sample every 30 seconds.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for IP SLA operational monitoring: configured operations, latest results, and summary statistics. Use gRPC with no TLS. Telemetry collector is 192.0.2.134 on port 57500. Sample every 30 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group ISIS-STATS
+  sensor-path Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/levels/level/adjacencies
+  sensor-path Cisco-IOS-XR-pfi-im-cmd-oper:interfaces/interface-xr/interface
+!
+ subscription SUB-ISIS
+  sensor-group-id ISIS-STATS sample-interval 30000
+  destination-group DG-ISIS
+!
+ destination-group DG-ISIS
+  address-family ipv4 192.0.2.134 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.0,"The candidate configuration is for ISIS statistics, not IP SLA operational monitoring as requested. The IP address, port, and transport protocol match, but the sensor paths are unrelated to IP SLA. The encoding is gpb instead of self-describing-gpb as expected. Overall, the configuration does not meet the user's request."
+tr-2778e49ae38196217902d1d14c245a29,"Create Cisco IOS XR 7.0.1 telemetry configuration to monitor Ethernet CFM (Connectivity Fault Management) OAM operational data: maintenance domains, MEP database/status, and CFM counters/statistics. Use gRPC with no TLS. Server 192.0.2.133 port 57500. Sample every 60 seconds.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry configuration to monitor Ethernet CFM (Connectivity Fault Management) OAM operational data: maintenance domains, MEP database/status, and CFM counters/statistics. Use gRPC with no TLS. Server 192.0.2.133 port 57500. Sample every 60 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group CFM-STATS
+  sensor-path Cisco-IOS-XR-pfi-im-cfm-oper:cmd-cmds/statistics
+  sensor-path Cisco-IOS-XR-ethernet-cfm-oper:ethernet-cfm-oper/ethernet-cfm-oper/interfaces/interface/interface/layer-1/interface
+!
+ subscription SUB-CFM
+  sensor-group-id CFM-STATS sample-interval 60000
+  destination-group DG-CFM
+!
+ destination-group DG-CFM
+  address-family ipv4 192.0.2.133 port 57500
+   encoding self-describing-gpb
+   protocol grpc no-tls
+ !
+!
+!",0.4,"The candidate config uses the correct IP (192.0.2.133), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb), which meets the hard requirements. However, the sensor-paths are incorrect and unrelated to the requested Ethernet CFM operational data (maintenance domains, MEP database/status, and CFM counters/statistics). The sample interval is correctly set to 60000 ms (60 seconds). The naming and ordering differences are acceptable, but the sensor-paths do not match the expected ones, which is a significant issue."
+tr-ebbd6ab2af7c3ff1bfe9407128338898,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for PTP (Precision Time Protocol) operational monitoring: clock, port state, and foreign-master/best-master info. Use gRPC with no TLS. Collector 192.0.2.132:57500. Sample every 30 seconds.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for PTP (Precision Time Protocol) operational monitoring: clock, port state, and foreign-master/best-master info. Use gRPC with no TLS. Collector 192.0.2.132:57500. Sample every 30 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group PTP-STATS
+  sensor-path Cisco-IOS-XR-ptp-oper:ptp/nodes/node/neighbor-details
+  sensor-path Cisco-IOS-XR-ptp-oper:ptp/nodes/node/clock-offset
+  sensor-path Cisco-IOS-XR-ptp-oper:ptp/nodes/node/statistics
+!
+ subscription SUB-PTP
+  sensor-group-id PTP-STATS sample-interval 30000
+  destination-group DG-PTP
+!
+ destination-group DG-PTP
+  address-family ipv4 192.0.2.132 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses the correct IP (192.0.2.132), port (57500), and transport protocol (grpc no-tls) as required. However, the sensor-paths are incorrect and unrelated to the requested PTP operational monitoring of clock, port state, and foreign-master/best-master info. The candidate uses different sensor-paths (neighbor-details, clock-offset, statistics) which do not match the expected paths (ptp/clock, ptp/ports, ptp/foreign-masters). The encoding is gpb instead of the expected self-describing-gpb. Sample interval is correct at 30000 ms (30 seconds). Overall, the config partially meets hard requirements but fails on sensor-path relevance and encoding."
+tr-930d389a956641c3d1d68126abbe55a5,"Create Cisco IOS XR 7.0.1 telemetry configuration to stream NTP operational state: clock status, associations/peers, and NTP statistics. Use gRPC with no TLS. Server 192.0.2.131 port 57500. Choose relevant sensor-paths and sample every 60 seconds.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry configuration to stream NTP operational state: clock status, associations/peers, and NTP statistics. Use gRPC with no TLS. Server 192.0.2.131 port 57500. Choose relevant sensor-paths and sample every 60 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group NTP-STATS
+  sensor-path Cisco-IOS-XR-ntp-oper:ntp/processes/process/default/volumes
+  sensor-path Cisco-IOS-XR-ntp-oper:ntp/processes/process/default/locations/location
+  sensor-path Cisco-IOS-XR-ntp-oper:ntp/processes/process/default/statistics
+!
+ subscription SUB-NTP
+  sensor-group-id NTP-STATS sample-interval 60000
+  destination-group DG-NTP
+!
+ destination-group DG-NTP
+  address-family ipv4 192.0.2.131 port 57500
+   encoding json
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses incorrect sensor-paths unrelated to NTP operational state and uses 'json' encoding instead of the expected 'self-describing-gpb'. The IP, port, and transport protocol (grpc no-tls) are correct. Sample interval is correctly set to 60000 ms. Naming differences are acceptable, but sensor-paths must be relevant to NTP operational state as requested."
+tr-ae9fe6f7ad52fe10a38f43c5e51cf972,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor OSPFv3 (IPv6 OSPF) operational state: areas, interfaces, and neighbors. Use gRPC with no TLS. Telemetry collector is 192.0.2.130 on port 57500. Choose relevant sensor-paths and sample every 30 seconds.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor OSPFv3 (IPv6 OSPF) operational state: areas, interfaces, and neighbors. Use gRPC with no TLS. Telemetry collector is 192.0.2.130 on port 57500. Choose relevant sensor-paths and sample every 30 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group OSPF-STATS
+  sensor-path Cisco-IOS-XR-ipv6-ospf-oper:ipv6-ospf/processes/process/default-vrf/areas/area
+  sensor-path Cisco-IOS-XR-ipv6-ospf-oper:ipv6-ospf/processes/process/default-vrf/neighbor-details/neighbor-detail
+  sensor-path Cisco-IOS-XR-ipv6-ospf-oper:ipv6-ospf/processes/process/default-vrf/statistics
+!
+ subscription SUB-OSPF
+  sensor-group-id OSPF-STATS sample-interval 30000
+  destination-group DG-OSPF
+!
+ destination-group DG-OSPF
+  address-family ipv4 192.0.2.130 port 57500
+   encoding self-describing-gpb
+   protocol grpc no-tls
+ !
+!
+!",0.7,"The candidate config correctly uses the specified IP (192.0.2.130), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). It includes sensor-paths related to OSPFv3 operational data such as areas and neighbors, but the sensor-paths reference 'ipv6-ospf-oper' instead of the expected 'ipv6-ospfv3-oper' model and do not include interfaces explicitly. The naming of sensor-groups and destination-groups differs but this is acceptable. Sample interval is correctly set to 30000 ms (30 seconds). Overall, the config is mostly correct but the sensor-paths are not fully aligned with the expected OSPFv3 model."
+tr-b44bfce60c7ea89d6ab1e84e1d6ee88c,"Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor system resource pressure: CPU utilization, memory utilization, and top processes (process list). Use gRPC with no TLS. Collector 192.0.2.129:57500. Use a 30s sample interval.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor system resource pressure: CPU utilization, memory utilization, and top processes (process list). Use gRPC with no TLS. Collector 192.0.2.129:57500. Use a 30s sample interval.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group SYS-STATS
+  sensor-path Cisco-IOS-XR-nto-misc-oper:memory-summary/nodes/node/summary
+  sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization
+  sensor-path Cisco-IOS-XR-shellutil-filesystem-oper:file-system/node/file-system-resources
+!
+ subscription SUB-SYS-STATS
+  sensor-group-id SYS-STATS sample-interval 30000
+  destination-group DG-SYS-STATS
+!
+ destination-group DG-SYS-STATS
+  address-family ipv4 192.0.2.129 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.6,"The candidate config uses the correct IP (192.0.2.129), port (57500), and transport protocol (grpc no-tls) as required. The sample interval is correctly set to 30000 ms (30s). However, the sensor paths differ: candidate includes memory-summary, cpu-utilization, and file-system-resources, while the expectation is cpu-utilization, memory-utilization, and processes. The candidate's memory sensor path is different and the process monitoring is missing or replaced by filesystem resources, which is unrelated. Encoding differs: candidate uses gpb, expectation uses self-describing-gpb. These differences reduce the score but the core telemetry setup is mostly correct."
+tr-98948ae19b0ae404f4be41d976c13b1b,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor optics/transceivers with extra emphasis on thresholds and lane data (so alarms can be detected). Use gRPC with no TLS. Telemetry server 192.0.2.128 port 57500. Sample every 2 minutes.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor optics/transceivers with extra emphasis on thresholds and lane data (so alarms can be detected). Use gRPC with no TLS. Telemetry server 192.0.2.128 port 57500. Sample every 2 minutes.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group OPTICS-STATS
+  sensor-path Cisco-IOS-XR-controller-coherent-d-s-p-oper:coherent-dsp-oper/coherent-dsp-ports/coherent-dsp-port/coherent-dsp-cmds
+  sensor-path Cisco-IOS-XR-controller-optics-oper:optics-oper/optics-ports/optics-port/optics-info
+!
+ subscription SUB-OPTICS
+  sensor-group-id OPTICS-STATS sample-interval 60000
+  destination-group DG-OPTICS
+!
+ destination-group DG-OPTICS
+  address-family ipv4 192.0.2.128 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.6,"The candidate config correctly uses gRPC no-tls, IP 192.0.2.128, and port 57500 as required. However, the sample interval is 60000 ms (1 minute) instead of the requested 120000 ms (2 minutes). The sensor-paths include optics and coherent-dsp data, but the reference emphasizes optics with thresholds and lane data for alarms, which the candidate partially lacks (no explicit thresholds or lanes sensor-paths). Encoding is gpb instead of self-describing-gpb, which is a minor difference but notable. Overall, the config is mostly aligned but misses key sensor-path details and sample interval."
+tr-45cf0988e655696fc4508fc5f628b6e6,Create a single Cisco IOS XR 7.0.1 telemetry configuration that streams BOTH (1) interface generic counters and data-rate and (2) BGP neighbor/session operational views to the SAME collector. Use gRPC with no TLS. Collector is 192.0.2.127:57500. Use 30s sampling for interfaces and 15s sampling for BGP.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create a single Cisco IOS XR 7.0.1 telemetry configuration that streams BOTH (1) interface generic counters and data-rate and (2) BGP neighbor/session operational views to the SAME collector. Use gRPC with no TLS. Collector is 192.0.2.127:57500. Use 30s sampling for interfaces and 15s sampling for BGP.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group BGP-STATS
+  sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/default-vrf/process-info
+  sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/default-vrf/neighbors/neighbor
+  sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/default-vrf/sessions
+!
+ subscription SUB-BGP
+  sensor-group-id BGP-STATS sample-interval 30000
+  destination-group DG-BGP
+!
+ destination-group DG-BGP
+  address-family ipv4 192.0.2.127 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config only includes BGP sensor paths and omits the required interface generic counters and data-rate sensor paths. It uses the correct IP, port, and gRPC no-tls transport, but the encoding is 'gpb' instead of 'self-describing-gpb' as in the expectation. Also, it uses a single sample interval of 30000ms for BGP, not the requested 15000ms, and does not configure separate subscriptions for interfaces and BGP with their respective sample intervals. The destination group is named differently but that is acceptable. Overall, the config partially meets the requirements but misses key sensor paths and sample intervals."
+tr-75dc3a927ead6a63c9669cf3ca3e33cb,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for ISIS deep operational monitoring: adjacencies, interface state, and SPF/summary statistics. Use gRPC with no TLS. Telemetry server is 192.0.2.126 port 57500. Sample every 60 seconds.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for ISIS deep operational monitoring: adjacencies, interface state, and SPF/summary statistics. Use gRPC with no TLS. Telemetry server is 192.0.2.126 port 57500. Sample every 60 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group ISIS-STATS
+  sensor-path Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/levels/level/adjacencies
+  sensor-path Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/statistics-global
+!
+ subscription SUB-ISIS
+  sensor-group-id ISIS-STATS sample-interval 60000
+  destination-group DG-ISIS
+!
+ destination-group DG-ISIS
+  address-family ipv4 192.0.2.126 port 57500
+   encoding json
+   protocol grpc no-tls
+ !
+!
+!",0.6,"The candidate config correctly uses the specified IP (192.0.2.126), port (57500), and transport protocol (grpc no-tls). It includes sensor-paths related to ISIS adjacencies and statistics, which aligns with the user's request for adjacencies, interface state, and SPF/summary statistics, though the exact sensor-paths differ somewhat from the expectation. The candidate uses JSON encoding instead of self-describing-gpb as in the expectation, which is a minor deviation but acceptable. The sample interval is correctly set to 60000 ms (60 seconds). The sensor-group and destination-group names differ but that is acceptable. Overall, the config meets the hard requirements and mostly aligns with the expected sensor data, but the sensor-paths are not an exact match and encoding differs, so a partial score is given."
+tr-344229c903e54fdbc45378fe53748d50,"Create Cisco IOS XR 7.0.1 telemetry configuration to monitor LDP at higher fidelity: LDP neighbors, label bindings, and per-node LDP stats. Use gRPC with no TLS. Collector 192.0.2.125 on port 57500. Sample every 60 seconds.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry configuration to monitor LDP at higher fidelity: LDP neighbors, label bindings, and per-node LDP stats. Use gRPC with no TLS. Collector 192.0.2.125 on port 57500. Sample every 60 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group LDP-STATS
+  sensor-path Cisco-IOS-XR-evpn-oper:evpn/nodes/node/summary
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/active/l2vpn-collaborators
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/active/xconnects
+!
+ subscription SUB-LDP
+  sensor-group-id LDP-STATS sample-interval 60000
+  destination-group DG-LDP
+!
+ destination-group DG-LDP
+  address-family ipv4 192.2.2.125 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses incorrect IP address (192.2.2.125 vs 192.0.2.125), wrong sensor paths unrelated to LDP (EVPN and L2VPN instead of MPLS LDP neighbors, bindings, and stats), and incorrect encoding (gpB instead of self-describing-gpb). The transport protocol grpc no-tls and port 57500 are correct. Sample interval is correct. Overall, key hard requirements are not met, so score is low."
+tr-378ebd2f7ab2db870da17b1d93011a70,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for platform inventory + hardware state (FRU inventory entities + operational status). Use gRPC with no TLS. Server 192.0.2.124 port 57500. Use a 2-minute sample interval.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for platform inventory + hardware state (FRU inventory entities + operational status). Use gRPC with no TLS. Server 192.0.2.124 port 57500. Use a 2-minute sample interval.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group ISIS-STATS
+  sensor-path Cisco-IOS-XR-isis-oper:isis/instances/instance/levels/level/adjacencies
+!
+ subscription SUB-ISIS
+  sensor-group-id ISIS-STATS sample-interval 300000
+  destination-group DG-ISIS
+!
+ destination-group DG-ISIS
+  address-family ipv4 192.0.2.124 port 57500
+   encoding json
+   protocol grpc no-tls
+ !
+!
+!",0.0,"The candidate configuration is for ISIS statistics telemetry, not platform inventory or hardware state as requested. The sensor paths do not match the expected inventory and hardware state paths. Although the IP, port, transport (grpc no-tls) are correct, the encoding is json instead of self-describing-gpb, and the sample interval is 300000 ms (5 minutes) instead of 120000 ms (2 minutes). Overall, the configuration does not meet the user's request."
+tr-59b885d2a93203a9b5879b948885adf3,"Create Cisco IOS XR 7.0.1 telemetry configuration to monitor RSVP-TE operational state: RSVP interfaces, neighbors, and sessions (for signaling health). Use gRPC with no TLS. Telemetry server is 192.0.2.123 port 57500. Sample every 30 seconds.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry configuration to monitor RSVP-TE operational state: RSVP interfaces, neighbors, and sessions (for signaling health). Use gRPC with no TLS. Telemetry server is 192.0.2.123 port 57500. Sample every 30 seconds.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group RSVP-TE-STATS
+  sensor-path Cisco-IOS-XR-evp-oper:evp/nodes/node/summary
+  sensor-path Cisco-IOS-XR-rsvte-oper:rsvte/tunnels/summary
+!
+ subscription SUB-RSVTE
+  sensor-group-id RSVP-TE-STATS sample-interval 30000
+  destination-group DG-RSVTE
+!
+ destination-group DG-RSVTE
+  address-family ipv4 192.0.2.123 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.4,"The candidate config uses the correct IP (192.0.2.123), port (57500), and transport protocol (grpc no-tls) as required. However, the sensor-paths are incorrect and unrelated to RSVP-TE operational state; they reference evp and rsvte tunnels summary instead of RSVP interfaces, neighbors, and sessions. The encoding used is gpb instead of self-describing-gpb as in the expectation, which is a minor deviation but notable. Sample interval is correctly set to 30000 ms (30 seconds). Overall, the config meets transport and destination requirements but fails on sensor-path accuracy and encoding, resulting in a low score."
+tr-1e3c4587fe942963ceeb560203b11db8,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for MPLS Traffic Engineering (TE) operational monitoring: tunnel states, tunnel statistics, and TE summary. Use gRPC with no TLS. Collector 192.0.2.122:57500. Use a 60s sample interval.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for MPLS Traffic Engineering (TE) operational monitoring: tunnel states, tunnel statistics, and TE summary. Use gRPC with no TLS. Collector 192.0.2.122:57500. Use a 60s sample interval.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group MPLS-TE-STATS
+  sensor-path Cisco-IOS-XR-mpls-te-oper:mpls-te/p2mp/tunnels/tunnel-heads/tunnel-head
+  sensor-path Cisco-IOS-XR-mpls-te-oper:mpls-te/signalling/counters
+  sensor-path Cisco-IOS-XR-mpls-te-oper:mpls-te/tunnels/summary
+!
+ subscription SUB-MPLS-TE
+  sensor-group-id MPLS-TE-STATS sample-interval 60000
+  destination-group DG-MPLS-TE
+!
+ destination-group DG-MPLS-TE
+  address-family ipv4 192.0.2.122 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.6,"The candidate config correctly uses the specified IP (192.0.2.122), port (57500), and transport protocol (grpc no-tls) as required. The sample interval is set to 60000 ms (60s), matching the request. However, the sensor paths differ from the expected ones: the candidate uses 'p2mp/tunnels/tunnel-heads/tunnel-head', 'signalling/counters', and 'tunnels/summary', which are related but not exactly the requested 'tunnels', 'tunnel-statistics', and 'summary'. The encoding is 'gpb' instead of the expected 'self-describing-gpb'. Naming and ordering differences are acceptable. Overall, the config mostly meets the hard requirements but has some deviations in sensor paths and encoding, leading to a moderate score."
+tr-73893228e2faed8798ee91cd0d0003e5,Create Cisco IOS XR 7.0.1 telemetry configuration to stream IPv4 ARP operational data (ARP entries + summary + per-node stats). Use gRPC with no TLS. Server 192.0.2.121 port 57500. Pick relevant sensor-paths and use 60s sampling.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry configuration to stream IPv4 ARP operational data (ARP entries + summary + per-node stats). Use gRPC with no TLS. Server 192.0.2.121 port 57500. Pick relevant sensor-paths and use 60s sampling.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group IPv4-ARP-STATS
+  sensor-path Cisco-IOS-XR-ipv4-arp-oper:ipv4-arp/nodes/node/neighbor-details/node/neighbor-detail
+  sensor-path Cisco-IOS-XR-ipv4-arp-oper:ipv4-arp/nodes/node/arp-interfaces/arp-interface/interface
+!
+ subscription SUB-IPv4-ARP
+  sensor-group-id IPv4-ARP-STATS sample-interval 60000
+  destination-group DG-IPv4-ARP
+!
+ destination-group DG-IPv4-ARP
+  address-family ipv4 192.2.2.121 port 57500
+   encoding json
+   protocol grpc no-tls
+ !
+!
+!",0.4,"The candidate config uses the correct transport (grpc no-tls) and port (57500), but the IP address is incorrect (192.2.2.121 vs 192.0.2.121). The sensor-paths are related to IPv4 ARP but differ from the expected ones; they are more detailed but not clearly unrelated. The encoding is json instead of the expected self-describing-gpb. Sample interval is correct at 60000 ms. Overall, the config partially meets requirements but has critical errors in IP and encoding."
+tr-8d0b7b3377c5e057365df420a8bd05c5,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor LLDP operational state (neighbors + interface LLDP status + counters). Use gRPC with no TLS. Telemetry collector is 192.0.2.120 on port 57500. Choose relevant sensor-paths and use a 30s sample interval.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor LLDP operational state (neighbors + interface LLDP status + counters). Use gRPC with no TLS. Telemetry collector is 192.0.2.120 on port 57500. Choose relevant sensor-paths and use a 30s sample interval.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group LLDP-STATS
+  sensor-path Cisco-IOS-XR-ethernet-lldp-oper:lldp/nodes/node/neighbors/detail
+  sensor-path Cisco-IOS-XR-ethernet-lldp-oper:lldp/nodes/node/statistics
+!
+ subscription SUB-LLDP
+  sensor-group-id LLDP-STATS sample-interval 30000
+  destination-group DG-LLDP
+!
+ destination-group DG-LLDP
+  address-family ipv4 192.0.2.120 port 57500
+   encoding json
+   protocol grpc no-tls
+ !
+!
+!",0.7,"The candidate config correctly uses the specified IP (192.0.2.120), port (57500), and transport protocol (grpc no-tls). It includes relevant sensor-paths for LLDP neighbors and statistics, but misses the interface LLDP status sensor-path present in the reference. The encoding is json instead of self-describing-gpb as in the reference, which is a minor deviation but acceptable. Naming differences and ordering are acceptable. Overall, the config meets most hard requirements but lacks one key sensor-path and differs in encoding."
+tr-9bb831f81257c0bd3685d54083f0e89d,Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor CPU and memory operational utilization (processes and summary). Use gRPC with no TLS. Telemetry server 192.0.2.119 port 57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor CPU and memory operational utilization (processes and summary). Use gRPC with no TLS. Telemetry server 192.0.2.119 port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group CPU-STATS
+  sensor-path Cisco-IOS-XR-nto-misc-oper:memory-summary/nodes/node/summary
+  sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization
+!
+ subscription SUB-CPU
+  sensor-group-id CPU-STATS sample-interval 300000
+  destination-group DG-CPU
+!
+ destination-group DG-CPU
+  address-family ipv4 192.0.2.119 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.6,"The candidate config correctly uses the specified IP (192.0.2.119), port (57500), and transport protocol (grpc no-tls). It includes relevant sensor-paths for CPU utilization and memory summary, but misses the process-level memory utilization sensor-path and uses 'gpB' encoding instead of the expected 'self-describing-gpb'. The sensor-group and subscription naming differ but that is acceptable. Sample-interval is longer but leniently accepted. Overall, the config partially meets requirements but misses some key sensor-paths and encoding."
+tr-6021998a3725a171940ff01153fba14c,"Generate Cisco IOS XR 7.0.1 telemetry configuration for LACP/EtherChannel operational monitoring (bundles, members, counters). Use gRPC with no TLS. Telemetry server is 192.0.2.118 on port 57500. Choose relevant sensor-paths.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry configuration for LACP/EtherChannel operational monitoring (bundles, members, counters). Use gRPC with no TLS. Telemetry server is 192.0.2.118 on port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group LACP-STATS
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/active/l2vpn-collaborators
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/active/xconnects
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/active/l2vpn-collaborators/statistics
+!
+ subscription SUB-LACP
+  sensor-group-id LACP-STATS sample-interval 30000
+  destination-group DG-LACP
+!
+ destination-group DG-LACP
+  address-family ipv4 192.0.2.118 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.2,"The candidate config uses the correct IP, port, and transport (grpc no-tls), but the sensor-paths are unrelated to LACP/EtherChannel operational monitoring; they reference l2vpn instead. Also, encoding is gpb instead of self-describing-gpb as expected. The config structure is incomplete and missing key elements like destination and subscription details. Overall, it fails to meet the core requirement of relevant sensor-paths and encoding."
+tr-ba5dc83826118669910aeec4de12b17d,Create Cisco IOS XR 7.0.1 telemetry model-driven configuration for VRF operational monitoring (VRF state and route-targets). Use gRPC with no TLS. Telemetry server 192.0.2.117 port 57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry model-driven configuration for VRF operational monitoring (VRF state and route-targets). Use gRPC with no TLS. Telemetry server 192.0.2.117 port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group VRF-STATS
+  sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters
+  sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/data-rate
+  sensor-path Cisco-IOS-XR-drivers-media-eth-oper:ethernet-interface/interfaces/interface/phy-info
+!
+ subscription SUB-VRF
+  sensor-group-id VRF-STATS sample-interval 300000
+  destination-group DG-VRF
+!
+ destination-group DG-VRF
+  address-family ipv4 192.2.2.117 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.0,"The candidate config uses incorrect IP address (192.2.2.117 instead of 192.0.2.117), wrong sensor-paths unrelated to VRF operational data, incorrect encoding (gpB instead of self-describing-gpb), and incorrect sensor-group and subscription details. It does not meet the hard requirements for IP, port, transport, encoding, or relevant sensor-paths."
+tr-998ad3dfd843b5f0dcd17dd60265fb23,"Generate Cisco IOS XR 7.0.1 telemetry configuration for multicast (PIM/IGMP) operational monitoring (neighbors, groups, interfaces). Use gRPC with no TLS. Server 192.0.2.116 port 57500. Choose relevant sensor-paths.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry configuration for multicast (PIM/IGMP) operational monitoring (neighbors, groups, interfaces). Use gRPC with no TLS. Server 192.0.2.116 port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group PIM-STATS
+  sensor-path Cisco-IOS-XR-pim-v6-oper:pim/v6/active/neighbor-details
+  sensor-path Cisco-IOS-XR-pim-v6-oper:pim/v6/active/sids/sid
+  sensor-path Cisco-IOS-XR-ipv6-igp-oper:ipv6-igp/instances/instance/instance-active/default-vrf/process-info
+!
+ subscription SUB-PIM
+  sensor-group-id PIM-STATS sample-interval 30000
+  destination-group DG-PIM
+!
+ destination-group DG-PIM
+  address-family ipv4 192.2.2.116 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses the correct transport (grpc no-tls) and port (57500), but the IP address is incorrect (192.2.2.116 vs 192.0.2.116). The sensor-paths are related to PIM and IPv6, but do not cover IGMP or the expected IPv4 multicast operational data. Encoding is gpb instead of self-describing-gpb. Overall, the config partially matches the requirements but has critical errors in IP and sensor-path relevance."
+tr-cea2975b97aea1a07797817562905ba5,"Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor NetFlow/flow monitor operational statistics (exporter, cache, drops). Use gRPC with no TLS. Telemetry server 192.0.2.115 port 57500. Choose relevant sensor-paths.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor NetFlow/flow monitor operational statistics (exporter, cache, drops). Use gRPC with no TLS. Telemetry server 192.0.2.115 port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group IFACE-STATS
+  sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters
+  sensor-path Cisco-IOS-XR-pfi-im-cmd-oper:interfaces/interface-xr/interface
+!
+ subscription SUB-IFACE
+  sensor-group-id IFACE-STATS sample-interval 300000
+  destination-group DG-IFACE
+!
+ destination-group DG-IFACE
+  address-family ipv4 192.2.2.115 port 57500
+   encoding self-describing-gpb
+   protocol grpc no-tls
+ !
+!
+!",0.2,"The candidate config uses the wrong IP address (192.2.2.115 instead of 192.0.2.115) and port (57500 is correct). It uses gRPC no-tls and self-describing-gpb encoding as required. However, the sensor-paths are unrelated to NetFlow/flow monitor operational statistics; they monitor interface statistics instead. The sensor-group and subscription names differ but that is acceptable. Overall, the config does not meet the core requirement of monitoring NetFlow operational stats, so the score is low."
+tr-1089f0d9526d7b1f9b4f6e8d2f41c6b3,Generate Cisco IOS XR 7.0.1 telemetry configuration for ACL operational counters (hit counts per ACE and interface bindings). Use gRPC with no TLS. Server 192.0.2.114 port 57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry configuration for ACL operational counters (hit counts per ACE and interface bindings). Use gRPC with no TLS. Server 192.0.2.114 port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group ACL-STATS
+  sensor-path Cisco-IOS-XR-ip-pfilter-oper:ipv6-acl-and-prefix-list/access-list-manager/access-lists/access-list/sequence-numbers/sequence-number
+  sensor-path Cisco-IOS-XR-ip-pfilter-oper:ipv4-acl-and-prefix-list/access-list-manager/access-lists/access-list/sequence-numbers/sequence-number
+!
+ subscription SUB-ACL
+  sensor-group-id ACL-STATS sample-interval 300000
+  destination-group DG-ACL
+!
+ destination-group DG-ACL
+  address-family ipv4 192.0.2.114 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses the correct IP, port, and transport (grpc no-tls) as requested, which meets hard requirements. However, the encoding is 'gpb' instead of 'self-describing-gpb' as in the expectation, which is a notable deviation. The sensor-paths used are from Cisco-IOS-XR-ip-pfilter-oper and focus on ACL sequence numbers, which are related to ACL hit counts but do not include interface bindings or the broader ACL operational data as expected from Cisco-IOS-XR-acl-oper paths. The sample-interval is 300000 ms (5 minutes) instead of 60000 ms (1 minute), but this is less critical. Overall, the config partially matches the request but misses key sensor-paths and encoding details."
+tr-75cadc1525e6c0c2a81a12f30a1941d3,"Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor QoS policy-map statistics (interfaces, class counters, drops). Use gRPC with no TLS. Telemetry server is 192.0.2.113 on port 57500. Choose relevant sensor-paths.",,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor QoS policy-map statistics (interfaces, class counters, drops). Use gRPC with no TLS. Telemetry server is 192.0.2.113 on port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group QoS-STATS
+  sensor-path Cisco-IOS-XR-qos-ma-oper:qos/interface-table/interface/output/service-policy-names/service-policy-instance/statistics
+  sensor-path Cisco-IOS-XR-qos-ma-oper:qos/interface-table/interface/input/service-policy-names/service-policy-instance/location
+  sensor-path Cisco-IOS-XR-qos-ma-oper:qos/interface-table/interface/output/service-policy-names/service-policy-instance/sequence-numbers
+!
+ subscription SUB-QoS
+  sensor-group-id QoS-STATS sample-interval 30000
+  destination-group DG-QoS
+!
+ destination-group DG-QoS
+  address-family ipv4 192.0.2.113 port 57500
+   encoding self-describing-gpb
+   protocol grpc no-tls
+ !
+!
+!",0.7,"The candidate config correctly uses the specified IP (192.0.2.113), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). It includes relevant QoS sensor-paths related to interfaces, service policies, and statistics, which align with monitoring QoS policy-map statistics. However, the sensor-paths differ from the reference, which uses a broader node-based path structure. The candidate's sensor-paths are more specific but still relevant. Naming conventions and ordering differ but are acceptable. Overall, the config meets hard requirements and is functionally appropriate, though not identical to the reference."
+tr-a6bfb91153d6be87ed5dac48044395d2,Generate Cisco IOS XR 7.0.1 telemetry configuration for CEF/FIB operational monitoring (forwarding entries and statistics). Use gRPC with no TLS. Telemetry server 192.0.2.112 port 57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry configuration for CEF/FIB operational monitoring (forwarding entries and statistics). Use gRPC with no TLS. Telemetry server 192.0.2.112 port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group CEF-STATS
+  sensor-path Cisco-IOS-XR-pfi-im-cmd-oper:interfaces/interface-xr/interface
+  sensor-path Cisco-IOS-XR-drivers-media-eth-oper:ethernet-interface/interfaces/interface/phy-info
+!
+ subscription SUB-CEF
+  sensor-group-id CEF-STATS sample-interval 300000
+  destination-group DG-CEF
+!
+ destination-group DG-CEF
+  address-family ipv4 192.0.2.112 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.3,"The candidate config uses the correct IP (192.0.2.112), port (57500), and transport protocol (grpc no-tls) as required. However, the sensor-paths are unrelated to CEF/FIB operational monitoring; they reference interfaces and ethernet physical info instead of forwarding entries and statistics. The encoding used is gpb instead of the expected self-describing-gpb. The sensor-group and subscription names differ but that is acceptable. Overall, the config meets transport and addressing requirements but fails on relevant sensor-paths and encoding, resulting in a low score."
+tr-6e8e051ff68c6737de64115ae092e2fa,Create telemetry model-driven configuration for Cisco IOS XR 7.0.1 to stream routing information base (RIB) summary and route counters (IPv4/IPv6). Use gRPC with no TLS. Telemetry server is 192.0.2.111 port 57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Create telemetry model-driven configuration for Cisco IOS XR 7.0.1 to stream routing information base (RIB) summary and route counters (IPv4/IPv6). Use gRPC with no TLS. Telemetry server is 192.0.2.111 port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group ISIS-STATS
+  sensor-path Cisco-IOS-XR-isis-oper:isis/instances/instance/statistics-global
+!
+ subscription SUB-ISIS
+  sensor-group-id ISIS-STATS sample-interval 300000
+  destination-group DG-ISIS
+!
+ destination-group DG-ISIS
+  address-family ipv4 192.0.2.111 port 57500
+   encoding json
+   protocol grpc no-tls
+ !
+!
+!",0.0,"The candidate configuration streams ISIS statistics, not routing information base (RIB) summary and route counters for IPv4/IPv6 as requested. The sensor-paths are unrelated to the user's request. Although the IP, port, and transport protocol match, the core telemetry data is incorrect, resulting in a failed match."
+tr-fa7cce9a0145682dae33e9bebd07a065,Generate Cisco IOS XR 7.0.1 telemetry configuration to monitor L2VPN xconnect/pseudowire operational state. Use gRPC with no TLS. Telemetry server address is 192.0.2.110 with port 57500. Choose relevant sensor-paths.,,"system
+
+Cutting Knowledge Date: December 2023
+Today Date: 12 Jan 2026
+
+user
+
+Generate Cisco IOS XR 7.0.1 telemetry configuration to monitor L2VPN xconnect/pseudowire operational state. Use gRPC with no TLS. Telemetry server address is 192.0.2.110 with port 57500. Choose relevant sensor-paths.
+
+Return only IOS XR telemetry configuration. No markdown. No explanation.assistant
+
+telemetry model-driven
+ sensor-group L2VPN-STATS
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/active/xconnects
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/active/l2vpn-collaborators
+  sensor-path Cisco-IOS-XR-evpn-oper:evpn/nodes/node/summary
+!
+ subscription SUB-L2VPN
+  sensor-group-id L2VPN-STATS sample-interval 300000
+  destination-group DG-L2VPN
+!
+ destination-group DG-L2VPN
+  address-family ipv4 192.0.2.110 port 57500
+   encoding gpb
+   protocol grpc no-tls
+ !
+!
+!",0.6,"The candidate config correctly uses the specified IP (192.0.2.110), port (57500), and transport protocol (grpc no-tls), fulfilling the hard requirements. However, the sensor-paths differ from the expected ones: candidate uses 'l2vpn/active/xconnects' and unrelated paths like 'l2vpn/active/l2vpn-collaborators' and 'evpn/nodes/node/summary', whereas the expectation is for 'l2vpnv2/active/xconnects', 'l2vpnv2/active/pseudowires', and 'l2vpnv2/active/bridge-domains' which are more relevant to L2VPN xconnect/pseudowire operational state. Also, encoding differs: candidate uses 'gpb' while expectation is 'self-describing-gpb'. Sample-interval and naming differences are acceptable. Overall, the config is partially correct but sensor-paths and encoding are not fully aligned with the request."

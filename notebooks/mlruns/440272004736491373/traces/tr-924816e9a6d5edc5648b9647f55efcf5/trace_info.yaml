@@ -1,0 +1,22 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for platform inventory + hardware state (FRU inventory entities + operational status).
+  Use gRPC with no TLS. Server 192.0.2.124 port 57500. Use a 2-minute sample interval."}'
+request_time: '2026-01-12T18:08:22.711Z'
+response_preview: '"system\n\nCutting Knowledge Date: December 2023\nToday Date: 12
+  Jan 2026\n\nuser\n\nGenerate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for platform inventory + hardware state (FRU inventory entities + operational status).
+  Use gRPC with no TLS. Server 192.0.2.124 port 57500. Use a 2-minute sample interval.\n\nReturn
+  only IOS XR telemetry configuration. No markdown. No explanation.assistant\n\ntelemetry
+  model-driven\n sensor-group ISIS-STATS\n  sensor-path Cisco-IOS-XR-isis-oper:isis/instances/instance/levels/level/adjacencies\n  sensor-path
+  Cisco-IOS-XR-ipv4-nto-oper:ipv4-tunnels/tunnels/tunnel-heads/tunnel-head\n  sensor-path
+  Cisco-IOS-XR-drivers-media-eth-oper:ethernet-interface/interfaces/interface/phy-info\n!\n
+  subscription SUB-ISIS\n  sensor-group-id ISIS-STATS sample-interval 300000\n  destination-group
+  DG-ISIS\n!\n destination-group DG-ISIS\n  address-family ipv4 192.0.2.124 port 57500\n   encoding
+  gpb\n   protocol grpc no-tls\n !\n!\n!"'
+state: OK
+trace_id: tr-924816e9a6d5edc5648b9647f55efcf5
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

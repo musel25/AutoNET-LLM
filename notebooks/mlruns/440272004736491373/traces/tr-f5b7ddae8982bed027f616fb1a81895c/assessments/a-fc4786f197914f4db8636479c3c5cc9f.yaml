@@ -1,0 +1,21 @@
+assessment_id: a-fc4786f197914f4db8636479c3c5cc9f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:50.780Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:50.780Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005995999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config does not match the user request or expectations. It
+  incorrectly uses sensor-paths unrelated to RSVP operational data, includes BGP and
+  EVPN paths instead of RSVP, and misformats the destination-group and subscription
+  sections. The IP, port, and protocol are also incorrectly configured. Overall, it
+  fails to meet the hard requirements and is unrelated to the requested RSVP telemetry
+  configuration.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9c4893a3df41891c
+trace_id: tr-f5b7ddae8982bed027f616fb1a81895c
+valid: true

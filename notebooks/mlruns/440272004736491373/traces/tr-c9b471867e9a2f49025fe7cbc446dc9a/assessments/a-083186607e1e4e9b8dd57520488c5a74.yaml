@@ -1,0 +1,21 @@
+assessment_id: a-083186607e1e4e9b8dd57520488c5a74
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:18.219Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:18.219Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004236'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses gRPC but with TLS enabled instead of no TLS as
+  requested. The IP address and port match the request. The encoding is JSON instead
+  of the expected self-describing-gpb. The sensor-paths are unrelated to the expected
+  FIB operational data; they focus on neighbor interfaces and data rates rather than
+  forwarding entries and statistics. Overall, the config partially matches transport
+  and destination but fails on critical sensor-paths, encoding, and TLS requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: efd2165f86fb9ec5
+trace_id: tr-c9b471867e9a2f49025fe7cbc446dc9a
+valid: true

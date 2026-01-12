@@ -1,0 +1,24 @@
+assessment_id: a-ab7ddf52aff1468e89fba74fd0406aec
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:07.617Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:03:07.617Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005072'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP address
+  (192.0.2.131), and port 57500 as requested. It includes relevant sensor-paths for
+  clock status and associations, but misses the explicit statistics sensor-path, instead
+  including a more general node path which may or may not cover statistics. The sample
+  interval is 60 seconds as requested, which is more frequent than the reference's
+  60000 ms (60 seconds), so acceptable. The candidate uses a different structure and
+  naming but that is allowed. Overall, the core requirements are met, but the missing
+  explicit statistics sensor-path and slight differences in encoding (grpc-no-tls
+  vs self-describing-gpb) cause a partial deduction.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a191cf38fc1582ce
+trace_id: tr-430af3cca58f42ec7931d145e931d0b5
+valid: true

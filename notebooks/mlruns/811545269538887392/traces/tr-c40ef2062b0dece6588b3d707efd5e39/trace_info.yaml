@@ -1,0 +1,24 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for IP SLA operational monitoring: configured operations, latest results, and summary
+  statistics. Use gRPC with no TLS. Telemetry collector is 192.0.2.134 on port 57500.
+  Sample every 30 seconds."}'
+request_time: '2026-01-12T18:30:49.734Z'
+response_preview: '"module Cisco-IOS-XR-telemetry-model-driven-cfg {\n  namespace
+  \"http://cisco.com/ns/yang/Cisco-IOS-XR-um-telemetry-model-driven-cfg\";\n  prefix
+  um-telemetry-model-driven-cfg;\n\n  import cisco-semver {\n    prefix semver;\n  }\n  import
+  Cisco-IOS-XR-types {\n    prefix xr;\n  }\n  import ietf-inet-types {\n    prefix
+  inet;\n  }\n\n  organization\n    \"Cisco Systems, Inc.\";\n  contact\n    \"Cisco
+  Systems, Inc.\n     Customer Service\n     Postal: 170 West Tasman Drive\n     San
+  Jose, CA 95134\n     Tel: +1 800 553-NETS\n     E-mail: cs-yang@cisco.com\";\n\n  description\n    \"Telemetry
+  configuration for IP SLA operational monitoring, including configured operations,
+  latest results, and summary statistics, using gRPC with no TLS.\";\n\n  revision
+  2023-10-23 {\n    description\n      \"Configuration for IP SLA telemetry monitoring.\";\n    semver:module-version
+  \"1.0.0\";\n  }\n\n  container telemetry-model-driven {\n    description\n      \"Model
+  Driven Telemetry configuration f...'
+state: OK
+trace_id: tr-c40ef2062b0dece6588b3d707efd5e39
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

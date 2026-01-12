@@ -1,0 +1,23 @@
+assessment_id: a-92d59d91ad294e32ae4ffaceaf3b2f8e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:24.439Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:21:24.439Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048439999999999996'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: 'The candidate config correctly uses gRPC no-tls, IP 192.0.2.124, port
+  57500, and encoding self-describing-gpb, matching the hard requirements. The sample
+  interval is 120000 ms (2 minutes), which is acceptable. However, the sensor paths
+  differ: candidate uses platform-inventory/fru and platform-hardware-state/fru-oper,
+  while expectation uses inventory/entities, inventory/summary, and platforms/platform.
+  The candidate''s sensor paths are related to platform inventory and hardware state
+  but do not exactly match the expected sensor paths. Since sensor paths are somewhat
+  related but not exact, a partial score is given.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 00274c2a2667b60d
+trace_id: tr-661e603884f341542b1b3db33e4375f0
+valid: true

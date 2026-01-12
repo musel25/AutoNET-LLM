@@ -1,0 +1,22 @@
+assessment_id: a-65f9b7adcbef4e04bb2ad1c97658e55f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:54.328Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:52:54.328Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004604'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.119, and port
+  57500, meeting the hard requirements. However, the sensor-paths are unrelated to
+  SR-TE / XTC operational monitoring; they include generic and unrelated paths like
+  TCP connection statistics instead of the expected SRTE policies, forwarding, and
+  SRMS paths. The sensor-group and subscription names differ but that is acceptable.
+  Overall, the config meets transport and destination criteria but fails to include
+  relevant sensor-paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 02baf5d88950e7d9
+trace_id: tr-a3f572c92bfbcb7742a1e7dbb48acab3
+valid: true

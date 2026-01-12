@@ -1,0 +1,24 @@
+assessment_id: a-c9dc4132f44c49a5bc56c9900af6aca2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:15.891Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:11:15.891Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005399999999999999'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.123), and port (57500), and sets the sample interval to 30000 ms as requested.
+  However, the sensor paths in the candidate config are not aligned with the expected
+  Cisco IOS XR operational data model paths for RSVP-TE (which use Cisco-IOS-XR-mpls-rsvp-oper
+  namespace and paths like rsvp/interfaces, rsvp/neighbors, rsvp/sessions). The candidate
+  uses generic telemetry-model-driven paths that do not match the expected sensor
+  paths, which is a significant deviation. Naming and ordering differences are acceptable,
+  but sensor paths must be relevant and correct. Therefore, the candidate partially
+  meets the requirements but fails on the critical sensor-path accuracy.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: e8c971e14f550128
+trace_id: tr-c547a5b5e9e3802db9a6aa3a8fa39488
+valid: true

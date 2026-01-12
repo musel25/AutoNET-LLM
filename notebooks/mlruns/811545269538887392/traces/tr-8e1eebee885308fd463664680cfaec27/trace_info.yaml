@@ -1,0 +1,22 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  monitor syslog operational state: logging status/config summary plus recent message
+  counters. Use gRPC with no TLS. Server 192.0.2.135 port 57500. Choose relevant sensor-paths
+  and sample every 2 minutes."}'
+request_time: '2026-01-12T18:42:43.910Z'
+response_preview: '"telemetry {\n  version: 2\n  ietf_metric {\n    name: \"syslog_operational_state\"\n    description:
+  \"Telemetry for syslog operational state including logging status and message counters\"\n    sample_interval:
+  120000  # 2 minutes in milliseconds\n    sensor {\n      name: \"logging_statistics\"\n      path:
+  \"/Cisco-IOS-XR-infra-syslog-oper:syslog/logging-statistics\"\n      config {\n        sensor_group_name:
+  \"syslog_stats_group\"\n      }\n    }\n    sensor {\n      name: \"remote_logging_statistics\"\n      path:
+  \"/Cisco-IOS-XR-infra-syslog-oper:syslog/logging-statistics/remote-logging-stat\"\n      config
+  {\n        sensor_group_name: \"remote_logging_stats_group\"\n      }\n    }\n    sensor
+  {\n      name: \"an_remote_log_servers\"\n      path: \"/Cisco-IOS-XR-infra-syslog-oper:syslog/an-remote-servers/an-remote-log-server\"\n      config
+  {\n        sensor_group_name: \"an_remote_log_servers_group\"\n      }\n    }\n  }\n}\n\ncollection
+  {\n  name: \"syslog_operational_sta...'
+state: OK
+trace_id: tr-8e1eebee885308fd463664680cfaec27
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

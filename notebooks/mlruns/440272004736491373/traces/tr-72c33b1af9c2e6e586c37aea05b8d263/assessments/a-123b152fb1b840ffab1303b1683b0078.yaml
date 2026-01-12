@@ -1,0 +1,26 @@
+assessment_id: a-123b152fb1b840ffab1303b1683b0078
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:14.879Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:15:14.879Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007459999999999999'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate config correctly uses gRPC no-tls, correct IPs and ports
+  for primary and backup collectors, and includes interface generic counters and QoS
+  policy-map stats sensor-paths. However, it merges both collectors under the same
+  destination-group name 'DG-IFACE' instead of separate groups for primary and backup,
+  which is a significant deviation. Also, the candidate config lacks separate subscriptions
+  for interface and QoS with their respective sample intervals (30s and 60s). The
+  sample interval is only set for interface stats (30000 ms) and QoS stats are not
+  separately sampled at 60000 ms. The sensor-paths for QoS are less comprehensive
+  and do not match the expected detailed QoS paths. Encoding is 'gpb' instead of 'self-describing-gpb'
+  as in expectations, which is a minor mismatch but notable. Overall, the config partially
+  meets requirements but misses key structural and sensor-path details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bc5bd5ceb4baaa08
+trace_id: tr-72c33b1af9c2e6e586c37aea05b8d263
+valid: true

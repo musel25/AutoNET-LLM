@@ -1,0 +1,1 @@
+{"prompt": "Create Cisco IOS XR 7.0.1 model-driven telemetry configuration to monitor RSVP operational data (including ISSU status and standby). Use gRPC no TLS to 192.0.2.113:57500. Choose relevant sensor-paths."}

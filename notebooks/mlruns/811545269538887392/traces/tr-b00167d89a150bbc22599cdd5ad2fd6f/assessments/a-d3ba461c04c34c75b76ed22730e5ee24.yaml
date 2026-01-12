@@ -1,0 +1,28 @@
+assessment_id: a-d3ba461c04c34c75b76ed22730e5ee24
+assessment_name: expected_response
+create_time: '2026-01-12T18:23:40.908Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group IFACE-COUNTERS\n sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters\n
+    sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/data-rate\n
+    sensor-path Cisco-IOS-XR-pfi-im-cmd-oper:interfaces/interface-xr/interface\n !\n
+    sensor-group QOS-STATS\n sensor-path Cisco-IOS-XR-qos-ma-oper:qos/nodes/node/interfaces/interface\n
+    sensor-path Cisco-IOS-XR-qos-ma-oper:qos/nodes/node/policy-map\n sensor-path Cisco-IOS-XR-qos-ma-oper:qos/nodes/node/class-map\n
+    !\n destination-group DG-PRIMARY\n address-family ipv4\n destination 192.0.2.139\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n destination-group
+    DG-BACKUP\n address-family ipv4\n destination 192.0.2.140\n port 57500\n encoding
+    self-describing-gpb\n protocol grpc no-tls\n !\n subscription SUB-IFACE-PRI\n
+    sensor-group-id IFACE-COUNTERS sample-interval 30000\n destination-group-id DG-PRIMARY\n
+    !\n subscription SUB-QOS-PRI\n sensor-group-id QOS-STATS sample-interval 60000\n
+    destination-group-id DG-PRIMARY\n !\n subscription SUB-IFACE-BKP\n sensor-group-id
+    IFACE-COUNTERS sample-interval 30000\n destination-group-id DG-BACKUP\n !\n subscription
+    SUB-QOS-BKP\n sensor-group-id QOS-STATS sample-interval 60000\n destination-group-id
+    DG-BACKUP\n !\n!"
+last_update_time: '2026-01-12T18:23:40.908Z'
+metadata:
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 9f69e18b6cc9bc96
+trace_id: tr-b00167d89a150bbc22599cdd5ad2fd6f
+valid: true

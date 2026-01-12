@@ -1,0 +1,23 @@
+assessment_id: a-7a4ff8b198d640648a24d44afd9b57e4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:39.252Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:38:39.252Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005223999999999999'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: 'The candidate config correctly uses gRPC no-tls transport, IP 192.0.2.118,
+  and port 57500 as required. However, the encoding differs: candidate uses ''encode-kvgpb''
+  while expectation uses ''self-describing-gpb''. The sensor paths mostly match the
+  expected operational data but have a different module prefix (''Cisco-IOS-XR-freqsync-oper''
+  vs ''Cisco-IOS-XR-ncs4k-freqsync-oper''), which may indicate a slightly different
+  model but still related. Naming of groups and sample-interval differ but are not
+  critical. Overall, the config meets the hard requirements but with minor deviations
+  in encoding and sensor module naming.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b53071092a098748
+trace_id: tr-0a2cc5bce8c5e3f09c5d4e3a8a68fc92
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-f9384eec29374708853505a82cd59997
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:42.853Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:23:42.853Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004888'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.118),
+  and port (57500), and self-describing-gpb encoding, meeting the hard requirements.
+  The sensor paths are related to frequency synchronization but use different naming
+  and structure compared to the reference, which specifies more detailed paths with
+  module prefixes and node-specific data. The candidate's sensor paths are less specific
+  and do not exactly match the expected model-driven paths, but they are relevant.
+  The subscription and destination group naming differ but are acceptable. Overall,
+  the config is functional but less precise in sensor-path specification.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: aa853131d5f28922
+trace_id: tr-1062be00f891d4c1241b6749be576f14
+valid: true

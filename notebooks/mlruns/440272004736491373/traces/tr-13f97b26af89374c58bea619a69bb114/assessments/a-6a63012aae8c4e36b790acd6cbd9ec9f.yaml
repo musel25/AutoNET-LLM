@@ -1,0 +1,19 @@
+assessment_id: a-6a63012aae8c4e36b790acd6cbd9ec9f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:00.662Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:06:00.662Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005648'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config is unrelated to the user request. It includes BGP
+  sensor paths and an incorrect destination-group configuration line. The user requested
+  RSVP-TE telemetry with specific sensor paths and destination group settings, which
+  are missing or incorrect in the candidate output.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bb1a778681aef685
+trace_id: tr-13f97b26af89374c58bea619a69bb114
+valid: true

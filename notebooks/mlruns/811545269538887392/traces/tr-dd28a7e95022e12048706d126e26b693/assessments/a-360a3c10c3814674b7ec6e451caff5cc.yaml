@@ -1,0 +1,22 @@
+assessment_id: a-360a3c10c3814674b7ec6e451caff5cc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:49.919Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:49.919Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006444'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC with no TLS and the correct IP
+  and port, fulfilling the hard requirements. However, it uses a different encoding
+  (grpc instead of self-describing-gpb) and the sensor paths are unrelated to the
+  expected PTP operational data paths (global summary, node summary, packet counters).
+  The candidate's sensor paths are from a different model and do not match the requested
+  data. Sample interval and naming differences are acceptable, but the sensor paths
+  mismatch significantly lowers the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: e1532e2e40a0ac43
+trace_id: tr-dd28a7e95022e12048706d126e26b693
+valid: true

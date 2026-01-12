@@ -1,0 +1,23 @@
+assessment_id: a-ca8d82b8547349d0bc8db4834c73a649
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:47:58.390Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:47:58.390Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005788'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses the specified IP (192.0.2.117), port
+  (57500), transport protocol (grpc no-tls), and encoding (gpb). However, the sensor-paths
+  are mostly unrelated to VRF operational monitoring as expected. The reference expects
+  sensor-paths under Cisco-IOS-XR-infra-rsi-oper for VRF state and route-targets,
+  but the candidate uses mostly Cisco-IOS-XR-infra-tc-oper and Cisco-IOS-XR-iedge4710-oper
+  paths unrelated to VRF operational data. Sample-interval is different but leniently
+  accepted. Overall, the config meets transport and destination requirements but fails
+  to select relevant sensor-paths for VRF operational monitoring.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3c4f9b8a02bcb5d5
+trace_id: tr-ebd3b0c14e5704b48ed8e4c0417ebc9b
+valid: true

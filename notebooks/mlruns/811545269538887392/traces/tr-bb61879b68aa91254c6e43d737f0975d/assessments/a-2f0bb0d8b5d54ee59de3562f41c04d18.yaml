@@ -1,0 +1,23 @@
+assessment_id: a-2f0bb0d8b5d54ee59de3562f41c04d18
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:46.505Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:30:46.505Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005364'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.115), and port (57500). It includes relevant sensor-paths related to NetFlow
+  operational statistics (exporter packets-sent, cache entries, drops), which are
+  appropriate though not exactly matching the reference paths. The reference expects
+  specific Cisco IOS XR model paths and encoding (self-describing-gpb), which the
+  candidate omits. The candidate also lacks explicit encoding and subscription/destination-group
+  constructs. Overall, the core requirements are met, but some key details and exact
+  sensor-paths differ, leading to a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d313b6b24acc7a0c
+trace_id: tr-bb61879b68aa91254c6e43d737f0975d
+valid: true

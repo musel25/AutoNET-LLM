@@ -1,0 +1,22 @@
+assessment_id: a-4d4b6cb57ddb40ea93aecef21f2ecb85
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:05.261Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:06:05.261Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006435999999999999'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: 'The candidate config does not match the hard requirements: it uses incorrect
+  sensor-paths unrelated to telemetry/MDT operational health, the destination-group
+  and subscription names differ from expectations, and the destination-group syntax
+  is incorrect (address-family line includes IP and port incorrectly). The required
+  IP, port, transport (grpc no-tls), and encoding are not properly configured. Sensor-paths
+  are unrelated to the requested telemetry health monitoring. Overall, the config
+  is incorrect and does not fulfill the user request.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c86bb3a74c6cdb20
+trace_id: tr-7c52c5daf3ddc84d417ac6077fb034d7
+valid: true

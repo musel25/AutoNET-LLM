@@ -1,0 +1,24 @@
+assessment_id: a-697367e2aa4e47d89eddc20e5ff092b5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:03.496Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:06:03.496Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005276'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.118),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths used are from Cisco-IOS-XR-bundlemgr-oper:lacp-bundle-members
+  which are related to LACP bundles and members, but differ from the expected sensor-paths
+  which include bundle-information and lacp nodes/interfaces from Cisco-IOS-XR-lacp-oper.
+  The candidate's sensor-paths are relevant but not exactly matching the expected
+  ones, indicating partial correctness. The subscription and transport configuration
+  is somewhat different in structure but functionally similar. Overall, the candidate
+  config is acceptable but not fully aligned with the reference expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f93d7e6d5f8525c1
+trace_id: tr-25aafa9ac93f39f58beaf29e2eff10a9
+valid: true

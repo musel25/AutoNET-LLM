@@ -1,0 +1,19 @@
+assessment_id: a-948025e82a254cc6ac3522f474d98088
+assessment_name: expected_response
+create_time: '2026-01-12T18:57:22.245Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group ISIS-DETAILED\n sensor-path Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/neighbors\n
+    sensor-path Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/interfaces\n sensor-path
+    Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/statistics\n !\n destination-group
+    DG-ISIS2\n address-family ipv4\n destination 192.0.2.126\n port 57500\n encoding
+    self-describing-gpb\n protocol grpc no-tls\n !\n subscription SUB-ISIS2\n sensor-group-id
+    ISIS-DETAILED sample-interval 60000\n destination-group-id DG-ISIS2\n !\n!"
+last_update_time: '2026-01-12T18:57:22.245Z'
+metadata:
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 6b8af7d5decbc7c7
+trace_id: tr-08bb2f0e7e27a95ed1148925244ff5e7
+valid: true

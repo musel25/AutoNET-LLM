@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for ISIS deep operational monitoring: adjacencies, interface state, and SPF/summary
+  statistics. Use gRPC with no TLS. Telemetry server is 192.0.2.126 port 57500. Sample
+  every 60 seconds."}'
+request_time: '2026-01-12T18:30:46.511Z'
+response_preview: '"telemetry-model-driven:\n  enable: true\n  grpc:\n    server-address:
+  192.0.2.126\n    port: 57500\n    no-tls: true\n  sample-interval: 60\n  subscription:\n    -
+  id: \"isis-deep-monitoring\"\n      source-ids:\n        - \"Cisco-IOS-XR-isis-oper:isis\"\n      sensor-groups:\n        -
+  sensor-group-ids:\n            - \"isis-adjacencies\"\n            - \"interface-states\"\n            -
+  \"spf-statistics\"\n          sensor-paths:\n            - \"/isis-oper:isis/instances/instance/adjacencies/adjacency\"\n            -
+  \"/interfaces/interface/state\"\n            - \"/isis-oper:isis/instances/instance/spf-statistics\"\n      collection-attributes:\n        sample-interval:
+  60"'
+state: OK
+trace_id: tr-04048e3c1dbb41957f7863657c790a92
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

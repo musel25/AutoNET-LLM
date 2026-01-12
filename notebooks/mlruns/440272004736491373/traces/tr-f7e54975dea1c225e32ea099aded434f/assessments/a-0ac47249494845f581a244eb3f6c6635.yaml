@@ -1,0 +1,23 @@
+assessment_id: a-0ac47249494845f581a244eb3f6c6635
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:25.997Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:08:25.997Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000564'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config uses the correct IP (192.0.2.128), port (57500), and
+  transport protocol (grpc no-tls), which meets the hard requirements. However, the
+  encoding is 'gpb' instead of 'self-describing-gpb' as expected. The sample interval
+  is 300000ms (5 minutes) instead of the requested 120000ms (2 minutes). The sensor-paths
+  include optics and coherent-dsp data, but lack the detailed lane and threshold paths
+  emphasized in the request. The sensor-group name and destination-group name differ
+  but that is acceptable. Overall, the config partially meets the requirements but
+  misses key sensor-path details and sample interval.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d6b9787fad0dd4b4
+trace_id: tr-f7e54975dea1c225e32ea099aded434f
+valid: true

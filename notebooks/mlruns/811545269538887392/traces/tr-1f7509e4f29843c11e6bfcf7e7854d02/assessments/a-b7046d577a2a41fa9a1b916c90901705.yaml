@@ -1,0 +1,25 @@
+assessment_id: a-b7046d577a2a41fa9a1b916c90901705
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:30.121Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:33:30.121Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005367999999999999'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.112), and port (57500). However, the sensor-paths differ significantly
+  from the expected ones; the candidate uses Cisco-IOS-XR-fib-cef-oper paths related
+  to forwarding-entries and statistics, while the expectation uses Cisco-IOS-XR-fib-common-oper
+  paths related to protocols, summary, and statistics. The sensor-paths are related
+  to FIB/CEF but are not aligned with the expected operational data. The candidate
+  also lacks explicit encoding and protocol lines as in the expectation, and the naming
+  conventions differ, but these are less critical. Overall, the candidate meets transport
+  and destination requirements but diverges on sensor-paths and encoding details,
+  resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 84c61e4df55d449f
+trace_id: tr-1f7509e4f29843c11e6bfcf7e7854d02
+valid: true

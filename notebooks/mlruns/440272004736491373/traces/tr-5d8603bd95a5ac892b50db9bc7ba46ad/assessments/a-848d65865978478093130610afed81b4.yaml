@@ -1,0 +1,23 @@
+assessment_id: a-848d65865978478093130610afed81b4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:14.891Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:15:14.891Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005388'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate config uses incorrect IP address (192.2.2.116 instead of
+  192.0.2.116) and address-family ipv4 instead of ipv6 is acceptable since the prompt
+  does not specify address-family but the IP is IPv4. The transport protocol is correct
+  (gRPC no-tls) and encoding matches. Sensor-paths are related to IPv6 Neighbor Discovery
+  but differ from the reference; candidate includes host-address specifically, while
+  reference includes neighbor-summary and host-addresses. Naming and ordering differences
+  are acceptable. Overall, the IP mismatch is a significant error, and sensor-paths
+  are somewhat related but not fully aligned.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 33b68fac49c34ddc
+trace_id: tr-5d8603bd95a5ac892b50db9bc7ba46ad
+valid: true

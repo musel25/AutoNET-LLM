@@ -1,0 +1,24 @@
+assessment_id: a-3ae7876b8f4c4294a6675e3aabfb1922
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:29.901Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:33:29.901Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004856'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses the specified IP (192.0.2.111), port
+  (57500), and transport protocol (grpc no-tls) as required. It includes relevant
+  sensor-paths related to RIB summary and route counts for IPv4, which aligns with
+  the request for routing information base summary and route counters. However, it
+  lacks IPv6 sensor-paths, which were requested. The encoding is not specified in
+  the candidate config, while the expectation specifies 'self-describing-gpb'. The
+  naming and ordering differences are acceptable. Overall, the candidate meets most
+  hard requirements but misses IPv6 sensor-paths and encoding detail, resulting in
+  a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 33b0411f8cbe508a
+trace_id: tr-63eb5d71f3bead77798ab0c6f264e07b
+valid: true

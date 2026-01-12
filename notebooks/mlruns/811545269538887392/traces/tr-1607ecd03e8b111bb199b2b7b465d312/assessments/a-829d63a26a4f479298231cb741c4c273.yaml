@@ -1,0 +1,22 @@
+assessment_id: a-829d63a26a4f479298231cb741c4c273
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:42.354Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:35:42.354Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00045319999999999996'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, and includes relevant sensor paths related to frequency synchronization. However,
+  it lacks the explicit sensor-group and destination-group structure present in the
+  reference, and the encoding type differs (gpb vs self-describing-gpb). The sensor
+  paths are mostly related but not fully aligned with the expected YANG model prefixes
+  and hierarchy. Overall, it meets the hard requirements but misses some structural
+  and naming details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7d8d68c365ece697
+trace_id: tr-1607ecd03e8b111bb199b2b7b465d312
+valid: true

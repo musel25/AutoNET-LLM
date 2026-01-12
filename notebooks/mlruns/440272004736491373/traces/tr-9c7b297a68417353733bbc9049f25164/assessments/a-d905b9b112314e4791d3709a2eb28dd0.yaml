@@ -1,0 +1,26 @@
+assessment_id: a-d905b9b112314e4791d3709a2eb28dd0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:22.264Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:57:22.264Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005679999999999999'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config correctly uses the specified IP (192.0.2.122), port
+  (57500), and transport protocol (grpc no-tls) as required. The sample interval is
+  set to 60000 ms (60s), matching the request. However, the encoding used is 'gpb'
+  instead of 'self-describing-gpb' as in the expectation, which is a minor deviation.
+  The sensor paths in the candidate config cover relevant MPLS TE operational data
+  but differ in naming and specific paths compared to the expectation; they include
+  tunnel summary, p2mp tunnels, and signalling counters rather than the exact tunnel
+  states, statistics, and summary paths requested. This difference is notable but
+  the paths are related to MPLS TE operational monitoring. Overall, the config meets
+  the hard requirements and is functionally acceptable with minor discrepancies in
+  encoding and sensor-path specifics.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1a6e04dfb45d94be
+trace_id: tr-9c7b297a68417353733bbc9049f25164
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-8298e2231dcf4b14972f7231680a41fa
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:15.530Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:11:15.530Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006703999999999999'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config uses a YANG model-driven approach enabling telemetry
+  for platform inventory and hardware state with correct IP (192.0.2.124), port (57500),
+  and gRPC no-tls transport, and a 2-minute sample interval. However, it lacks explicit
+  sensor-paths and sensor-group definitions as required by the reference config. The
+  reference expects specific sensor-paths for platform inventory and hardware state,
+  sensor-group and subscription configurations, and encoding (self-describing-gpb),
+  none of which are present in the candidate. Thus, while the transport and connection
+  details are correct, the core telemetry data paths and subscription setup are missing,
+  resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: fcc6571fa285d2d9
+trace_id: tr-a96af51a48c70fe552b2c13c5743616c
+valid: true

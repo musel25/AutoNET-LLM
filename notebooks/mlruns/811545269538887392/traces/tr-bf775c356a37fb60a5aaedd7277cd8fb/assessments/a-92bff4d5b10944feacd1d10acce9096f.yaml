@@ -1,0 +1,22 @@
+assessment_id: a-92bff4d5b10944feacd1d10acce9096f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:39.028Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:35:39.028Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004684'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses the specified IP (192.0.2.136), port
+  (57500), and gRPC with no TLS transport. However, it uses a different encoding (proto
+  vs expected self-describing-gpb) and the sensor paths are not aligned with the expected
+  model-driven paths. The candidate's sensor paths are generic and nested incorrectly,
+  missing the exact Cisco IOS XR telemetry model-driven paths. The sample interval
+  is correct. Overall, the config partially meets the requirements but misses key
+  sensor-path and encoding details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 38e9466a7612ceb6
+trace_id: tr-bf775c356a37fb60a5aaedd7277cd8fb
+valid: true

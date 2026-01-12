@@ -1,0 +1,19 @@
+assessment_id: a-34a8b5319af74eecae5a0321b030be8f
+assessment_name: expected_response
+create_time: '2026-01-12T18:21:00.900Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group RSVP-OPER\n sensor-path Cisco-IOS-XR-mpls-rsvp-oper:rsvp/interfaces\n
+    sensor-path Cisco-IOS-XR-mpls-rsvp-oper:rsvp/neighbors\n sensor-path Cisco-IOS-XR-mpls-rsvp-oper:rsvp/sessions\n
+    !\n destination-group DG-RSVP\n address-family ipv4\n destination 192.0.2.123\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-RSVP\n sensor-group-id RSVP-OPER sample-interval 30000\n destination-group-id
+    DG-RSVP\n !\n!"
+last_update_time: '2026-01-12T18:21:00.900Z'
+metadata:
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 4cc3f7aee771f9ff
+trace_id: tr-b676a0e3781e5b85243fa6973c1fff72
+valid: true

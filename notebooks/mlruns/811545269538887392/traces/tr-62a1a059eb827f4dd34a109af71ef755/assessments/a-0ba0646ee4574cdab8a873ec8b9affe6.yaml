@@ -1,0 +1,23 @@
+assessment_id: a-0ba0646ee4574cdab8a873ec8b9affe6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:20:59.211Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:20:59.211Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005499999999999999'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly specifies the IP address (192.0.2.111),
+  port (57500), and transport protocol (grpc with no TLS). However, the sensor-paths
+  used (/rib/ipv4/route/state/route-counts, etc.) do not match the expected Cisco
+  IOS XR model paths (Cisco-IOS-XR-rib-oper:rib/vrfs/vrf/afi-safi/ipv4-unicast, etc.).
+  The candidate's sensor-paths appear generic and not aligned with the IOS XR 7.0.1
+  telemetry model. Also, the candidate config lacks encoding specification and subscription
+  details present in the reference. Overall, the hard requirements are met, but sensor-paths
+  are not clearly related to the expected model, so partial credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 89d6c694105d8b94
+trace_id: tr-62a1a059eb827f4dd34a109af71ef755
+valid: true

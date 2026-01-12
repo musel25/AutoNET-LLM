@@ -1,0 +1,24 @@
+assessment_id: a-3d1083c71c1045e5b0d52221971d5307
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:47.571Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:00:47.571Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005456'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: 'The candidate config uses the correct IP (192.0.2.121), port (57500),
+  transport (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements.
+  However, the sensor-paths differ: candidate includes ''arp'', ''arp/nodes/node'',
+  and ''arp/nodes/node/traffic-node'' which are less precise and do not match the
+  expected ''arp/nodes/node/entries'', ''arp/nodes/node/summary'', and ''arp/nodes/node/statistics''
+  that specifically cover ARP entries, summary, and per-node stats. The candidate
+  also lacks the destination-group and subscription constructs present in the expectation.
+  Sample-interval is correct at 60000 ms. Overall, the config is mostly correct but
+  sensor-paths are not fully aligned with the request, leading to a moderate score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8cca7530e37bd2c3
+trace_id: tr-fcd1e1682f5bce9c9ef4313aa8794d4c
+valid: true

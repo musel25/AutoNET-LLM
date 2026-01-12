@@ -1,0 +1,1 @@
+"telemetry model-driven\n subscription MPLS-LSD-OPER\n  sensor-path mpls-lsd:mpls-lsd\n  encoding self-describing-gpb\n  transport-method grpc\n   no-tls\n   address-family ipv4 192.0.2.112 57500\n  exit\n exit\n!"

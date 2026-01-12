@@ -1,0 +1,23 @@
+assessment_id: a-77c69637d1384cef83f752d6aa1d4e0b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:41.364Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:23:41.364Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005072'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.125), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 60000 ms (60 seconds), matching the request. However, the sensor-paths
+  differ from the reference: candidate uses shorter paths (e.g., ldp/neighbors/neighbor)
+  without the full IOS XR model prefixes, which may be less precise or incomplete.
+  The sensor-group and destination-group names differ but that is acceptable. Overall,
+  the config meets the hard requirements but the sensor-paths are not fully aligned
+  with the expected detailed LDP paths, so partial penalty applied.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 966f60c625dea223
+trace_id: tr-dfff2bc1a79eaf6f1f09ffebafec03b3
+valid: true

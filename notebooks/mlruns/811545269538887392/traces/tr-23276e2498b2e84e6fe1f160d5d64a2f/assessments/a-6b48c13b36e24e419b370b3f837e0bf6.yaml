@@ -1,0 +1,26 @@
+assessment_id: a-6b48c13b36e24e419b370b3f837e0bf6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:07.870Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:21:07.870Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005479999999999999'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, and enables model-driven telemetry with proto encoding. However, the sensor-path
+  is a single broad path (/Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery) rather than
+  the more specific sensor-paths for neighbors and interfaces as in the expectation.
+  The expected config uses multiple sensor-paths targeting neighbor-summary, neighbor-interfaces,
+  and interfaces, which is more precise. The candidate's data-sets (neighbors and
+  interfaces) are conceptually aligned but not explicitly mapped to sensor-paths.
+  Also, the expected encoding is self-describing-gpb, while the candidate uses proto,
+  which is a minor mismatch. Overall, the candidate meets the hard requirements but
+  lacks the detailed sensor-path granularity and exact encoding from the expectation,
+  resulting in a partial match.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 56c076bd12ce2b86
+trace_id: tr-23276e2498b2e84e6fe1f160d5d64a2f
+valid: true

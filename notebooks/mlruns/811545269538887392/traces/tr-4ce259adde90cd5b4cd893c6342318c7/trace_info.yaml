@@ -1,0 +1,24 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 model-driven telemetry configuration
+  to monitor ARP operational state and statistics (including ARP-GMP VRF info). Use
+  gRPC with no TLS. Telemetry collector is 192.0.2.110 port 57500. Choose relevant
+  sensor-paths."}'
+request_time: '2026-01-12T18:30:51.857Z'
+response_preview: '"module: Cisco-IOS-XR-telemetry-model-driven-cfg\n\ncontainer telemetry-model-driven
+  {\n  description\n    \"Model Driven Telemetry configuration for ARP operational
+  state and statistics monitoring.\";\n  leaf collector-address {\n    type string;\n    default
+  \"192.0.2.110\";\n    description\n      \"Telemetry collector IP address.\";\n  }\n  leaf
+  collector-port {\n    type uint16;\n    default 57500;\n    description\n      \"Telemetry
+  collector port.\";\n  }\n  leaf protocol {\n    type enumeration {\n      enum grpc
+  {\n        description \"gRPC protocol\";\n      }\n    }\n    mandatory true;\n    default
+  grpc;\n    description\n      \"Telemetry protocol (gRPC).\";\n  }\n  leaf no-tls
+  {\n    type empty;\n    description\n      \"Disable TLS for gRPC.\";\n  }\n  container
+  sensor-groups {\n    list arp-oper-state {\n      key \"sensor-group-identifier\";\n      description\n        \"Sensor
+  group for ARP operational state monitoring.\";\n      leaf sensor-group-identifier
+  {\n  ...'
+state: OK
+trace_id: tr-4ce259adde90cd5b4cd893c6342318c7
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,19 @@
+assessment_id: a-2a28197963d84f1285b340d165eda8e3
+assessment_name: expected_response
+create_time: '2026-01-12T18:45:45.634Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group SYS-HEALTH\n sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization\n
+    sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/memory-utilization\n
+    sensor-path Cisco-IOS-XR-procfs-oper:processes\n !\n destination-group DG-SYS2\n
+    address-family ipv4\n destination 192.0.2.129\n port 57500\n encoding self-describing-gpb\n
+    protocol grpc no-tls\n !\n subscription SUB-SYS2\n sensor-group-id SYS-HEALTH
+    sample-interval 30000\n destination-group-id DG-SYS2\n !\n!"
+last_update_time: '2026-01-12T18:45:45.634Z'
+metadata:
+  mlflow.assessment.sourceRunId: 7faf31646f9f4aa4bb971514eba88744
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 8f070aa1ba676584
+trace_id: tr-77e617609b8e30302aae4aaeec23c7e3
+valid: true

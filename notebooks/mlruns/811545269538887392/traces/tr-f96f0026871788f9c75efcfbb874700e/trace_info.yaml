@@ -1,0 +1,17 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry configuration
+  for multicast (PIM/IGMP) operational monitoring (neighbors, groups, interfaces).
+  Use gRPC with no TLS. Server 192.0.2.116 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:35:29.329Z'
+response_preview: '"telemetry\n  subscription multicast-monitoring\n    source-interface
+  gRPC\n    sensor-group-id multicast-group\n    sensor-paths:\n      - /Cisco-IOS-XR-ipv4-pim-oper:pim/active/default-context/interface-statistics/interface-statistic\n      -
+  /Cisco-IOS-XR-ipv4-pim-oper:ipv4-pim/active/default-context/interface-statistics/interface-statistic\n      -
+  /Cisco-IOS-XR-ipv4-pim-oper:pim6-ma\n      - /Cisco-IOS-XR-ipv4-pim-oper:ipv6-pim/active/default-context/interface-statistics/interface-statistic\n    encoding
+  {\n      gpb\n    }\n    stream-profile {\n      gRPC {\n        address 192.0.2.116\n        port
+  57500\n        no-tls\n      }\n    }"'
+state: OK
+trace_id: tr-f96f0026871788f9c75efcfbb874700e
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

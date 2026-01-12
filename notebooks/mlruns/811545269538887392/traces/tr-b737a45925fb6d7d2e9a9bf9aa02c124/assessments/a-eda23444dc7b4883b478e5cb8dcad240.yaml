@@ -1,0 +1,25 @@
+assessment_id: a-eda23444dc7b4883b478e5cb8dcad240
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:06.649Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:06:06.649Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005452'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: 'The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.121),
+  port (57500), and encoding (self-describing-gpb). The sample-interval is 60000 ms
+  (60s), which matches the request. However, the sensor-paths differ: the candidate
+  uses ''arp'', ''arp/nodes/node'', and ''arp/nodes/node/traffic-node'', while the
+  expectation specifies more precise paths for entries, summary, and statistics under
+  ''arp/nodes/node''. The candidate''s sensor-paths are related but less specific
+  and do not clearly include summary or statistics data as requested. Also, the candidate
+  lacks explicit destination-group and subscription destination-group-id sections,
+  which are present in the expectation. Overall, the config is mostly correct but
+  misses some specific sensor-paths and structural elements.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9751ce956545439d
+trace_id: tr-b737a45925fb6d7d2e9a9bf9aa02c124
+valid: true

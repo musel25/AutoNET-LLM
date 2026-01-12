@@ -1,0 +1,20 @@
+assessment_id: a-1a96700105f140c3852133ceb6ba4369
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:49.225Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:49.225Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006039999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is for BGP telemetry, not NTP operational health as
+  requested. The IP, port, and transport protocol are correct, but the sensor-paths
+  are unrelated to NTP and do not match the expected NTP sensor-paths. The subscription
+  and sensor-group names differ but that is acceptable; however, the core sensor-paths
+  are incorrect, which is a critical error.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1fc2fbd8f5260df3
+trace_id: tr-69199716e8ca45eb69b7247cbed76824
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-ffab383f9ef844b5befcad007d95cdc6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:28.398Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:57:28.398Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004628'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.116, and port
+  57500 as required. However, the encoding is 'gpb' instead of the expected 'self-describing-gpb'.
+  Sensor-paths partially match but are missing the 'neighbor-summary' path and have
+  a more specific path for host-addresses rather than the broader host-addresses container.
+  Naming differences are acceptable. Overall, the config meets hard requirements but
+  has some deviations in encoding and sensor-path completeness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5058c104c3b14c99
+trace_id: tr-0a1dc1957a9a4614647051f2e12b818a
+valid: true

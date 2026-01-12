@@ -1,0 +1,23 @@
+assessment_id: a-f742a413347743dfab9f02e2bafa8e0a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:43.944Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:43.944Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005456'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: 'The candidate config uses gRPC no-tls, correct IP and port, which meets
+  hard requirements. However, the sensor paths are unrelated to the expected ones:
+  it uses /Cisco-IOS-XR-infra-tc-oper paths instead of the expected infra-statsd and
+  ipv4-bgp-oper paths. Also, the candidate config combines interface and BGP sensors
+  in one subscription, while the expectation shows separate subscriptions. Sampling
+  intervals roughly match (30s and 15s). Overall, the config meets transport and destination
+  requirements but fails to use the correct sensor paths and structure, which is critical
+  for telemetry data correctness.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6ed69723f76d25f2
+trace_id: tr-7bf74c59848bdd1a4c59e3fb48b4ca19
+valid: true

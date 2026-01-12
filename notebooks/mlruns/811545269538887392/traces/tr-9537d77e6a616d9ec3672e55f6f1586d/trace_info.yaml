@@ -1,0 +1,15 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven config
+  to stream NCS4K frequency synchronization operational data (summary, SSM, interface
+  data). Use gRPC no TLS to 192.0.2.118:57500."}'
+request_time: '2026-01-12T18:42:47.944Z'
+response_preview: '"telemetry {\n  version: 1\n  ietf-yang-types: {\n    yang: {\n      prefix:
+  \"yang\"\n    }\n  }\n  subscription {\n    id: \"frequency-sync-data\"\n    stream:
+  \"opstate\"\n    encoding: \"gpb\"\n    protocol: \"grpc\"\n    address: \"192.0.2.118:57500\"\n    no-tls:
+  true\n    filter {\n      path: [\n        \"/frequency-synchronization/summary\",\n        \"/frequency-synchronization/nodes/node/ssm-summary\",\n        \"/frequency-synchronization/interface-datas/interface-data\"\n      ]\n    }\n  }\n}"'
+state: OK
+trace_id: tr-9537d77e6a616d9ec3672e55f6f1586d
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

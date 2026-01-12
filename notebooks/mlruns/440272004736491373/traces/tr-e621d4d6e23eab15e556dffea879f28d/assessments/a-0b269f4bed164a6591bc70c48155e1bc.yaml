@@ -1,0 +1,22 @@
+assessment_id: a-0b269f4bed164a6591bc70c48155e1bc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:18.272Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:57:18.272Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00044399999999999995'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP (192.0.2.118) and port (57500)
+  and gRPC transport, but incorrectly specifies TLS enabled instead of no TLS as requested.
+  The encoding is gpb instead of self-describing-gpb. Sensor-paths are unrelated to
+  LACP/EtherChannel operational monitoring; they reference l2vpn and ethernet interface
+  physical info, not bundle or LACP operational data. Naming and ordering differences
+  are acceptable, but the sensor-paths and protocol security mismatch are significant
+  issues.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3d2e9ee86972c171
+trace_id: tr-e621d4d6e23eab15e556dffea879f28d
+valid: true

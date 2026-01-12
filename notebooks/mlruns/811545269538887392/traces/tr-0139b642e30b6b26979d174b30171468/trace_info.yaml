@@ -1,0 +1,22 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor optics/transceivers with extra emphasis on thresholds and lane data (so
+  alarms can be detected). Use gRPC with no TLS. Telemetry server 192.0.2.128 port
+  57500. Sample every 2 minutes."}'
+request_time: '2026-01-12T20:08:49.537Z'
+response_preview: '"telemetry model-driven\n sensor-group OPTICS-ALARMS\n  sensor-path
+  optics-oper/optics-ports/optics-port/optics-info/extended-alarm-alarm-info/lo-tec2/counter\n  sensor-path
+  optics-oper/optics-ports/optics-port/optics-info/extended-alarm-alarm-info/lo-tec2/is-detected\n  sensor-path
+  optics-oper/optics-ports/optics-port/optics-info/extended-alarm-alarm-info/lo-tec1/counter\n  sensor-path
+  optics-oper/optics-ports/optics-port/optics-info/extended-alarm-alarm-info/lo-tec1/is-detected\n
+  !\n sensor-group OPTICS-LANE\n  sensor-path optics-oper/optics-ports/optics-port/optics-lanes/counter\n  sensor-path
+  optics-oper/optics-ports/optics-port/optics-lanes/frequency-offset\n  sensor-path
+  optics-oper/optics-ports/optics-port/optics-lanes/frequency100mhz\n  sensor-path
+  optics-oper/optics-ports/optics-port/optics-lanes/is-detected\n  sensor-path optics-oper/optics-ports/optics-port/optics-lanes/lane-index\n  sensor-path
+  optics-oper/optics-ports/optics-port/optics-lanes/laser-bias-current-milli-am...'
+state: OK
+trace_id: tr-0139b642e30b6b26979d174b30171468
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

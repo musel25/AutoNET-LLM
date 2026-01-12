@@ -1,0 +1,23 @@
+assessment_id: a-fce241d9011a44c28e840a8baa9e2f0d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:20.383Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T20:01:20.383Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005188'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.118),
+  and port (57500), and includes relevant sensor paths for frequency synchronization
+  summary, SSM, and interface data. However, the sensor paths differ somewhat from
+  the expectation, with the candidate using 'ssm' and 'interfaces/interface' instead
+  of 'nodes/node/ssm-summary' and 'interface-datas/interface-data'. The sensor-group
+  and destination-group names differ but that is acceptable. Sample interval differs
+  (30000 vs 60000) which is lenient. Overall, the config meets the hard requirements
+  but sensor paths are not an exact match, so partial credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b6e64e367d1e5423
+trace_id: tr-41b0a4d95880a5aab81cb88455a820d8
+valid: true

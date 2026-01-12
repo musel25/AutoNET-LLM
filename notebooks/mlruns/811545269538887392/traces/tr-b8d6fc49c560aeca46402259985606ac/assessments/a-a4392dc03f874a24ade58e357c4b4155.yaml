@@ -1,0 +1,22 @@
+assessment_id: a-a4392dc03f874a24ade58e357c4b4155
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:37.673Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:38:37.673Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004776'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.115),
+  and port (57500). The sensor-paths are relevant to NTP operational health, including
+  peer status and associations, though the candidate includes 'peer-detail-info' which
+  is more detailed but still relevant. The encoding is self-describing-gpb as expected.
+  Minor differences in naming (sensor-group and subscription names) and ordering are
+  acceptable. The candidate uses 'transport grpc' and 'no tls' which matches the requirement.
+  Overall, the config meets the hard requirements and is appropriate for the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 26054c9ae1b6c302
+trace_id: tr-b8d6fc49c560aeca46402259985606ac
+valid: true

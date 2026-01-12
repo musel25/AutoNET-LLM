@@ -1,0 +1,23 @@
+assessment_id: a-ad26a1ef9cc045d2840e88ae71c794a5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:28.995Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:08:28.995Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000564'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config uses the correct IP (192.0.2.114), port (57500), and
+  transport protocol (grpc no-tls), which meets the hard requirements. However, the
+  sensor-paths are from a different model (Cisco-IOS-XR-vrrp-oper) and do not match
+  the expected sensor-paths for VRRP summary and IPv4/IPv6 virtual routers from Cisco-IOS-XR-ipv4-vrrp-oper.
+  The encoding is 'gpb' instead of the expected 'self-describing-gpb'. The sensor-group
+  and subscription naming differ but that is acceptable. Overall, the config partially
+  meets the requirements but the sensor-paths and encoding are not aligned with the
+  expectations, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6f2d7f019ce6c14a
+trace_id: tr-2d71ea19010a9df18ec3512635fde001
+valid: true

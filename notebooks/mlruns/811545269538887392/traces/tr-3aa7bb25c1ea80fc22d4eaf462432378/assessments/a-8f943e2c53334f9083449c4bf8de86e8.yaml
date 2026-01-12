@@ -1,0 +1,23 @@
+assessment_id: a-8f943e2c53334f9083449c4bf8de86e8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:27.356Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:18:27.356Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005499999999999999'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses the specified IP (192.0.2.132), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 30000 ms (30 seconds) as requested. Sensor paths are related to PTP
+  operational data but differ in naming and structure from the reference; candidate
+  uses /ptp:ptp/clock, /ptp:ptp/port/state, /ptp:ptp/foreign-master, /ptp:ptp/best-master,
+  while reference uses Cisco-IOS-XR-ptp-oper:ptp/clock, /ports, /foreign-masters.
+  The candidate's sensor paths are relevant but not exact matches; this is acceptable
+  with minor penalty. Naming of groups and subscription differ but are not penalized.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4cf19a7b06d28504
+trace_id: tr-3aa7bb25c1ea80fc22d4eaf462432378
+valid: true

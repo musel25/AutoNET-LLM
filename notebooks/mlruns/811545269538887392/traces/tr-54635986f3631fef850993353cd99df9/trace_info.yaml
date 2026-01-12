@@ -1,0 +1,24 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor system resource pressure: CPU utilization, memory utilization, and top
+  processes (process list). Use gRPC with no TLS. Collector 192.0.2.129:57500. Use
+  a 30s sample interval."}'
+request_time: '2026-01-12T18:30:47.338Z'
+response_preview: '"module Cisco-IOS-XR-telemetry-model-driven-cfg {\n  namespace
+  \"http://cisco.com/ns/yang/Cisco-IOS-XR-um-telemetry-model-driven-cfg\";\n  prefix
+  um-telemetry-model-driven-cfg;\n\n  import cisco-semver {\n    prefix semver;\n  }\n  import
+  Cisco-IOS-XR-types {\n    prefix xr;\n  }\n  import ietf-inet-types {\n    prefix
+  inet;\n  }\n\n  organization\n    \"Cisco Systems, Inc.\";\n  contact\n    \"Cisco
+  Systems, Inc.\n     Customer Service\n     Postal: 170 West Tasman Drive\n     San
+  Jose, CA 95134\n     Tel: +1 800 553-NETS\n     E-mail: cs-yang@cisco.com\";\n\n  description\n    \"Telemetry
+  configuration for system resource pressure monitoring using gRPC with no TLS, collector
+  at 192.0.2.129:57500, sample interval 30 seconds.\";\n\n  revision 2023-10-01 {\n    description\n      \"Configuration
+  for system resource pressure telemetry monitoring.\";\n    semver:module-version
+  \"1.0.0\";\n  }\n\n  container telemetry-model-driven {\n    description \"Telemetry
+  Model Driven configuratio...'
+state: OK
+trace_id: tr-54635986f3631fef850993353cd99df9
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

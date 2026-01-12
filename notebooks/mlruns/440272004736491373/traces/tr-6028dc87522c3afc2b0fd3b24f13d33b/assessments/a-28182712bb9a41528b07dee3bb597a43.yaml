@@ -1,0 +1,21 @@
+assessment_id: a-28182712bb9a41528b07dee3bb597a43
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:49.194Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:49.194Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006540000000000001'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate configuration is completely unrelated to the user request.
+  It configures BGP telemetry instead of VRRP operational monitoring. The sensor paths,
+  sensor groups, subscription, and destination group names do not match the expected
+  VRRP-related configuration. The IP address and port are correct, and the transport
+  protocol is correct, but the core telemetry data (sensor paths) is incorrect, which
+  is a hard requirement. Therefore, the score is 0.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d95bce70e433ef26
+trace_id: tr-6028dc87522c3afc2b0fd3b24f13d33b
+valid: true

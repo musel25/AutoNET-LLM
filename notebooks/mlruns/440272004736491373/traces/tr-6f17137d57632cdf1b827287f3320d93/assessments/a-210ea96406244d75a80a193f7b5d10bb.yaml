@@ -1,0 +1,21 @@
+assessment_id: a-210ea96406244d75a80a193f7b5d10bb
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:50.958Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:50.958Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000632'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate configuration is unrelated to the user's request. It configures
+  BGP telemetry paths instead of telemetry/MDT operational health monitoring paths.
+  The IP, port, transport, and encoding are partially correct but the sensor-paths
+  do not match the required telemetry model-driven operational health paths. Destination-group
+  and subscription names differ but that is acceptable; however, the sensor-paths
+  are clearly unrelated, which is a hard penalty.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 198d3257cb327dac
+trace_id: tr-6f17137d57632cdf1b827287f3320d93
+valid: true

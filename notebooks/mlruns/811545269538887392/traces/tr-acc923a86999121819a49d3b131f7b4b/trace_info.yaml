@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor OSPFv3 (IPv6 OSPF) operational state: areas, interfaces, and neighbors.
+  Use gRPC with no TLS. Telemetry collector is 192.0.2.130 on port 57500. Choose relevant
+  sensor-paths and sample every 30 seconds."}'
+request_time: '2026-01-12T18:13:48.894Z'
+response_preview: '"telemetry model-driven 100\n grpc destination 192.0.2.130 57500\n  no-tls\n
+  sensor-group ospfv3-sensors\n  sensor-path Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/processes/process/areas/area\n  sensor-path
+  Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/processes/process/areas/area/interfaces/interface\n  sensor-path
+  Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/processes/process/neighbors/neighbor\n  sample-interval
+  30000\n !\n subscription 101\n  sensor-group-id ospfv3-sensors\n  encoding self-describing-gpb\n  source-address
+  0.0.0.0\n  sample-interval 30000\n !\n!"'
+state: OK
+trace_id: tr-acc923a86999121819a49d3b131f7b4b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,24 @@
+assessment_id: a-f588b4ee5e5449b3b7b011e70a53cb28
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:47.806Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:04:47.806Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005368'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.133), and port (57500). However, it uses 'proto' encoding instead of the
+  expected 'self-describing-gpb'. The sensor-path is a generic '/cfm' path rather
+  than the specific operational paths for maintenance domains, MEP database/status,
+  and CFM counters/statistics as requested. Sample interval is 60 seconds as requested,
+  but the expected config uses 60000 ms (equivalent). The candidate config is missing
+  the detailed sensor-paths and sensor-group definitions, which are critical for monitoring
+  the requested operational data. Overall, the config partially meets transport and
+  connection requirements but lacks specificity and correct encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3af3fe37f3002618
+trace_id: tr-b424dedf95962031a7c54b9a76cf2c9a
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-670561da84884427bb504416dacd6c57
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:49.760Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:42:49.760Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004904'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC no TLS to the specified collector
+  IP and port, and includes relevant sensor paths related to NTP peer status and associations.
+  However, the encoding used is 'proto' instead of 'self-describing-gpb' as in the
+  expectation, which is a minor deviation but acceptable. The candidate config also
+  includes additional sensor paths that are related and relevant. Overall, the hard
+  requirements are met, and the sensor paths are appropriate, so the score is high
+  but not perfect due to encoding difference and some structural differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 975b096c5f25ac9f
+trace_id: tr-9384f0f15f88d6a1479a57a33daae41c
+valid: true

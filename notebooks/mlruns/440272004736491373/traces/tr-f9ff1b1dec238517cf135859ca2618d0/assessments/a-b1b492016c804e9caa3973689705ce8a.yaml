@@ -1,0 +1,22 @@
+assessment_id: a-b1b492016c804e9caa3973689705ce8a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:46.558Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:46.558Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006592'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate configuration does not match the user request or expectations.
+  It configures telemetry for BGP and Ethernet LLDP statistics instead of Ethernet
+  CFM operational data. The sensor paths are unrelated to CFM maintenance domains,
+  MEP database/status, or CFM counters/statistics. The destination group and subscription
+  names differ, and the destination IP and port are incorrectly formatted. The transport
+  protocol and encoding are correct, but the core telemetry data monitored is completely
+  wrong, resulting in a failure to meet the hard requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 401618b4019f4ef3
+trace_id: tr-f9ff1b1dec238517cf135859ca2618d0
+valid: true

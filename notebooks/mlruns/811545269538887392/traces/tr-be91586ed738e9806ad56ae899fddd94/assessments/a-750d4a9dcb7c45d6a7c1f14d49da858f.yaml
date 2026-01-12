@@ -1,0 +1,23 @@
+assessment_id: a-750d4a9dcb7c45d6a7c1f14d49da858f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:39.547Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:33:39.547Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005712'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.117), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The
+  sensor paths are related to PTP operational data but differ slightly from the reference:
+  candidate uses ''ptp/global-summary'', ''ptp/node-summary'', and ''ptp/packet-counters''
+  while the reference uses ''ptp/summary'', ''ptp/nodes/node/summary'', and ''ptp/nodes/node/packet-counters''.
+  These differences are minor and still relevant to PTP operational data. Naming and
+  sample-interval differences are acceptable. Overall, the candidate meets the hard
+  requirements with minor sensor-path variations.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c98572d9f5d696a9
+trace_id: tr-be91586ed738e9806ad56ae899fddd94
+valid: true

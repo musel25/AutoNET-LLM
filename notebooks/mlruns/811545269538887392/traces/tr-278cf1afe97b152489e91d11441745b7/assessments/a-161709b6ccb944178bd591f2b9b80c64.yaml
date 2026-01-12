@@ -1,0 +1,21 @@
+assessment_id: a-161709b6ccb944178bd591f2b9b80c64
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:53.117Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:11:53.117Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000414'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.114, and port
+  57500, matching the hard requirements. However, the sensor-paths are unrelated to
+  ACL operational counters; they reference traffic-collector counters instead of ACL
+  active counters and interface bindings as requested. The sensor-group name and subscription
+  names differ but that is acceptable. Overall, the key telemetry data requested is
+  not captured, leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9a85b55b29a67237
+trace_id: tr-278cf1afe97b152489e91d11441745b7
+valid: true

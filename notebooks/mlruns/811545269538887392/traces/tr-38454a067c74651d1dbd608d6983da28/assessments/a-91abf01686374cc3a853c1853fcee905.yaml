@@ -1,0 +1,24 @@
+assessment_id: a-91abf01686374cc3a853c1853fcee905
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:12.699Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T20:01:12.699Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005135999999999999'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses the specified IP (192.0.2.115), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sensor-paths are relevant to NetFlow operational statistics
+  (exporter, cache, drops) as requested, though they differ from the reference paths
+  which focus on flow and exporters under different modules. The candidate's sensor-paths
+  are appropriate and related to the user's request, so no penalty for unrelated paths.
+  Sample-interval differs (30000 vs 60000) but this is acceptable. Naming and ordering
+  differences are allowed. Overall, the candidate meets the core requirements with
+  minor deviations in sensor-path modules and names.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 460c770a7c85caa2
+trace_id: tr-38454a067c74651d1dbd608d6983da28
+valid: true

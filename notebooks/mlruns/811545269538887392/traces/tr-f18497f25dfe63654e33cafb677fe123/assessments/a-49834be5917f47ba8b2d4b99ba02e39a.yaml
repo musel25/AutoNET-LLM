@@ -1,0 +1,23 @@
+assessment_id: a-49834be5917f47ba8b2d4b99ba02e39a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:35.660Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:33:35.660Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005784'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  192.0.2.132, and port 57500. It includes sensor paths for PTP clock, port state,
+  foreign master, and best master, which are relevant to PTP operational monitoring.
+  The sample interval is set to 30000 ms (30 seconds) as requested. The main differences
+  are naming conventions (sensor-group and destination names differ) and slight differences
+  in sensor-paths (e.g., 'port-state' vs 'ports', 'foreign-master' vs 'foreign-masters').
+  These differences are minor and do not affect functionality. Overall, the candidate
+  meets the hard requirements and is acceptable with minor naming and path variations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2bf1979dbde49faa
+trace_id: tr-f18497f25dfe63654e33cafb677fe123
+valid: true

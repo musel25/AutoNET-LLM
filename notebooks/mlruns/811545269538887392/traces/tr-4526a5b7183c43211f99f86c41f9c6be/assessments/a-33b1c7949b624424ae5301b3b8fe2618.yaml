@@ -1,0 +1,23 @@
+assessment_id: a-33b1c7949b624424ae5301b3b8fe2618
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:01.247Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:03:01.247Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005256'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses the specified IP (192.0.2.115), port
+  (57500), and gRPC with no TLS transport, fulfilling the hard requirements. However,
+  the encoding is 'simple' instead of the expected 'self-describing-gpb'. The sensor-paths
+  are related to NetFlow statistics but differ significantly from the expected sensor-paths,
+  which focus on nodes and exporters. The candidate includes many sensor-paths that
+  are not clearly aligned with the reference, indicating partial relevance but not
+  a close match. Naming and ordering differences are acceptable, but the encoding
+  mismatch and sensor-path differences reduce the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c6abb85f026e7323
+trace_id: tr-4526a5b7183c43211f99f86c41f9c6be
+valid: true

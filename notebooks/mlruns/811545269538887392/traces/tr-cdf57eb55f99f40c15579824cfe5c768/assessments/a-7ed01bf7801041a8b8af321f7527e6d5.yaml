@@ -1,0 +1,24 @@
+assessment_id: a-7ed01bf7801041a8b8af321f7527e6d5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:05.321Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:21:05.321Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006784'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC with no TLS, specifies the correct
+  IP addresses and ports for primary and backup collectors, and includes sensor paths
+  for interface counters and QoS statistics with appropriate sample intervals. However,
+  the sensor paths used are generic and do not match the more specific and relevant
+  Cisco IOS XR operational model sensor paths expected (e.g., Cisco-IOS-XR-infra-statsd-oper
+  and Cisco-IOS-XR-qos-ma-oper). The candidate config also lacks explicit encoding
+  specification (self-describing-gpb) and subscription constructs present in the reference.
+  Overall, the core requirements are met, but the sensor paths and some details are
+  less precise.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f6454ddb4133073b
+trace_id: tr-cdf57eb55f99f40c15579824cfe5c768
+valid: true

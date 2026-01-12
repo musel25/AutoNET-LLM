@@ -1,0 +1,20 @@
+assessment_id: a-08d3e883bb7b433b943bb448c582ca2e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:10.031Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:06:10.031Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000592'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses incorrect sensor-paths unrelated to PTP operational
+  data, referencing NTP instead. The destination-group syntax is invalid and does
+  not match the required format. The protocol line is malformed and does not follow
+  the exact 'protocol grpc no-tls' syntax. Overall, the candidate config fails to
+  meet the hard requirements for IP, port, transport, encoding, and sensor-path correctness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: fd50807394962f24
+trace_id: tr-7282c8522ad3b88fa052b2f779acf30a
+valid: true

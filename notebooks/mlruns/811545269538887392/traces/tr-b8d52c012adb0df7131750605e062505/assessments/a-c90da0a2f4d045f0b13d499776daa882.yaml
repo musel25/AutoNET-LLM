@@ -1,0 +1,23 @@
+assessment_id: a-c90da0a2f4d045f0b13d499776daa882
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:02.997Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:06:02.997Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000494'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.119),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths differ significantly from the expected ones; the candidate
+  uses Cisco-IOS-XR-shellutil-oper paths for process CPU and memory, while the expectation
+  uses Cisco-IOS-XR-procfs-oper and Cisco-IOS-XR-wdsysmon-fd-oper paths for processes,
+  CPU utilization, and memory utilization. The candidate's sensor-paths are related
+  to CPU and memory but are not the expected or standard ones, which reduces the score.
+  Naming and sample-interval differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 311a37b346fd2cac
+trace_id: tr-b8d52c012adb0df7131750605e062505
+valid: true

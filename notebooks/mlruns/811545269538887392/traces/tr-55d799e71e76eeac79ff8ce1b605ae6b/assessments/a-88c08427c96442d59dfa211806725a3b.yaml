@@ -1,0 +1,25 @@
+assessment_id: a-88c08427c96442d59dfa211806725a3b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:54.216Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:30:54.216Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005708'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, fulfilling the hard requirements. The sensor-paths are relevant to IPv4 ACL
+  and prefix-list operational data, including counters and OOR details, though they
+  differ in exact model names and paths from the reference. The candidate uses Cisco-IOS-XR-infra-acl-oper
+  and Cisco-IOS-XR-infra-pfr models, while the reference uses Cisco-IOS-XR-ipv4-acl-oper
+  with slightly different paths. This is acceptable as the user requested relevant
+  sensor-paths, and the candidate's paths are clearly related. The candidate does
+  not specify encoding explicitly, but this is not a hard requirement here. Overall,
+  the config meets the essential criteria with minor deviations in sensor-path naming
+  and structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 24e91d4d4c1288ca
+trace_id: tr-55d799e71e76eeac79ff8ce1b605ae6b
+valid: true

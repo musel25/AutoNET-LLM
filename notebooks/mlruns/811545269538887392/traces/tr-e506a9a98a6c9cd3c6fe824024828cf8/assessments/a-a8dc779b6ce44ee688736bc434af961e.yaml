@@ -1,0 +1,22 @@
+assessment_id: a-a8dc779b6ce44ee688736bc434af961e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:50.318Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:04:50.318Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004456'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.113:57500 and
+  includes relevant RSVP sensor-paths, matching the hard requirements for IP, port,
+  and transport. However, it lacks explicit encoding specification (self-describing-gpb)
+  and the exact sensor-path naming conventions differ (missing Cisco-IOS-XR-ip-rsvp-oper
+  prefix). The candidate includes additional sensor-paths that are related but some
+  paths are more detailed than expected. Overall, it meets most critical criteria
+  but misses some expected details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1ca0d1b3d6d39b86
+trace_id: tr-e506a9a98a6c9cd3c6fe824024828cf8
+valid: true

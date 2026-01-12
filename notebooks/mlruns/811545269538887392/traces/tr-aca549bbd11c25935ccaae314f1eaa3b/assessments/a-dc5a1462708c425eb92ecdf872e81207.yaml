@@ -1,0 +1,25 @@
+assessment_id: a-dc5a1462708c425eb92ecdf872e81207
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:14.166Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:11:14.166Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005679999999999999'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.113), and port (57500). However, the sensor-paths used are from the configuration
+  model (Cisco-IOS-XR-qos-ma-sat-cfg) rather than the operational model (Cisco-IOS-XR-qos-ma-oper)
+  as expected. The reference expects sensor-paths related to policy-map, interfaces,
+  and class-map under the operational model, which are more relevant for monitoring
+  QoS policy-map statistics. The candidate's sensor-paths focus on output interface
+  child-policy counters and drops, which are related but not the exact expected paths.
+  Also, the candidate config lacks explicit encoding and sample-interval settings,
+  which are present in the reference. Overall, the candidate partially meets the requirements
+  but misses key sensor-path relevance and some configuration details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: fadc451563baa6a7
+trace_id: tr-aca549bbd11c25935ccaae314f1eaa3b
+valid: true

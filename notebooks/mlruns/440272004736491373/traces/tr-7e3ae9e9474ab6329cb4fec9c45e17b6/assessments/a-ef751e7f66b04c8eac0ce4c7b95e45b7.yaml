@@ -1,0 +1,22 @@
+assessment_id: a-ef751e7f66b04c8eac0ce4c7b95e45b7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:02.952Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:06:02.952Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006772'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses incorrect sensor-paths that do not match the
+  expected LDP paths; it uses 'Cisco-IOS-XR-ldp-oper' instead of 'Cisco-IOS-XR-mpls-ldp-oper'
+  and misses label bindings path. The destination IP and port are correct, and the
+  protocol 'grpc no-tls' is used as required. The sample interval is correctly set
+  to 60000 ms. The destination-group and subscription names differ but that is acceptable.
+  Overall, the config partially meets the requirements but fails on key sensor-paths,
+  which is critical for telemetry data correctness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b89fb8a060ebbeb3
+trace_id: tr-7e3ae9e9474ab6329cb4fec9c45e17b6
+valid: true

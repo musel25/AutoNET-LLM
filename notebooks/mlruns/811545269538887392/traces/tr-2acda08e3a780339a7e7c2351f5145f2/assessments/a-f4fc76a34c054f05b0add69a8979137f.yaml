@@ -1,0 +1,25 @@
+assessment_id: a-f4fc76a34c054f05b0add69a8979137f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:04.917Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:48:04.917Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006192'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: 'The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.114), and port (57500). It includes telemetry subscriptions for VRRP IPv4
+  and IPv6 virtual routers and summary data, matching the user''s request for VRRP
+  operational monitoring. However, the sensor paths differ from the reference: the
+  candidate uses more detailed paths with tags and descriptions, while the reference
+  uses broader sensor-group paths. The encoding in the candidate is ''proto'' instead
+  of ''self-describing-gpb'' as in the reference, which is a minor discrepancy. Sample
+  intervals differ but are not critical. Overall, the candidate meets the hard requirements
+  and is relevant, but some differences in sensor paths and encoding reduce the score
+  slightly.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 909c74914c226f4d
+trace_id: tr-2acda08e3a780339a7e7c2351f5145f2
+valid: true

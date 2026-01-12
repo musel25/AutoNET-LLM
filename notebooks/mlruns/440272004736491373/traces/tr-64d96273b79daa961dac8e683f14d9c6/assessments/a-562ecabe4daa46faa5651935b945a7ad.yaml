@@ -1,0 +1,24 @@
+assessment_id: a-562ecabe4daa46faa5651935b945a7ad
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:23.248Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:57:23.248Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005628'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.127, and port
+  57500, meeting the hard requirements for transport and destination. It includes
+  interface data-rate and interface operational data sensor-paths, but lacks the BGP
+  neighbor/session operational views sensor-paths entirely. The sample interval for
+  interfaces is correct at 30000 ms, but there is no subscription for BGP with 15000
+  ms sampling. The encoding is json instead of self-describing-gpb as in the expectation,
+  which is a minor deviation but notable. Overall, the config partially meets the
+  requirements but misses the BGP telemetry and uses a different encoding, so the
+  score is low but not zero.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 312cf8c69b83777e
+trace_id: tr-64d96273b79daa961dac8e683f14d9c6
+valid: true

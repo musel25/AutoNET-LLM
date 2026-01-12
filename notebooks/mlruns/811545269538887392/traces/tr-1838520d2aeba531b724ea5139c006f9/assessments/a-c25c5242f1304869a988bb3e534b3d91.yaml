@@ -1,0 +1,24 @@
+assessment_id: a-c25c5242f1304869a988bb3e534b3d91
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:54.833Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:52:54.833Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005227999999999999'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.117), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. However, the sensor-paths differ from the expectation: the candidate
+  uses ''ptp/nodes/node'' and ''ptp/packet-counters'' while the expectation specifies
+  more granular paths under nodes/node (summary and packet-counters). Also, the destination-group
+  name differs (DG-GRPC vs DG-PTP), but this is acceptable. The subscription name
+  differs but is not critical. Overall, the config is mostly correct but the sensor-paths
+  are less specific and do not exactly match the expected detailed paths, leading
+  to a moderate penalty.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b6f9a99ada5bf78e
+trace_id: tr-1838520d2aeba531b724ea5139c006f9
+valid: true

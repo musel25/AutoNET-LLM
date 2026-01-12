@@ -1,0 +1,23 @@
+assessment_id: a-100140348303420f964b052cb733dd51
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:05:59.679Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:05:59.679Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006812'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config correctly uses gRPC no-tls, the correct IP (192.0.2.113),
+  and port (57500), and includes QoS-related sensor-paths from the Cisco-IOS-XR-qos-ma-oper
+  module. However, the sensor-paths chosen are for interface service-policy statistics
+  rather than the broader policy-map, interfaces, and class-map paths expected. The
+  destination-group and subscription names differ but that is acceptable. The destination-group
+  syntax is incorrect (address-family line includes IP and port on same line, which
+  is invalid). Overall, the config partially meets requirements but has syntax and
+  sensor-path deviations from the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: eb2e70521eda2ec7
+trace_id: tr-f0ccd5cd4dcc4c96d1621a076f614a52
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-a799e496683349ba9b3b814ce3e39434
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:42.445Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:42.445Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006628000000000001'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is unrelated to the user request. It configures BGP
+  and Ethernet interface telemetry, not NetFlow/flow monitor operational statistics.
+  The IP, port, transport, and encoding are incorrect or malformed. Sensor-paths do
+  not match the expected NetFlow-related paths. The destination-group and subscription
+  names are different and the syntax is incorrect (e.g., 'address-family ipv4 192.0.2.115
+  port 57500' is invalid). Overall, the candidate config does not meet any hard requirements
+  or relevance criteria.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: afc0c9535d78760f
+trace_id: tr-01678a90ad4111ee5fde0aef2d5e8e13
+valid: true

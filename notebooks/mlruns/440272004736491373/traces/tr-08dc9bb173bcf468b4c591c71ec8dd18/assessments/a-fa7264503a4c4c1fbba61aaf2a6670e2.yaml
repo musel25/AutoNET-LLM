@@ -1,0 +1,24 @@
+assessment_id: a-fa7264503a4c4c1fbba61aaf2a6670e2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:24.465Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:08:24.465Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000566'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: 'The candidate config uses the correct IP (192.0.2.129), port (57500),
+  and transport protocol (grpc no-tls) as required. The sample interval is correctly
+  set to 30000 ms (30s). However, the sensor paths differ: candidate includes memory-summary,
+  cpu-utilization, and file-system-resources, while the expectation is cpu-utilization,
+  memory-utilization, and processes. The candidate''s memory sensor path is different
+  and the process list is missing or replaced by file-system-resources, which is unrelated.
+  Encoding is gpb in candidate vs self-describing-gpb in expectation, which is a minor
+  difference but acceptable. Overall, the config mostly matches but sensor paths are
+  not fully aligned with the request.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4d4987c848000605
+trace_id: tr-08dc9bb173bcf468b4c591c71ec8dd18
+valid: true

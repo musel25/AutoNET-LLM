@@ -1,0 +1,24 @@
+assessment_id: a-d60e46a138414009855b1603158c925a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:06.126Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:03:06.126Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007796'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses the specified IP (192.0.2.124), port
+  (57500), transport protocol (grpc no-tls), and sample interval (120 seconds). However,
+  the sensor paths in the candidate config focus exclusively on detailed FRU info
+  under Cisco-IOS-XR-invmgr-oper, which is narrower and different from the expected
+  broader platform inventory and hardware state sensor paths under Cisco-IOS-XR-plat-chas-invmgr-oper
+  and Cisco-IOS-XR-platforms-ofa-oper. The encoding in the candidate is 'proto' while
+  the expectation is 'self-describing-gpb'. The candidate's sensor paths are related
+  to inventory but do not match the expected sensor paths for platform inventory +
+  hardware state, so the config only partially meets the requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 89d6a17798359fe8
+trace_id: tr-0e286bbd1691bc7dd8ed30d430c31c5e
+valid: true

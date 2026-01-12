@@ -1,0 +1,22 @@
+assessment_id: a-e72aa35c578e45838264d4e704965541
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:54.353Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:30:54.353Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004428'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, fulfilling the hard requirements. It includes relevant sensor-paths related
+  to NTP peer status and associations, though the paths are slightly different and
+  less specific than the reference, which uses fully qualified YANG model prefixes.
+  The candidate omits subscription and destination-group constructs and encoding specification,
+  which are present in the reference. Overall, the core telemetry destination and
+  sensor paths are appropriate, but the config is incomplete compared to the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 26d8cd61289b57f1
+trace_id: tr-a4917c49f80d6bb99210ada764b359ee
+valid: true

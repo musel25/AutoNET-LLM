@@ -1,0 +1,26 @@
+assessment_id: a-bbdc1128d63d47f58d73294c8808c154
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:24.870Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:18:24.870Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005855999999999999'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses the specified IP (192.0.2.126), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sample interval is 60000 ms (60 seconds), as requested. However,
+  the sensor-paths are from the Cisco-IOS-XR-isis-cfg model, which is configuration
+  data, not operational data as requested. The user asked for deep operational monitoring
+  including adjacencies, interface state, and SPF/summary statistics, which are typically
+  under Cisco-IOS-XR-clns-isis-oper model as in the reference. The candidate's sensor-paths
+  are related to ISIS but do not match the operational data paths expected, so there
+  is a partial mismatch in sensor-path relevance. Naming and ordering differences
+  are acceptable. Overall, the config is mostly correct but sensor-paths do not fully
+  meet the operational monitoring requirement.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: effa52cfe930e17e
+trace_id: tr-fcb538adbb4b7effc2dac7722f98a3e6
+valid: true

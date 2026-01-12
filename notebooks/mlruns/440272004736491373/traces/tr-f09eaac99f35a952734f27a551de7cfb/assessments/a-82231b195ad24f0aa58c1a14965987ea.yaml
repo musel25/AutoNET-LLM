@@ -1,0 +1,22 @@
+assessment_id: a-82231b195ad24f0aa58c1a14965987ea
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:09.716Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:06:09.716Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006299999999999999'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses incorrect sensor-paths unrelated to VRRP operational
+  summary and virtual routers, violating the requirement for relevant sensor-paths.
+  The destination-group and subscription names differ from expectations but this is
+  acceptable. The transport protocol 'grpc no-tls' and destination IP and port are
+  correctly specified. However, the destination-group syntax is incorrect and includes
+  invalid lines. Overall, the config partially meets hard requirements but fails on
+  sensor-path relevance and destination-group syntax.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2cca64c081771dea
+trace_id: tr-f09eaac99f35a952734f27a551de7cfb
+valid: true

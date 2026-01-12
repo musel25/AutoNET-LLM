@@ -1,0 +1,23 @@
+assessment_id: a-3d719142f5294724845a750566532460
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:48.082Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:52:48.082Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004964'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: The candidate config correctly uses the specified IP (192.0.2.123), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 30000 ms (30 seconds), matching the request. Sensor paths are related
+  to RSVP-TE operational data, though the YANG model and exact paths differ slightly
+  from the expectation (Cisco-IOS-XR-ip-rsvp-oper vs Cisco-IOS-XR-mpls-rsvp-oper,
+  and path syntax). This difference is minor and does not indicate unrelated data.
+  Naming and ordering differences are acceptable. Overall, the config meets the hard
+  requirements and is functionally correct.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: db137740af5c03db
+trace_id: tr-ccafd583560ca1fbc8238705defb2022
+valid: true

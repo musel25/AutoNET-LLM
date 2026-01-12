@@ -1,0 +1,23 @@
+assessment_id: a-5b7515d579be4571a7fa5e89591e5653
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:27.360Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:21:27.360Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047319999999999996'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses the specified IP (192.0.2.131), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 60000 ms (60 seconds) as requested. Sensor-paths are relevant to NTP
+  operational state, including clock status and associations, but it includes 'associations-detail'
+  instead of 'statistics' as in the expectation. The sensor paths lack the explicit
+  Cisco IOS XR model prefix but are still related. Naming differences and ordering
+  are acceptable. Overall, the config meets most hard requirements with minor sensor-path
+  deviation.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 544731ff7680ee78
+trace_id: tr-ad5174ccefeb2d3f0e0e9628220a4bd7
+valid: true

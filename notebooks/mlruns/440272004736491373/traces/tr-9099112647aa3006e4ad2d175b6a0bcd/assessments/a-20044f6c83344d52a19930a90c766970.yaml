@@ -1,0 +1,21 @@
+assessment_id: a-20044f6c83344d52a19930a90c766970
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:18.948Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:18.948Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004368'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses incorrect sensor-paths unrelated to RIB summary
+  and route counters, violating the key requirement for relevant sensor-paths. The
+  transport protocol is grpc with TLS enabled instead of grpc no-tls as requested.
+  The IP address and port are correct. Encoding is gpb instead of self-describing-gpb,
+  which is a minor mismatch. Overall, the config fails on critical sensor-path relevance
+  and transport security settings, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 762c3c5804ace253
+trace_id: tr-9099112647aa3006e4ad2d175b6a0bcd
+valid: true

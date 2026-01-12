@@ -1,0 +1,23 @@
+assessment_id: a-8b5f333f8aed49dca2a122a16becc577
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:14.019Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:45:14.019Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005112'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.118, and port
+  57500, matching the hard requirements. However, the sensor-paths are from the configuration
+  model (Cisco-IOS-XR-bundlemgr-cfg) rather than the operational model (Cisco-IOS-XR-bundlemgr-oper
+  and Cisco-IOS-XR-lacp-oper) as expected. The sensor-paths in the candidate are related
+  to LACP but do not match the operational monitoring paths requested. Naming differences
+  in sensor-group and destination-group are acceptable. Overall, the config meets
+  transport and destination requirements but the sensor-paths are not aligned with
+  the operational monitoring intent, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 07d1fa98f19be211
+trace_id: tr-d2c1827e6f0cfdccce80af8d87e4e5e0
+valid: true

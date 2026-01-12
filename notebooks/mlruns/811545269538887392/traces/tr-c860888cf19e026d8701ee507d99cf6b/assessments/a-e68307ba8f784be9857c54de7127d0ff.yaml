@@ -1,0 +1,22 @@
+assessment_id: a-e68307ba8f784be9857c54de7127d0ff
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:12:00.933Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T20:12:00.933Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004868'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses gRPC no-tls, the correct IP (192.0.2.114),
+  and port (57500), and includes relevant sensor-paths for IPv4 and IPv6 virtual routers.
+  However, it misses the 'summary' sensor-path requested in the prompt and the sensor-paths
+  are slightly different from the expected ones (e.g., candidate includes an extra
+  sensor-path for ipv6 without virtual-routers). The destination-group and subscription
+  names differ but that is acceptable. Overall, the core telemetry parameters are
+  correct but the sensor-paths are not fully aligned with the prompt's requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1a8c42066981b74e
+trace_id: tr-c860888cf19e026d8701ee507d99cf6b
+valid: true

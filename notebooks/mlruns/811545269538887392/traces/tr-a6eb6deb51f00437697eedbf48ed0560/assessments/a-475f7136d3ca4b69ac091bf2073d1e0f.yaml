@@ -1,0 +1,25 @@
+assessment_id: a-475f7136d3ca4b69ac091bf2073d1e0f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:56.996Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T20:11:56.996Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006119999999999999'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses the specified IP (192.0.2.127), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. It configures two sensor groups for interface counters and BGP
+  neighbor/session data, and two subscriptions with the correct sample intervals (30s
+  for interfaces, 15s for BGP). However, the sensor-paths differ significantly from
+  the expected ones; the candidate uses different model paths that may not correspond
+  exactly to the requested interface generic counters and data-rate or BGP operational
+  views. Also, the candidate uses separate subscriptions and destination groups rather
+  than a single shared destination group as requested. These deviations reduce the
+  score but do not fully invalidate the configuration.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2197fcde9a41c357
+trace_id: tr-a6eb6deb51f00437697eedbf48ed0560
+valid: true

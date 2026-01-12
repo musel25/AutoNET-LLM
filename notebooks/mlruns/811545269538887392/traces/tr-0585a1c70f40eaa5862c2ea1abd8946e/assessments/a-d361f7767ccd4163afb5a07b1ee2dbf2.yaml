@@ -1,0 +1,22 @@
+assessment_id: a-d361f7767ccd4163afb5a07b1ee2dbf2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:47.881Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:42:47.881Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004852'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.110), port
+  (57500), transport protocol (gRPC no TLS), and includes relevant ARP-GMP VRF sensor-paths
+  as requested. However, it includes additional unrelated sensor-paths for traffic-collector
+  stats, which are not relevant to the ARP operational state and statistics. The encoding
+  is protobuf instead of the expected self-describing-gpb, and sample-interval differs
+  but this is acceptable. Overall, the core requirements are met but with some deviations
+  and extra unrelated data.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 14b79d2c9e99edfe
+trace_id: tr-0585a1c70f40eaa5862c2ea1abd8946e
+valid: true

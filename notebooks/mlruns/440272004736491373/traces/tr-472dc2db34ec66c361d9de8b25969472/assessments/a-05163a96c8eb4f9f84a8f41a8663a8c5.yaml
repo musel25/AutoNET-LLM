@@ -1,0 +1,22 @@
+assessment_id: a-05163a96c8eb4f9f84a8f41a8663a8c5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:29.814Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:29.814Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004971999999999999'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP (192.0.2.119) and port (57500)
+  and gRPC transport, but it incorrectly specifies 'tls' instead of 'no-tls'. The
+  encoding is 'gpb' instead of the expected 'self-describing-gpb'. The sensor-paths
+  are related to segment routing but do not match the requested SR-TE / XTC operational
+  monitoring paths (policies, forwarding, SRMS). The sensor-group and subscription
+  names differ but that is acceptable. Overall, the config partially matches the transport
+  and IP/port but fails on TLS setting, encoding, and relevant sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f8cccbe0a28c1bd2
+trace_id: tr-472dc2db34ec66c361d9de8b25969472
+valid: true

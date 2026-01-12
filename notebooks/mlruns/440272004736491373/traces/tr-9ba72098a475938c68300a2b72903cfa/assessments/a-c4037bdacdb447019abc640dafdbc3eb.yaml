@@ -1,0 +1,22 @@
+assessment_id: a-c4037bdacdb447019abc640dafdbc3eb
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:26.365Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:08:26.365Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004852'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate configuration does not match the required telemetry paths
+  for monitoring telemetry/MDT operational health (active subscriptions, destination
+  states, internal counters). It uses unrelated sensor paths (ISIS and interface stats)
+  instead of the specified telemetry-model-driven-oper paths. Although the IP, port,
+  and transport protocol (grpc no-tls) are correct, the sensor paths are clearly unrelated,
+  which is a hard requirement. Encoding is gpb instead of self-describing-gpb as expected.
+  Therefore, the configuration does not meet the user's request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f3d9a54dfac80a19
+trace_id: tr-9ba72098a475938c68300a2b72903cfa
+valid: true

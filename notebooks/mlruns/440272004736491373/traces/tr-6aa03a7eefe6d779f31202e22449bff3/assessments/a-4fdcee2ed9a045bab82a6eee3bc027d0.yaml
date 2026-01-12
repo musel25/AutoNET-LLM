@@ -1,0 +1,21 @@
+assessment_id: a-4fdcee2ed9a045bab82a6eee3bc027d0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:42.424Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:43:42.424Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006432'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses incorrect sensor-paths unrelated to LLDP operational
+  state, including BGP paths which are not requested. The destination-group and subscription
+  names differ but that is acceptable. The IP, port, encoding, and protocol are mostly
+  correct except the destination-group syntax is invalid (address-family line malformed).
+  Overall, the config does not meet the hard requirement of relevant sensor-paths
+  for LLDP monitoring and has syntax errors in destination-group.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 822be6bea9597ab7
+trace_id: tr-6aa03a7eefe6d779f31202e22449bff3
+valid: true

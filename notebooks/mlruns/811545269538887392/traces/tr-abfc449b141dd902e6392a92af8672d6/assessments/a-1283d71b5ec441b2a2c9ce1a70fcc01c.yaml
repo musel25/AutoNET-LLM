@@ -1,0 +1,23 @@
+assessment_id: a-1283d71b5ec441b2a2c9ce1a70fcc01c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:48.871Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:04:48.871Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000824'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate output is a YANG module defining telemetry configuration
+  for IP SLA operational monitoring, including gRPC transport with no TLS, server
+  IP 192.0.2.134, and port 57500, matching the hard requirements. However, it does
+  not provide the IOS XR CLI telemetry configuration as requested, and the sensor-paths
+  are not explicitly shown or clearly related to the expected sensor-paths. The sample
+  interval is defaulted to 30 seconds, which is acceptable. Overall, the candidate
+  meets the transport, IP, port, and TLS requirements but lacks the expected CLI telemetry
+  config and explicit sensor-paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 65ddd797b90df529
+trace_id: tr-abfc449b141dd902e6392a92af8672d6
+valid: true

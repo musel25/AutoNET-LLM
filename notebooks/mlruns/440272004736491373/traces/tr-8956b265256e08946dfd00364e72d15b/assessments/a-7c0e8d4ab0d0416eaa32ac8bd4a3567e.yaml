@@ -1,0 +1,21 @@
+assessment_id: a-7c0e8d4ab0d0416eaa32ac8bd4a3567e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:22.271Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:08:22.271Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005007999999999999'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config does not match the user's request or the expected
+  configuration. It configures unrelated sensor-paths (ISIS adjacencies, tunnels,
+  ethernet interfaces) instead of RIB summary and route counters for IPv4/IPv6. The
+  destination IP and port are correct, and the protocol is grpc no-tls, but the encoding
+  is 'gpb' instead of 'self-describing-gpb'. Sensor-paths are clearly unrelated to
+  RIB data, which is a hard requirement. Therefore, the configuration is unacceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7a6ac497fbd1eb0f
+trace_id: tr-8956b265256e08946dfd00364e72d15b
+valid: true

@@ -1,0 +1,19 @@
+assessment_id: a-be09198d5b0b4a8689bcb7b1b3d5a563
+assessment_name: expected_response
+create_time: '2026-01-12T18:23:35.497Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group NETFLOW-OPER\n sensor-path Cisco-IOS-XR-flowspec-oper:flow\n
+    sensor-path Cisco-IOS-XR-netflow-oper:net-flow/nodes/node\n sensor-path Cisco-IOS-XR-netflow-oper:net-flow/nodes/node/exporters\n
+    !\n destination-group DG-NETFLOW\n address-family ipv4\n destination 192.0.2.115\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-NETFLOW\n sensor-group-id NETFLOW-OPER sample-interval 60000\n destination-group-id
+    DG-NETFLOW\n !\n!"
+last_update_time: '2026-01-12T18:23:35.497Z'
+metadata:
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 869efde8d58ac2e4
+trace_id: tr-b87e3a111513a053228a68cc9b728f78
+valid: true

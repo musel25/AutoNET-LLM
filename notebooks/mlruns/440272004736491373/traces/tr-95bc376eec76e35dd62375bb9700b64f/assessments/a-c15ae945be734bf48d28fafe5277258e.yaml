@@ -1,0 +1,21 @@
+assessment_id: a-c15ae945be734bf48d28fafe5277258e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:47.858Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:47.858Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000742'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate configuration does not match the user request or expectations.
+  It configures BGP and LLDP telemetry instead of ARP and LLDP. The IP address, port,
+  and transport protocol are correct, but the sensor paths are unrelated to ARP and
+  LLDP neighbors/interface state as requested. Also, the candidate uses multiple subscriptions
+  and sensor groups for BGP and LLDP, not ARP and LLDP as required. Therefore, it
+  fails the hard requirement of correct sensor paths and requested telemetry data.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a360cab795317fd1
+trace_id: tr-95bc376eec76e35dd62375bb9700b64f
+valid: true

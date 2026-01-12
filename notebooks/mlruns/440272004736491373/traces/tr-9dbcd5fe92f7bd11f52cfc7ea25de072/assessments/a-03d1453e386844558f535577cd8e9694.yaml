@@ -1,0 +1,20 @@
+assessment_id: a-03d1453e386844558f535577cd8e9694
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:27.249Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:36:27.249Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00042479999999999997'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate config does not match the required IP, port, or transport
+  protocol. It uses incorrect sensor paths unrelated to frequency synchronization
+  operational data, uses gpb encoding and protocol instead of grpc no-tls, and the
+  destination group and subscription names differ. Overall, it fails to meet the hard
+  requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 188d48cc1911fae7
+trace_id: tr-9dbcd5fe92f7bd11f52cfc7ea25de072
+valid: true

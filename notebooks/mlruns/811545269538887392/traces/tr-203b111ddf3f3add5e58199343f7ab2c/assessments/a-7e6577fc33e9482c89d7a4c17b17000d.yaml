@@ -1,0 +1,19 @@
+assessment_id: a-7e6577fc33e9482c89d7a4c17b17000d
+assessment_name: expected_response
+create_time: '2026-01-12T20:01:18.718Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group MPLS-LSD-OPER\n  sensor-path Cisco-IOS-XR-mpls-lsd-oper:mpls-lsd/clients\n
+    \ sensor-path Cisco-IOS-XR-mpls-lsd-oper:mpls-lsd/interfaces\n  sensor-path Cisco-IOS-XR-mpls-lsd-oper:mpls-lsd/label-range\n
+    !\n subscription SUB-MPLS-LSD\n  sensor-group-id MPLS-LSD-OPER sample-interval
+    60000\n  destination-group-id DG-MPLS-LSD\n !\n destination-group DG-MPLS-LSD\n
+    \ address-family ipv4 192.0.2.112 port 57500\n   encoding self-describing-gpb\n
+    \  protocol grpc no-tls\n  !\n !\n!"
+last_update_time: '2026-01-12T20:01:18.718Z'
+metadata:
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 023d993113924ee5
+trace_id: tr-203b111ddf3f3add5e58199343f7ab2c
+valid: true

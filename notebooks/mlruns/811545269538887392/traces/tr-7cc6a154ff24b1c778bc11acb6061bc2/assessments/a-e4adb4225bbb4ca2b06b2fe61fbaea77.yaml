@@ -1,0 +1,24 @@
+assessment_id: a-e4adb4225bbb4ca2b06b2fe61fbaea77
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:13.196Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:03:13.196Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005499999999999999'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.118:57500 and
+  includes the required sensor paths related to frequency synchronization operational
+  data. However, it uses 'gpb' encoding instead of 'self-describing-gpb' as expected.
+  The sensor paths use 'Cisco-IOS-XR-freqsync-oper' instead of 'Cisco-IOS-XR-ncs4k-freqsync-oper'
+  which is a minor naming difference but could be significant depending on the platform.
+  The candidate config lacks the sensor-group and destination-group structure present
+  in the reference, and the subscription naming and sample-interval are not aligned.
+  Overall, the core telemetry data and transport are correct, but some structural
+  and naming details differ from the expectation.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 77b0cc3682bb5f2f
+trace_id: tr-7cc6a154ff24b1c778bc11acb6061bc2
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-424522175cec49f6a99dd5b344a6bce8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:02.178Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:03:02.178Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006467999999999999'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.112), and port (57500). The encoding is proto, which is acceptable though
+  the reference uses self-describing-gpb. The sensor-paths are relevant to CEF/FIB
+  operational monitoring, though the candidate includes more detailed and numerous
+  paths than the reference, which is acceptable. The candidate config uses a newer
+  telemetry model format (version 1) compared to the reference's model-driven format,
+  but this is not penalized. Overall, the key hard requirements are met, and the sensor-paths
+  are related, so the score is high but not perfect due to minor differences in encoding
+  and format.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 66ae1288e6ff72bb
+trace_id: tr-85249df82659bd60904b2adbfc9f4f79
+valid: true

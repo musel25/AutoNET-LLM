@@ -1,0 +1,20 @@
+assessment_id: a-425095a6bdcd4026ac75d27ecee257cc
+assessment_name: expected_response
+create_time: '2026-01-12T18:38:35.438Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group IPV4-ACL-OPER\n  sensor-path Cisco-IOS-XR-ipv4-acl-oper:ipv4-acl-and-prefix-list/access-list-manager/accesses\n
+    \ sensor-path Cisco-IOS-XR-ipv4-acl-oper:ipv4-acl-and-prefix-list/access-list-manager/prefixes\n
+    \ sensor-path Cisco-IOS-XR-ipv4-acl-oper:ipv4-acl-and-prefix-list/oor/details\n
+    !\n subscription SUB-IPV4-ACL\n  sensor-group-id IPV4-ACL-OPER sample-interval
+    60000\n  destination-group-id DG-IPV4-ACL\n !\n destination-group DG-IPV4-ACL\n
+    \ address-family ipv4 192.0.2.111 port 57500\n   encoding self-describing-gpb\n
+    \  protocol grpc no-tls\n  !\n !\n!"
+last_update_time: '2026-01-12T18:38:35.438Z'
+metadata:
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 54b36aadd33f77a0
+trace_id: tr-410abf00c6de20790c3c949514447547
+valid: true

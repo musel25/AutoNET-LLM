@@ -1,0 +1,25 @@
+assessment_id: a-6ee4f1db34114938877e5a02dc0acb1d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:50.300Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:13:50.300Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005671999999999999'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.126), port
+  (57500), and transport protocol (grpc no-tls) as required. It includes sensor paths
+  related to ISIS adjacencies, interface state, and SPF statistics, which aligns with
+  the user's request for deep operational monitoring. However, the sensor paths use
+  the 'Cisco-IOS-XR-isis-oper' model instead of the expected 'Cisco-IOS-XR-clns-isis-oper'
+  model, which may indicate a different data model. The candidate config lacks explicit
+  encoding specification (self-describing-gpb) present in the expectation. Sample
+  interval is set to 60000 ms (60 seconds), which matches the request. Naming differences
+  and ordering are acceptable. Overall, the config meets most hard requirements but
+  differs in sensor model and encoding, leading to a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b7ae37ee7bcc6680
+trace_id: tr-ccf16b7f5ea518e4b90596a0edbe8f9e
+valid: true

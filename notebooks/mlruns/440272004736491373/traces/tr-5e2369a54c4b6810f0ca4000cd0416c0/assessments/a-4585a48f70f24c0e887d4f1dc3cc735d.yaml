@@ -1,0 +1,21 @@
+assessment_id: a-4585a48f70f24c0e887d4f1dc3cc735d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:40.305Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:40.305Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006127999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is unrelated to the user request. It configures BGP
+  and filesystem telemetry paths instead of CPU and memory utilization. The destination
+  IP and port are incorrectly formatted and do not match the expected syntax. The
+  required sensor-paths for CPU and memory utilization are missing. The transport
+  protocol and encoding are not properly specified. Overall, the candidate config
+  does not meet any hard requirements or expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c2727178afbe1ac8
+trace_id: tr-5e2369a54c4b6810f0ca4000cd0416c0
+valid: true

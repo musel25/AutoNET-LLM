@@ -1,0 +1,22 @@
+assessment_id: a-ef42bc29aa9345f7b861e29c8cd6e299
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:57.678Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T20:08:57.678Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047959999999999995'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.118, and port
+  57500, matching the hard requirements. The encoding self-describing-gpb is also
+  correct. However, the sensor paths lack the required model prefix 'Cisco-IOS-XR-ncs4k-freqsync-oper:',
+  which is important for IOS XR telemetry. The sensor-group and destination-group
+  names differ but that is acceptable. Sample-interval differs (30000 vs 60000) which
+  is lenient. Overall, the config is mostly correct but missing the model prefix on
+  sensor-paths reduces accuracy.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d609f9e61241ca39
+trace_id: tr-f8cc63c2f37f737e59352d6c26cf7090
+valid: true

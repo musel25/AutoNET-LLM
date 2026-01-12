@@ -1,0 +1,24 @@
+assessment_id: a-5bfd310cb8ae4122b7ed474ceb05df1d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:09.418Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:03:09.418Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005863999999999999'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.132), port
+  (57500), and gRPC with no TLS, fulfilling the hard requirements. However, the sensor
+  paths differ significantly from the expected ones: the candidate uses ''Cisco-IOS-XR-asr9k-ptp-pd-oper''
+  paths focusing on clock, lock-status, and best-master-info, while the expectation
+  is for ''Cisco-IOS-XR-ptp-oper'' paths including clock, ports, and foreign-masters.
+  The encoding in the candidate is ''proto'' instead of the expected ''self-describing-gpb''.
+  Sample interval is 30s in candidate vs 30000ms (30s) in expectation, which is acceptable.
+  Overall, the candidate partially meets the requirements but the sensor paths and
+  encoding do not align well with the expectations, leading to a low score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 093851d38ceaadc2
+trace_id: tr-28e94b4bbb43e5cec9f5b57f85e7bfef
+valid: true

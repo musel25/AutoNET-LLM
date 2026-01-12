@@ -1,0 +1,23 @@
+assessment_id: a-3aff92cf002c4c9bb46a309d4e8653e9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:29.662Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:33:29.662Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004652'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.114, and port
+  57500 as requested. It uses encoding encode-kvgpb instead of self-describing-gpb,
+  which is acceptable as encoding was not strictly specified beyond gRPC no-tls. Sensor-paths
+  are relevant to ACL operational counters, though they differ from the reference
+  paths but still related to ACL entries and interface bindings. Naming and sample-interval
+  differences are acceptable. Overall, the config meets the hard requirements and
+  uses relevant sensor-paths, but slight deviations in encoding and sensor-path specifics
+  reduce the score slightly.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3c76e3dbb2c8e0ee
+trace_id: tr-8ce88b1e1b5430a78ed401e058140b44
+valid: true

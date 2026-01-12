@@ -1,0 +1,25 @@
+assessment_id: a-046aa6ccfb84404a90a15cc7ae42d98e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:17.700Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:11:17.700Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006788'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.128),
+  and port (57500), and sets the sample interval to 120 seconds as requested. However,
+  the sensor-path used in the candidate config (Cisco-IOS-XR-telemetry-model-driven-oper:telemetry/optics/transceivers/transceiver)
+  differs significantly from the expected sensor-paths (Cisco-IOS-XR-controller-optics-oper:optics-oper/optics-ports/optics-port/optics-info
+  and related lanes and thresholds paths). The candidate includes threshold and lane
+  data in a custom way, but the sensor-paths do not match the reference, which is
+  a hard requirement. The candidate also lacks explicit encoding and protocol lines
+  as in the reference (self-describing-gpb and grpc no-tls). Overall, the candidate
+  partially meets the requirements but misses key sensor-paths and encoding details,
+  resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 05552bc67f0171de
+trace_id: tr-0bc1341dc4c34db26c444c531bd10303
+valid: true

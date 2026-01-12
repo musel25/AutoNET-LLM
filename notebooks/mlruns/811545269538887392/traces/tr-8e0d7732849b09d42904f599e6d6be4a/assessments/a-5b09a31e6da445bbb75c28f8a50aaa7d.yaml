@@ -1,0 +1,22 @@
+assessment_id: a-5b09a31e6da445bbb75c28f8a50aaa7d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:50.671Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:50.671Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004652'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC with no TLS, and the IP and port
+  match the user request. However, the sensor-paths are mostly unrelated to the expected
+  SR-TE / XTC operational monitoring paths; they focus on EVPN and partial XTC policies
+  but miss forwarding and SRMS sensor-paths. The candidate also lacks the destination-group
+  and encoding details specified in the expectations. Overall, the candidate partially
+  meets transport and addressing requirements but fails to include the relevant sensor-paths
+  and full configuration structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 86ac42896c811edd
+trace_id: tr-8e0d7732849b09d42904f599e6d6be4a
+valid: true

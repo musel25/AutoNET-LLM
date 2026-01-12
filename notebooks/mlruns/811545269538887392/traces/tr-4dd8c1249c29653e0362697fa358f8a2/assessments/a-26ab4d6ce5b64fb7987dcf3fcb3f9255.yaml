@@ -1,0 +1,19 @@
+assessment_id: a-26ab4d6ce5b64fb7987dcf3fcb3f9255
+assessment_name: expected_response
+create_time: '2026-01-12T19:23:44.928Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group ETH-CFM-OPER\n sensor-path Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/maintenance-domains\n
+    sensor-path Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/meps\n sensor-path Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/statistics\n
+    !\n destination-group DG-CFM\n address-family ipv4\n destination 192.0.2.133\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-CFM\n sensor-group-id ETH-CFM-OPER sample-interval 60000\n destination-group-id
+    DG-CFM\n !\n!"
+last_update_time: '2026-01-12T19:23:44.928Z'
+metadata:
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: fe88d0c65dcda79c
+trace_id: tr-4dd8c1249c29653e0362697fa358f8a2
+valid: true

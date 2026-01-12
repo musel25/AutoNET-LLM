@@ -1,0 +1,23 @@
+assessment_id: a-f95ad6db811f4cf8be45174bf281a5af
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:54.261Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:00:54.261Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048719999999999997'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC with no TLS, IP 192.0.2.117, and
+  port 57500 as required. The encoding self-describing-gpb is also correct. However,
+  the sensor-paths differ significantly from the expected ones, using a different
+  model and paths that do not clearly match the requested PTP operational data (global
+  summary, node summary, packet counters). The subscription and destination group
+  structure also differs, but this is less critical. Overall, the key transport and
+  addressing parameters are correct, but the sensor-paths are not aligned with the
+  expectation, leading to a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 507a009c4d5b9610
+trace_id: tr-2bbda3df8dcaa464fbf9c7f78b0916c6
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-d3900b5d1a4a42f8b0cfb525728b5565
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:40.648Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:42:40.648Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047959999999999995'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.112), port
+  (57500), transport (grpc no-tls), and encoding (proto). Sensor-paths are relevant
+  to CEF/FIB operational monitoring but differ from the reference, which includes
+  broader FIB nodes, summary, and statistics paths. Sample-interval is 60s in candidate
+  vs 60000ms (60s) in reference, which is acceptable. Naming and ordering differences
+  are allowed. Overall, the config meets hard requirements but sensor-paths are narrower
+  and encoding differs slightly (proto vs self-describing-gpb), so partial credit
+  is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3b11635725852d10
+trace_id: tr-88a6c07b6107d301c15b94238f0f432f
+valid: true

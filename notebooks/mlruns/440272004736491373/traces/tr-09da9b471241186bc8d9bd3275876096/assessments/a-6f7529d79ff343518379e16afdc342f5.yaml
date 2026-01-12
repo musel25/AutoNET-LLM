@@ -1,0 +1,22 @@
+assessment_id: a-6f7529d79ff343518379e16afdc342f5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:23.867Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:57:23.867Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004472'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses gRPC but incorrectly enables TLS instead of no
+  TLS as requested. The IP address and port are correct. The encoding is JSON instead
+  of the expected self-describing GPB. Sensor-paths are related to NTP but use a different
+  YANG model and paths that may not fully match the requested operational state (clock
+  status, associations/peers, statistics). Sample interval is correct. Overall, key
+  hard requirements (no TLS, encoding) are not met, and sensor-paths differ significantly,
+  resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: da642b25ee75f108
+trace_id: tr-09da9b471241186bc8d9bd3275876096
+valid: true

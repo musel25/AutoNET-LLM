@@ -1,0 +1,21 @@
+assessment_id: a-4b64934033194d90bc1d199888661568
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:08.026Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:15:08.026Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004508'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate configuration is for ISIS statistics telemetry, not platform
+  inventory or hardware state as requested. The sensor paths do not match the expected
+  inventory and hardware state paths. Although the IP, port, transport (grpc no-tls)
+  are correct, the encoding is json instead of self-describing-gpb, and the sample
+  interval is 300000 ms (5 minutes) instead of 120000 ms (2 minutes). Overall, the
+  configuration does not meet the user's request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a10d280e08e0ce74
+trace_id: tr-378ebd2f7ab2db870da17b1d93011a70
+valid: true

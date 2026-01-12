@@ -1,0 +1,22 @@
+assessment_id: a-a3d5c0780c62493eb3cdc2b2a34ffa23
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:28.750Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:28.750Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005004'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses gRPC but incorrectly specifies TLS enabled instead
+  of no TLS as requested. The collector IP and port are correct. The encoding is JSON
+  instead of the expected self-describing-gpb. The candidate only configures LLDP
+  sensor paths and omits ARP sensor paths entirely, which is a major omission. Sample
+  intervals are also incorrect (30000 ms for LLDP, no ARP subscription). Overall,
+  the config partially matches transport and destination but fails on key sensor paths,
+  encoding, and TLS requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 54775b1daed5026d
+trace_id: tr-feaaebdb3dbf90f0637fa81ec758595a
+valid: true

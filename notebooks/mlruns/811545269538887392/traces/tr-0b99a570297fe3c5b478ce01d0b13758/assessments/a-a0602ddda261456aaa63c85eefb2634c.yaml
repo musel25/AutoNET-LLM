@@ -1,0 +1,22 @@
+assessment_id: a-a0602ddda261456aaa63c85eefb2634c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:10.505Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:03:10.505Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000582'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.110),
+  and port (57500). It includes relevant ARP-GMP VRF info sensor-paths as requested.
+  However, it also includes unrelated traffic-collector sensor-paths not requested
+  by the user. The encoding is 'gpb' instead of 'self-describing-gpb' as in the reference,
+  but this is acceptable. The sample-interval is 60 seconds instead of 30000 ms, which
+  is leniently accepted. Overall, the config mostly meets the hard requirements but
+  includes extraneous sensor-paths, so the score is moderate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5c132875787535f5
+trace_id: tr-0b99a570297fe3c5b478ce01d0b13758
+valid: true

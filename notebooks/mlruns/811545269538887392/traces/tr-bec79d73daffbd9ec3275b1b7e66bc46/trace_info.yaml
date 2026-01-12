@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for MPLS Traffic Engineering (TE) operational monitoring: tunnel states, tunnel
+  statistics, and TE summary. Use gRPC with no TLS. Collector 192.0.2.122:57500. Use
+  a 60s sample interval."}'
+request_time: '2026-01-12T19:03:01.312Z'
+response_preview: '"telemetry\n  model-driven\n    subscription MPLS-TE-Monitoring\n      destination-group
+  MPLS-TE-Collector\n        ip\n          address 192.0.2.122\n          port 57500\n        protocol
+  grpc\n        no-tls\n      sensor-group MPLS-TE-Sensors\n        sensor-path /Cisco-IOS-XR-infra-tc-oper:traffic-collector/traffic-collector-summary\n        sensor-path
+  /Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs/af/counters/tunnels/tunnel\n        sensor-path
+  /Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table/default-vrf/afs/af/counters/tunnels/tunnel/base-counter-statistics\n        sample-interval
+  60\n      stream MPLS-TE-Stream\n        sensor-group MPLS-TE-Sensors"'
+state: OK
+trace_id: tr-bec79d73daffbd9ec3275b1b7e66bc46
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

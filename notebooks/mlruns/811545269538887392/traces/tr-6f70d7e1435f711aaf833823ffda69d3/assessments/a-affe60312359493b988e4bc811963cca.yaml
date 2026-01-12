@@ -1,0 +1,22 @@
+assessment_id: a-affe60312359493b988e4bc811963cca
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:44.095Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:00:44.095Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004468'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.117), and port (57500). However, the sensor-paths used are not closely
+  aligned with the expected VRF operational data; they reference subscriber sessions
+  and selective VRF download rather than VRF state and route-targets. The naming and
+  sample-interval differences are acceptable. Overall, the transport and destination
+  details are correct, but the sensor-paths are only partially relevant, leading to
+  a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9de0521ad2005def
+trace_id: tr-6f70d7e1435f711aaf833823ffda69d3
+valid: true

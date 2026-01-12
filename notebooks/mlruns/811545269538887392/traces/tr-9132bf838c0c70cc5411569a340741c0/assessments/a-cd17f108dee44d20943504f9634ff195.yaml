@@ -1,0 +1,27 @@
+assessment_id: a-cd17f108dee44d20943504f9634ff195
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:21.348Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:45:21.348Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006504'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses the specified IP (192.0.2.137), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The
+  sample interval is set to 60000 ms (60 seconds) as requested. Sensor-paths are related
+  to BGP VPNv4/VPNv6 operational data, focusing on neighbor summaries and AFI/SAFI
+  summaries, which aligns with the user's request for per-VRF neighbor/session state
+  and AFI/SAFI summary. However, the sensor-paths differ from the reference, which
+  uses more specific Cisco IOS XR model paths with explicit namespaces, while the
+  candidate uses a more generic path under /l3vpn/vrfs/vrf/bgp/instance/instance-active.
+  This difference is acceptable but slightly less precise. Naming conventions for
+  sensor-group and destination-group differ but are not penalized. Overall, the candidate
+  meets the hard requirements and is relevant to the request, meriting a high score
+  but not perfect due to sensor-path differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bc2982094339fb5d
+trace_id: tr-9132bf838c0c70cc5411569a340741c0
+valid: true

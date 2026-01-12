@@ -1,0 +1,22 @@
+assessment_id: a-718c53c8c3274a198f2f8a01a6c6095f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:41.881Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:23:41.881Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005168'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly specifies the IP address (192.0.2.114),
+  port (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb),
+  meeting the hard requirements. The sensor paths mostly match the expected ones,
+  except for a slight difference in the IPv4 and IPv6 virtual routers paths (missing
+  slashes in the candidate). The naming and ordering differences are acceptable. Sample
+  interval is different but leniently accepted. Overall, the config is accurate with
+  minor path discrepancies.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8edfbe65f93244a6
+trace_id: tr-7ee4f8371a68d0a57d09bec5b3ef3270
+valid: true

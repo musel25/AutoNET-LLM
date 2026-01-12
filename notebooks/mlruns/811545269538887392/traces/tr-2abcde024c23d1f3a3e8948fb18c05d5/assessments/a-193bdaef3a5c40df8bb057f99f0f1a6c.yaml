@@ -1,0 +1,24 @@
+assessment_id: a-193bdaef3a5c40df8bb057f99f0f1a6c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:43.968Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:42:43.968Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005495999999999999'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.123),
+  and port (57500). Sample interval is 30000 ms (30 seconds), matching the request.
+  Sensor paths mostly align with RSVP interfaces and neighbors, but the candidate
+  uses 'Cisco-IOS-XR-ip-rsvp-oper' while the expectation uses 'Cisco-IOS-XR-mpls-rsvp-oper'
+  and the session path differs slightly ('frrs/frr/session' vs 'sessions'). The candidate
+  includes a source-interface which is not requested but not penalized. The candidate
+  lacks explicit encoding and protocol lines as in the expectation, but the transport
+  is correct. Overall, the config meets the hard requirements but has minor deviations
+  in sensor paths and missing encoding specification.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8d70486d9ae2eff6
+trace_id: tr-2abcde024c23d1f3a3e8948fb18c05d5
+valid: true

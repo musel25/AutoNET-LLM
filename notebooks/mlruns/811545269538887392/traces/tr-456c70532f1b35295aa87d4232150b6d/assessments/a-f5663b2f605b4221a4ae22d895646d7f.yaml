@@ -1,0 +1,24 @@
+assessment_id: a-f5663b2f605b4221a4ae22d895646d7f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:20.510Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:11:20.510Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005855999999999999'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses the specified IP (192.0.2.111), port
+  (57500), and gRPC no TLS transport. It enables model-driven telemetry and includes
+  sensor-paths related to IPv4 ACL and prefix-list operational data, including counters
+  and OOR details. However, the sensor-paths differ from the reference, using 'Cisco-IOS-XR-infra-rsi-oper'
+  instead of 'Cisco-IOS-XR-ipv4-acl-oper' and more granular paths rather than aggregated
+  ones. The sample-interval is 60 seconds instead of 60000 ms (60 seconds), which
+  is acceptable. Overall, the config meets the hard requirements and is relevant,
+  but the sensor-path naming and grouping differ from the reference, so a slight penalty
+  is applied.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d4d63df848f9bc48
+trace_id: tr-456c70532f1b35295aa87d4232150b6d
+valid: true

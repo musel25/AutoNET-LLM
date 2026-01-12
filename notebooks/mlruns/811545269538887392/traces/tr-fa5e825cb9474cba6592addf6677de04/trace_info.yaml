@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry configuration
+  for LACP/EtherChannel operational monitoring (bundles, members, counters). Use gRPC
+  with no TLS. Telemetry server is 192.0.2.118 on port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:45:38.099Z'
+response_preview: '"```iosxr\ntelemetry model-driven\n sensor-group LACP-Oper\n  sensor-path
+  Cisco-IOS-XR-lacp-oper:lacp/interfaces/interface\n  sensor-path Cisco-IOS-XR-lacp-oper:lacp/interfaces/interface/members/member\n  sensor-path
+  Cisco-IOS-XR-lacp-oper:lacp/interfaces/interface/counters\n  sensor-path Cisco-IOS-XR-lacp-oper:lacp/interfaces/interface/members/member/counters\n  exit\n
+  sensor-profile LACP-Profile\n  sample-interval 10000\n  sensor-group LACP-Oper\n  exit\n
+  destination-group LACP-Dest\n  address-family ipv4\n   address 192.0.2.118\n   port
+  57500\n   protocol grpc\n   no-tls\n  exit\n subscription LACP-Sub\n  sensor-profile
+  LACP-Profile\n  destination-group LACP-Dest\n  exit\nexit\n```"'
+state: OK
+trace_id: tr-fa5e825cb9474cba6592addf6677de04
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

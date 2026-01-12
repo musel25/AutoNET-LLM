@@ -1,0 +1,25 @@
+assessment_id: a-d27a169c9ec7426ba0f3ec3d0478faab
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:23.807Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:08:23.807Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000636'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.110), port
+  (57500), and transport protocol (grpc no-tls). However, the sensor-paths differ
+  significantly from the expected ones: candidate uses ''l2vpn/active/xconnects''
+  and unrelated paths like ''l2vpn/active/l2vpn-collaborators'' and ''evpn/nodes/node/summary'',
+  whereas the expectation focuses on ''l2vpnv2/active/xconnects'', ''l2vpnv2/active/pseudowires'',
+  and ''l2vpnv2/active/bridge-domains'' which are more relevant to L2VPN xconnect/pseudowire
+  operational state. Also, encoding differs: candidate uses ''gpb'' while expectation
+  uses ''self-describing-gpb''. Sample-interval and naming differences are acceptable.
+  Overall, the config partially meets requirements but sensor-paths and encoding are
+  not fully aligned.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ff9115160422f196
+trace_id: tr-a416513f26ead26b4875ca2f9554d875
+valid: true

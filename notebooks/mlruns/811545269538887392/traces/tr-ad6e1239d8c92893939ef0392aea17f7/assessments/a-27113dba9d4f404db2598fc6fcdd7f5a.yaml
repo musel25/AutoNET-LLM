@@ -1,0 +1,23 @@
+assessment_id: a-27113dba9d4f404db2598fc6fcdd7f5a
+assessment_name: expected_response
+create_time: '2026-01-12T19:21:28.956Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group ARP-COMBINED\n sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/nodes/node/entries\n
+    sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/nodes/node/summary\n sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/nodes/node/statistics\n
+    !\n sensor-group LLDP-COMBINED\n sensor-path Cisco-IOS-XR-ethernet-lldp-oper:lldp/nodes/node/neighbors\n
+    sensor-path Cisco-IOS-XR-ethernet-lldp-oper:lldp/nodes/node/interfaces\n sensor-path
+    Cisco-IOS-XR-ethernet-lldp-oper:lldp/nodes/node/statistics\n !\n destination-group
+    DG-L2-L3\n address-family ipv4\n destination 192.0.2.138\n port 57500\n encoding
+    self-describing-gpb\n protocol grpc no-tls\n !\n subscription SUB-ARP-COMBINED\n
+    sensor-group-id ARP-COMBINED sample-interval 60000\n destination-group-id DG-L2-L3\n
+    !\n subscription SUB-LLDP-COMBINED\n sensor-group-id LLDP-COMBINED sample-interval
+    30000\n destination-group-id DG-L2-L3\n !\n!"
+last_update_time: '2026-01-12T19:21:28.956Z'
+metadata:
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: d692af8ee622cad8
+trace_id: tr-ad6e1239d8c92893939ef0392aea17f7
+valid: true

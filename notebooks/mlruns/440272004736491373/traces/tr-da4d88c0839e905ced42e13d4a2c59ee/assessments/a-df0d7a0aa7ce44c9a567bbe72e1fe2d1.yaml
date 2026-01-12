@@ -1,0 +1,21 @@
+assessment_id: a-df0d7a0aa7ce44c9a567bbe72e1fe2d1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:48.411Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:43:48.411Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006364'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses incorrect sensor-paths unrelated to IPv4 ACL
+  and prefix-list operational data, instead including BGP paths. The destination IP,
+  port, encoding, and protocol are mostly correct but the syntax for destination-group
+  is malformed and does not follow the expected structure. Sensor-group and subscription
+  names differ but that is acceptable. Overall, the config fails to meet the hard
+  requirement of relevant sensor-paths and proper destination-group syntax.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 465ea23a7bd90f4d
+trace_id: tr-da4d88c0839e905ced42e13d4a2c59ee
+valid: true

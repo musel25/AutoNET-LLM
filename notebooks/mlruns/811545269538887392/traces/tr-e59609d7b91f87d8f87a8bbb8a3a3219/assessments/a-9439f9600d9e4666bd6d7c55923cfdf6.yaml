@@ -1,0 +1,25 @@
+assessment_id: a-9439f9600d9e4666bd6d7c55923cfdf6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:51.605Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:52:51.605Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005968'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: The candidate config correctly uses the specified IP (192.0.2.130), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 30000 ms (30 seconds) as requested. However, the sensor-paths are not
+  fully aligned with the expected model-driven paths; the candidate uses generic paths
+  (/ospfv3:ospfv3/areas/area) rather than the detailed Cisco IOS XR operational model
+  paths (Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/processes/process/vrfs/vrf/areas etc.).
+  This is a significant deviation but the paths are related to OSPFv3 operational
+  state. Naming differences and ordering are acceptable. Overall, the config meets
+  the hard requirements but the sensor-paths are less precise and do not fully match
+  the expected model-driven paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bf280178d7310053
+trace_id: tr-e59609d7b91f87d8f87a8bbb8a3a3219
+valid: true

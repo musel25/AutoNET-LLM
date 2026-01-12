@@ -1,0 +1,27 @@
+assessment_id: a-6a23947ec22e4d07ba4b2324fb262e95
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:20.931Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:57:20.931Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006468'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP (192.0.2.116), port (57500), and
+  transport protocol (grpc no-tls) as required. However, the encoding is 'gpb' instead
+  of 'self-describing-gpb' as in the expectation, which is a notable difference. The
+  sensor-paths are related to multicast (PIM and IGMP) operational data but differ
+  from the expected paths; the candidate uses 'pim/instances/instance/areas/area'
+  and 'igmp/instances/instance/neighbor-interfaces/neighbor-interface/host-addresses/host-address'
+  instead of the expected 'igmp/active', 'pim/active', and 'pim/active/vrfs/vrf/interfaces'.
+  While the candidate's sensor-paths are relevant, they are not the same and may not
+  cover all requested monitoring aspects (neighbors, groups, interfaces) as comprehensively.
+  The sample-interval is different (300000 vs 60000), but this is not penalized. Overall,
+  the candidate meets the hard requirements but diverges in encoding and sensor-paths,
+  resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0219e0cbc78db6fd
+trace_id: tr-e53e319d86d6062de2690b120d461589
+valid: true

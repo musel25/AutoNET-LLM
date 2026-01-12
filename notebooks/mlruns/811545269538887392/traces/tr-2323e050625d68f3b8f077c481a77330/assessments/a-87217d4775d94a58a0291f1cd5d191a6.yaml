@@ -1,0 +1,23 @@
+assessment_id: a-87217d4775d94a58a0291f1cd5d191a6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:37.189Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:33:37.189Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005392'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.110),
+  and port (57500). It includes relevant sensor paths for ARP operational state and
+  ARP-GMP VRF info, though the exact sensor paths differ slightly from the reference
+  but are still related and valid. The candidate uses 'state-csv-path' instead of
+  'sensor-path' and groups sensors differently, but this is acceptable. Sample interval
+  is 10000ms vs 30000ms in reference, which is leniently accepted. Overall, the candidate
+  meets the hard requirements and includes relevant sensor paths, so a high score
+  is justified.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 00281503c0393428
+trace_id: tr-2323e050625d68f3b8f077c481a77330
+valid: true

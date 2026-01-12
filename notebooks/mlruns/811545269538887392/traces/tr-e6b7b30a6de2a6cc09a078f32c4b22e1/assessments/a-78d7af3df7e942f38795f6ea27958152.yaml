@@ -1,0 +1,23 @@
+assessment_id: a-78d7af3df7e942f38795f6ea27958152
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:15.240Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:01:15.240Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004872'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.124), and port (57500), and the sample interval is approximately 2 minutes
+  (120000 ms). However, the sensor paths differ significantly from the expected ones;
+  the candidate uses 'platform-inventory/fru' and 'hardware-state/fru-oper-status'
+  while the expectation is for 'inventory/entities', 'inventory/summary', and 'platforms/platform'.
+  The sensor-group and destination-group names differ but that is acceptable. The
+  sensor paths are related to platform inventory and hardware state but do not match
+  the expected paths, so partial credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 055f09f49bdc1d8d
+trace_id: tr-e6b7b30a6de2a6cc09a078f32c4b22e1
+valid: true

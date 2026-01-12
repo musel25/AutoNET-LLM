@@ -1,0 +1,24 @@
+assessment_id: a-cd575228f6fe410abeb1661f9c9c1b25
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:28.101Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:38:28.101Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006432'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct server
+  IP (192.0.2.116) and port (57500), and includes relevant sensor-paths for PIM and
+  IGMP multicast operational monitoring. The sensor-paths cover interface statistics,
+  neighbor statistics, and group statistics for both IPv4 and IPv6 PIM and IGMP, which
+  is comprehensive and relevant. The encoding is self-describing-gpb as expected.
+  The main differences are in sensor-group and subscription naming, and some additional
+  sensor-paths in the candidate config. These differences are acceptable as per instructions.
+  Overall, the candidate meets the hard requirements and includes appropriate sensor-paths,
+  so the score is high but not perfect due to minor naming and ordering differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2ff9e47172c2ff03
+trace_id: tr-56dd1ee6806b00c4b41528fdaa84f7d9
+valid: true

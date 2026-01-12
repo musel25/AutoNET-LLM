@@ -1,0 +1,22 @@
+assessment_id: a-288ff63a013449d68bf7b489764d2990
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:44.977Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:00:44.977Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004496'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config uses the correct IP (192.0.2.114), port (57500), and
+  transport (grpc no-tls) as required. However, the sensor-paths are unrelated to
+  ACL operational counters; they reference traffic-collector counters instead of ACL
+  data. The encoding is missing in the candidate config, while the reference expects
+  self-describing-gpb encoding. Naming and sample-interval differences are acceptable.
+  Overall, the config meets transport and destination requirements but fails on sensor-path
+  relevance and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a32b8b212756856d
+trace_id: tr-f2a3828ad20b28fdcba536ed95373560
+valid: true

@@ -1,0 +1,21 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "I need Cisco IOS XR 7.0.1 model-driven telemetry config
+  for NTP operational health (peer status + associations). Use gRPC no TLS to collector
+  192.0.2.115:57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:35:38.921Z'
+response_preview: '"telemetry\n  version 1\n  sensor-group NtpOperationalHealth\n    path
+  /Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/status\n    path /Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/associations\n    path
+  /Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/associations-detail/peer-detail-info/peer-info-common\n  sensor-group
+  NtpPeerDetails\n    path /Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/associations-detail/peer-detail-info\n  sensor-group
+  NtpPeerSummary\n    path /Cisco-IOS-XR-ip-ntp-oper:ntp/nodes/node/associations/peer-summary-info\n\ndestination-groups\n  gRPC-Collector\n    address
+  192.0.2.115\n    port 57500\n    protocol grpc\n    tls disable\n\nstreaming-options\n  sensor-group
+  NtpOperationalHealth\n  sensor-group NtpPeerDetails\n  sensor-group NtpPeerSummary\n\nsubscription\n  name
+  NtpOperationalHealthSubscription\n  sensor-group NtpOperationalHealth\n  destination-group
+  gRPC-Collector\n  sample-interval 60\n\n# Note: This configuration enables gRPC
+  (no TLS) streaming of NTP peer status and ass...'
+state: OK
+trace_id: tr-2ccd788ce21cc23311ebdcf77080c854
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

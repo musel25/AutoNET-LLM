@@ -1,0 +1,21 @@
+assessment_id: a-fb4ffdf30d074de4868bd2835316ba2c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:40.456Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:40.456Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006107999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is unrelated to multicast telemetry; it configures
+  BGP telemetry instead. It does not match the required sensor-paths for PIM/IGMP
+  multicast operational monitoring, nor does it use the correct destination IP, port,
+  or destination-group naming. The transport and encoding are correct, but the core
+  telemetry data and destination details are incorrect, resulting in a complete mismatch
+  with the user request and expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ed87c01107ab878d
+trace_id: tr-bbb33d423c12a5eb30fdec3b3ecf799f
+valid: true

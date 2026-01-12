@@ -1,0 +1,22 @@
+assessment_id: a-3353eaef9cde4d36b1fa2057508eaf91
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:11.243Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:06:11.243Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004892'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.129),
+  and port (57500). The sample interval is 30000 ms as requested. Sensor paths for
+  CPU and memory utilization match the expected model. However, the candidate uses
+  'processes/process' from Cisco-IOS-XR-wdsysmon-fd-oper instead of 'processes' from
+  Cisco-IOS-XR-procfs-oper as in the expectation, which is a minor deviation but still
+  related to process monitoring. The encoding is not explicitly specified in the candidate
+  config, which is a slight omission. Naming differences and ordering are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 647a15c3e9a03109
+trace_id: tr-10bc360cb98ac07ae5075817f7351602
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-31a8ea2e6d6540e3aabf43342f83c51d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:48.892Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:13:48.892Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005088'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.120), port
+  (57500), and gRPC with no TLS transport. However, the sensor-paths are from 'lldp-snoop-data'
+  which is not the expected 'Cisco-IOS-XR-ethernet-lldp-oper' model paths. The sample
+  interval is 30000 ms (30s), which matches the request. Encoding is not explicitly
+  specified in the candidate config, which is a minor omission. Overall, the config
+  meets the hard requirements but uses incorrect sensor-paths, leading to a moderate
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f3ac2ae7a82cfc95
+trace_id: tr-e13c4275545d5632d36f7cb83de1a0be
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-a7f716f3bc2549cea0466c9752a5be4a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:06.149Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:06:06.149Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007239999999999999'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: 'The candidate config does not meet the hard requirements: it uses only
+  one sensor-group combining ARP and LLDP paths incorrectly, and the sensor-paths
+  do not match the expected ones verbatim. The sample intervals are not correctly
+  applied per sensor group; only one subscription with 30s interval is present, not
+  two with 60s and 30s respectively. The destination-group name and subscription names
+  differ from expectations but that is acceptable. The candidate also includes an
+  extra ''!'' line and incorrect indentation. Overall, the candidate config is unrelated
+  and incomplete compared to the expected configuration.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: e138135719319447
+trace_id: tr-e6d7d9b2b0155557c8406f6562b00906
+valid: true

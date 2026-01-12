@@ -1,0 +1,26 @@
+assessment_id: a-c78010cbae5846cba399678f424adb2b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:31.851Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:07:31.851Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005855999999999999'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses the specified IP (192.0.2.134), port
+  (57500), and transport protocol (grpc no-tls) as required. The sample interval is
+  set to 30000 ms (30 seconds), matching the request. Sensor paths correspond to IP
+  SLA operational data, latest results, and summary statistics, which aligns with
+  the user request, though the exact sensor-path names differ slightly from the expectation
+  (e.g., 'Cisco-IOS-XR-man-ipsla-oper' vs 'Cisco-IOS-XR-ipsla-oper'). The candidate
+  uses multiple subscriptions instead of a sensor-group and single subscription as
+  in the expectation, but this is acceptable. The candidate omits encoding specification,
+  which is present in the expectation (self-describing-gpb), but this was not explicitly
+  requested by the user, so no penalty. Overall, the config meets the hard requirements
+  and is functionally correct with minor naming differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 235121a8443966c6
+trace_id: tr-22691339be5f094b4e11ee6e972fd550
+valid: true

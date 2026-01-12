@@ -1,0 +1,25 @@
+assessment_id: a-1c194fa99e50476c969c20852ca6a402
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:02.019Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:48:02.019Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007312'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.128),
+  and port (57500), and sets a sample interval of 120 seconds as requested. However,
+  the encoding is 'encode-grpc' instead of the expected 'self-describing-gpb'. The
+  sensor paths are related to optics and include lane data and thresholds, but the
+  paths and structure differ significantly from the reference, which specifies explicit
+  sensor-paths with full YANG model paths. The candidate includes many detailed paths
+  and fields, but the naming and grouping differ, and the candidate uses 'telemetry'
+  version 7.0.1 instead of 'telemetry model-driven'. Overall, the candidate meets
+  the hard requirements but diverges in encoding and sensor-path structure, so a moderate
+  score is appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: de09872f20333f91
+trace_id: tr-d8b54243d45769171bc50fa2cf20d97b
+valid: true

@@ -1,0 +1,19 @@
+assessment_id: a-ac6d03ef471d4f7dbf90c055a545a0cb
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:13.060Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:15:13.060Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004184'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate config uses incorrect sensor-paths unrelated to RSVP operational
+  data and ISSU status. The transport protocol is 'gpb' instead of 'grpc no-tls',
+  and encoding is 'json' instead of 'self-describing-gpb'. The IP and port are correct.
+  Overall, the config does not meet the hard requirements and uses irrelevant sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f005e3e21673065f
+trace_id: tr-a3a7446aca7dd6eeaa9a53ec999bcc0f
+valid: true

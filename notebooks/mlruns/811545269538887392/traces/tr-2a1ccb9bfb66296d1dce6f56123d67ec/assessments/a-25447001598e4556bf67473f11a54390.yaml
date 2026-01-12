@@ -1,0 +1,21 @@
+assessment_id: a-25447001598e4556bf67473f11a54390
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:34.436Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:33:34.436Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004963999999999999'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses the specified IP (192.0.2.129), port
+  (57500), and gRPC with no TLS transport. It includes sensor paths for CPU utilization,
+  memory utilization, and processes, matching the user request. The sample interval
+  is set to 30000 ms (30s) as requested. Minor differences exist in sensor-path namespaces
+  and naming conventions compared to the reference, but these are acceptable. Overall,
+  the config meets the hard requirements and is functionally correct.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 826d1d0620a365e4
+trace_id: tr-2a1ccb9bfb66296d1dce6f56123d67ec
+valid: true

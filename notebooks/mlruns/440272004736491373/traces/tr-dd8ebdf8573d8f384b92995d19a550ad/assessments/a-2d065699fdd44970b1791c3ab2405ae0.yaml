@@ -1,0 +1,19 @@
+assessment_id: a-2d065699fdd44970b1791c3ab2405ae0
+assessment_name: expected_response
+create_time: '2026-01-12T18:08:22.710Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group MCAST-OPER\n sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active\n
+    sensor-path Cisco-IOS-XR-ipv4-pim-oper:pim/active\n sensor-path Cisco-IOS-XR-ipv4-pim-oper:pim/active/vrfs/vrf/interfaces\n
+    !\n destination-group DG-MCAST\n address-family ipv4\n destination 192.0.2.116\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-MCAST\n sensor-group-id MCAST-OPER sample-interval 60000\n destination-group-id
+    DG-MCAST\n !\n!"
+last_update_time: '2026-01-12T18:08:22.710Z'
+metadata:
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: dba6346f2ed8fa12
+trace_id: tr-dd8ebdf8573d8f384b92995d19a550ad
+valid: true

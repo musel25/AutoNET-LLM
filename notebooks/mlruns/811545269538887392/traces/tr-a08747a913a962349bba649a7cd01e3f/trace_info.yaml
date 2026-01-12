@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor NetFlow/flow monitor operational statistics (exporter, cache, drops).
+  Use gRPC with no TLS. Telemetry server 192.0.2.115 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:00:43.680Z'
+response_preview: '"telemetry model-driven\n sensor-group NetFlowStats\n  sensor-path
+  Cisco-IOS-XR-dnx-netflow-oper:net-flow/statistics/statistic/server\n  sensor-path
+  Cisco-IOS-XR-dnx-netflow-oper:net-flow/statistics/statistic/producer/statistics\n  sensor-path
+  Cisco-IOS-XR-dnx-netflow-oper:net-flow/statistics/statistic/server/flow-exporters\n
+  subscription NetFlowTelemetry\n  sensor-group-id NetFlowStats\n  encoding self-describing-gpb\n  stream
+  yang-push\n  source-address 0.0.0.0\n  transport-method grpc\n  no tls\n  destination-ip
+  192.0.2.115 57500\n  update-policy periodic 10000\n!"'
+state: OK
+trace_id: tr-a08747a913a962349bba649a7cd01e3f
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,23 @@
+assessment_id: a-e17dd1e159694134873c1d67a6fc17a5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:31.371Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:38:31.371Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005332'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config uses the correct IP (192.0.2.122) and port (57500),
+  and specifies no TLS with gRPC transport, which matches the hard requirements. However,
+  the encoding is 'encode-kvgpb' instead of the expected 'self-describing-gpb'. The
+  sensor-paths used are unrelated to MPLS TE operational data; they reference 'traffic-collector'
+  paths rather than the required 'Cisco-IOS-XR-mpls-te-oper' model paths for tunnels,
+  tunnel statistics, and summary. The sample interval is correct at 60000 ms (60s).
+  Overall, the config meets transport and destination requirements but fails on encoding
+  and sensor-path correctness, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 975c82851674119d
+trace_id: tr-8b5a2ab0ff98857fb3cc5126c4597d3d
+valid: true

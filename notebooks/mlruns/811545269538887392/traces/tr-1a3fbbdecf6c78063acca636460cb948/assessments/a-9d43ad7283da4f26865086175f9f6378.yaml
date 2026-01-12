@@ -1,0 +1,23 @@
+assessment_id: a-9d43ad7283da4f26865086175f9f6378
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:30.037Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:07:30.037Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005547999999999999'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.130),
+  and port (57500). Sensor-paths are relevant to OSPFv3 operational state (areas,
+  interfaces, neighbors), though the paths differ slightly from the reference by omitting
+  the 'vrfs/vrf' hierarchy. The candidate uses 'model-driven-telemetry' syntax, while
+  the reference uses 'telemetry model-driven' with some differences in naming and
+  structure. Encoding is not explicitly specified in the candidate config, which is
+  a minor omission. Overall, the config meets the hard requirements and is functionally
+  acceptable with minor deviations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9741a199cd1ae353
+trace_id: tr-1a3fbbdecf6c78063acca636460cb948
+valid: true

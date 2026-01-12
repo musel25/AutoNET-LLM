@@ -1,0 +1,21 @@
+assessment_id: a-905559e8ab9e442cafd9a5bd047ee78b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:41.926Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:41.926Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006188'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config streams BGP telemetry data, not routing information
+  base (RIB) summary and route counters as requested. The sensor-paths are unrelated
+  to RIB data. The destination IP, port, transport, and encoding are mostly correct
+  except the destination-group and subscription names differ, which is acceptable.
+  However, the core sensor-paths do not match the user's request, resulting in a failing
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: e182fef24deededa
+trace_id: tr-f25f5cfd81813f692bb109024d136f96
+valid: true

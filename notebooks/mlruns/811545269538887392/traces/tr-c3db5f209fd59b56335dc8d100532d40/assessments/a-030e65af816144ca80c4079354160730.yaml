@@ -1,0 +1,25 @@
+assessment_id: a-030e65af816144ca80c4079354160730
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:48.293Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:48.293Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0066028'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config uses gpb encoding instead of the expected self-describing-gpb,
+  and the sample-interval is 60 seconds instead of 60000 ms (60 seconds is acceptable
+  if lenient). The destination IP and port are incorrectly specified as source-address
+  192.0.2.133 57500 instead of destination 192.0.2.133 port 57500. The protocol transport
+  is not explicitly set to grpc no-tls as required. The sensor paths in the candidate
+  are related to Ethernet CFM operational data but are overly verbose and include
+  many repeated paths, not matching the expected sensor-group with specific sensor-paths
+  for maintenance-domains, meps, and statistics. Overall, the candidate partially
+  meets the requirements but has significant deviations in transport, encoding, and
+  destination specification.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5a5d05d99ee5e117
+trace_id: tr-c3db5f209fd59b56335dc8d100532d40
+valid: true

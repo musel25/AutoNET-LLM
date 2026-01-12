@@ -1,0 +1,16 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for SR-TE / XTC operational monitoring (policies + forwarding + SRMS). Use gRPC
+  with no TLS. Telemetry server is 192.0.2.119 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:00:52.495Z'
+response_preview: '"telemetry model-driven\n subscription SRTE-XTC-Sub\n  encoding
+  encode-gpb\n  transport grpc\n   address-family ipv4\n   destination-ip 192.0.2.119\n   destination-port
+  57500\n   no tls\n  sensor-group SRTE-XTC-SG\n   sensor-path Cisco-IOS-XR-infra-xtc-agent-oper:xtc/policies\n   sensor-path
+  Cisco-IOS-XR-infra-xtc-agent-oper:xtc/forwarding\n   sensor-path Cisco-IOS-XR-infra-xtc-agent-oper:xtc/srms\n  !\n  sample-interval
+  10000\n  heartbeat-interval 60000\n ! \n!"'
+state: OK
+trace_id: tr-e2b99d414d73960047da1c661bb4cca0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

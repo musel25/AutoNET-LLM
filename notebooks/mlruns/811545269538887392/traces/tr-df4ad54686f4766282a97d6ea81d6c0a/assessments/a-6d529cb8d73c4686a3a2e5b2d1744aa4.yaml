@@ -1,0 +1,25 @@
+assessment_id: a-6d529cb8d73c4686a3a2e5b2d1744aa4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:32.954Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:35:32.954Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005484'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.118),
+  and port (57500), and self-describing JSON encoding which is acceptable though the
+  reference uses self-describing GPB. However, the sensor-paths in the candidate are
+  from Cisco-IOS-XR-ethernet-cspf-oper and do not match the expected sensor-paths
+  from Cisco-IOS-XR-bundlemgr-oper and Cisco-IOS-XR-lacp-oper, which are more relevant
+  for LACP/EtherChannel monitoring. The candidate's sensor-paths are related to bundles
+  and members but are not the expected or most relevant ones. Sample interval and
+  naming differences are acceptable. Overall, the candidate meets transport and destination
+  requirements but sensor-paths are not aligned with expectations, resulting in a
+  low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2a7f1c9e61e6aa08
+trace_id: tr-df4ad54686f4766282a97d6ea81d6c0a
+valid: true

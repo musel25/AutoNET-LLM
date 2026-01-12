@@ -1,0 +1,19 @@
+assessment_id: a-d63e0642ad0b495ba2d75a1b22cb8dcd
+assessment_name: expected_response
+create_time: '2026-01-12T18:04:43.864Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group LDP-DETAILED\n sensor-path Cisco-IOS-XR-mpls-ldp-oper:mpls-ldp/ldp/nodes/node/neighbors\n
+    sensor-path Cisco-IOS-XR-mpls-ldp-oper:mpls-ldp/ldp/nodes/node/bindings\n sensor-path
+    Cisco-IOS-XR-mpls-ldp-oper:mpls-ldp/ldp/nodes/node/statistics\n !\n destination-group
+    DG-LDP\n address-family ipv4\n destination 192.0.2.125\n port 57500\n encoding
+    self-describing-gpb\n protocol grpc no-tls\n !\n subscription SUB-LDP\n sensor-group-id
+    LDP-DETAILED sample-interval 60000\n destination-group-id DG-LDP\n !\n!"
+last_update_time: '2026-01-12T18:04:43.864Z'
+metadata:
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 165b9ffaa1120cff
+trace_id: tr-8b4b6d65811b1b3179565e78f0927bd5
+valid: true

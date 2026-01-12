@@ -1,0 +1,21 @@
+assessment_id: a-c76c75b79f47476fb974001bb3b784ad
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:42.714Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:43:42.714Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006208'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses gRPC no-tls and the correct IP and port, which
+  meets hard requirements. However, the sensor-paths are unrelated to QoS policy-map
+  statistics; they include ethernet interface and BGP-related paths instead of QoS
+  policy-map, interfaces, and class counters. The destination-group and subscription
+  names differ but that is acceptable. Overall, the config fails to monitor the requested
+  QoS telemetry data, so the score is low.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7bf42de498b3245f
+trace_id: tr-4d27ad70a5083ce55933f2239a0d89e8
+valid: true

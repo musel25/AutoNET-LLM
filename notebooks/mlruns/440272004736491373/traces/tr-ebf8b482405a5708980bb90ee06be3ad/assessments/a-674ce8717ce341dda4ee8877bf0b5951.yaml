@@ -1,0 +1,21 @@
+assessment_id: a-674ce8717ce341dda4ee8877bf0b5951
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:18.942Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:36:18.942Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004876'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate config uses an incorrect telemetry server IP (192.2.2.115
+  vs 192.0.2.115 expected) and port (57500 correct). The transport protocol grpc no-tls
+  is correct. The sensor-paths are unrelated to NetFlow/flow monitor operational statistics;
+  they monitor interfaces and ethernet info instead. The encoding is gpb instead of
+  self-describing-gpb as expected. Overall, the config does not meet the hard requirements
+  and sensor-paths are unrelated, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3e5a58e6eb39d9e1
+trace_id: tr-ebf8b482405a5708980bb90ee06be3ad
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-c6209fa12df640d2a551b16e708f28e3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:23.265Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:18:23.265Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00043519999999999995'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses the specified IP (192.0.2.123), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sensor-paths
+  are relevant to RSVP-TE operational state, though the YANG model and exact paths
+  differ slightly from the expectation. The sample interval is correctly set to 30000
+  ms (30 seconds). Minor differences in sensor-group and destination-group names and
+  sensor-path namespaces are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 08fe81aa4291e74e
+trace_id: tr-0da3a8dc9635f639ac286427a523d240
+valid: true

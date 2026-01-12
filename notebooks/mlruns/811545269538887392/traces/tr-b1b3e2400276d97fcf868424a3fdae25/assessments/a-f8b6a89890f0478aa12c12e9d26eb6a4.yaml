@@ -1,0 +1,23 @@
+assessment_id: a-f8b6a89890f0478aa12c12e9d26eb6a4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:48.590Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:04:48.590Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006116'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly specifies two collectors with the correct
+  IPs, ports, and gRPC no-TLS transport, fulfilling the hard requirements. It includes
+  sensor groups for interface counters and QoS stats with appropriate sample intervals.
+  However, the sensor-paths used are generic and do not match the detailed, model-driven
+  sensor-paths expected in the reference, which are more specific and relevant to
+  IOS XR telemetry. Also, the candidate config lacks explicit subscription and destination-group
+  constructs, which are important for a complete telemetry configuration. Overall,
+  the config is functional but incomplete and less precise compared to the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8a89d31005aafdf7
+trace_id: tr-b1b3e2400276d97fcf868424a3fdae25
+valid: true

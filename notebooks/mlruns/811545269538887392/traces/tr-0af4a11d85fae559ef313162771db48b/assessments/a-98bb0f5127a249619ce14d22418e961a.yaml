@@ -1,0 +1,25 @@
+assessment_id: a-98bb0f5127a249619ce14d22418e961a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:31.525Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:38:31.525Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005528'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: 'The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.126), and port (57500). The encoding is self-describing-gpb as expected.
+  The sample interval is 60000 ms (60 seconds), matching the request. Sensor paths
+  mostly align with the expected operational data: adjacencies (neighbors), interfaces,
+  and SPF summary (statistics). Minor differences in sensor-path naming (e.g., ''adjacencies''
+  vs ''neighbors'', ''spf-summary'' vs ''statistics'') are acceptable as they represent
+  similar data. The candidate uses a single subscription with sensor-paths directly,
+  while the expectation uses sensor-groups and destination-groups, but this is a naming/structural
+  difference and acceptable. Overall, the candidate meets the hard requirements and
+  the sensor paths are relevant to ISIS deep operational monitoring.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9c3de7bac4a7c14f
+trace_id: tr-0af4a11d85fae559ef313162771db48b
+valid: true

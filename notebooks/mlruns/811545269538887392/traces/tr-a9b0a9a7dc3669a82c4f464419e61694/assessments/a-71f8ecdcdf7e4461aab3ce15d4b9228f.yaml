@@ -1,0 +1,24 @@
+assessment_id: a-71f8ecdcdf7e4461aab3ce15d4b9228f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:12.893Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:03:12.893Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005888'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses the specified IP (192.0.2.117), port
+  (57500), and gRPC with no TLS, meeting the hard requirements. However, the encoding
+  is 'proto' instead of the expected 'self-describing-gpb'. The sensor-paths in the
+  candidate are under '/Cisco-IOS-XR-asr9k-ptp-pd-oper:platform-ptp' and include many
+  fields, but they do not match the expected sensor-paths for global summary, node
+  summary, and packet counters under 'Cisco-IOS-XR-ptp-oper'. The candidate's sensor-paths
+  are related to PTP operational data but are not the exact or clearly equivalent
+  paths requested. Sample-interval and naming differences are acceptable. Overall,
+  the candidate partially fulfills the request but misses key sensor-paths and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1dc94b6587a33c84
+trace_id: tr-a9b0a9a7dc3669a82c4f464419e61694
+valid: true

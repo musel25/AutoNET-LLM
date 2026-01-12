@@ -1,0 +1,20 @@
+assessment_id: a-85a612f90a564c8e939017e2f7228085
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:21.234Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:18:21.234Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0134308'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config contains an invalid and excessively repeated sensor-path
+  that does not correspond to relevant CPU or memory utilization sensor-paths. It
+  also lacks the required destination-group and subscription configurations, and does
+  not specify the telemetry server IP, port, encoding, or protocol as requested. Therefore,
+  it fails to meet the hard requirements and is unacceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 52e8c8f8162febcd
+trace_id: tr-8ea02c518120dff0b40b585b0744bed2
+valid: true

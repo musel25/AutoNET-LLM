@@ -1,0 +1,24 @@
+assessment_id: a-567a827cef15422dbff286f94b45ba45
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:26:07.376Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:26:07.376Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000588'
+  mlflow.assessment.sourceRunId: e41af719a0d24784b6bf3c80a5f6109a
+rationale: The candidate config correctly uses the specified IP (192.0.2.137), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sample-interval is set to 60000 ms (60 seconds), which matches
+  the request. However, the sensor-paths differ from the reference; the candidate
+  uses Cisco-IOS-XR-mpls-vpn-oper paths, while the reference uses Cisco-IOS-XR-ipv4-bgp-oper
+  paths. Both sets relate to BGP VPNv4/VPNv6 operational data, but the candidate's
+  sensor-paths are less aligned with the expected per-VRF neighbor/session state and
+  AFI/SAFI summary. The candidate's sensor-paths are relevant but not the preferred
+  ones, so a partial penalty is applied.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bd52fe725c625e87
+trace_id: tr-4c391628094a4b04b90769020e76d2d9
+valid: true

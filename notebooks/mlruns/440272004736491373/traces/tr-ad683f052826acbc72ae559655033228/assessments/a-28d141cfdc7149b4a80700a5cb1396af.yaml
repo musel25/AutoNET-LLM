@@ -1,0 +1,22 @@
+assessment_id: a-28d141cfdc7149b4a80700a5cb1396af
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:26.892Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:36:26.892Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004772'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate config uses the correct IP, port, and transport protocol
+  (grpc no-tls), which meets hard requirements. However, the sensor-paths are incorrect
+  and unrelated to the requested PTP operational data (global summary, node summary,
+  packet counters). The candidate uses different sensor-paths that do not match the
+  expected ones, and the encoding is 'gpb' instead of 'self-describing-gpb' as expected.
+  These deviations significantly reduce the configuration's correctness despite meeting
+  transport details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 77bd4fbf758effb0
+trace_id: tr-ad683f052826acbc72ae559655033228
+valid: true

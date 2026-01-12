@@ -1,0 +1,20 @@
+assessment_id: a-e51a65a98f494fb9ba7cae170e41cba7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:45.983Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:13:45.983Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00042639999999999996'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.117), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The
+  sensor-paths are relevant to VRF operational monitoring, though slightly different
+  in path details compared to the reference but still appropriate. Minor differences
+  in naming and sample-interval are acceptable as per instructions.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: fb849a8334a76a72
+trace_id: tr-0ce2f2c85c0c38452872a88301897828
+valid: true

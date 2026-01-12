@@ -1,0 +1,23 @@
+assessment_id: a-1dd7406d16c7403ab17dfa3b5d62525a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:15.697Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:06:15.697Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005116'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.117),
+  and port (57500). The sensor paths are related to PTP operational data but use a
+  different model namespace (Cisco-IOS-XR-asr9k-ptp-pd-oper vs Cisco-IOS-XR-ptp-oper)
+  and slightly different paths. The candidate includes global summary, node summary,
+  and packet counters, but the exact sensor paths differ from the expectation. The
+  subscription and destination group structure differ, but the essential telemetry
+  parameters are present. Overall, the config meets hard requirements but deviates
+  in sensor paths and structure, so a moderate score is appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c0fe439c5e7f810f
+trace_id: tr-b385ac7d15bb1bf75a4b1ae959f9dafa
+valid: true

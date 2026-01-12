@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for IPv6 Neighbor Discovery operational monitoring (neighbors + interfaces). Use
+  gRPC no TLS to 192.0.2.116 port 57500."}'
+request_time: '2026-01-12T18:35:39.029Z'
+response_preview: '"telemetry\n  model-driven\n    subscription IPv6NeighborDiscoverySubscription\n      destination-group
+  IPv6NeighborDiscoveryGroup\n        gRPC\n          no-tls\n          address 192.0.2.116\n          port
+  57500\n      sensor-group IPv6NeighborDiscoverySensors\n        path /Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/nodes/node/neighbor-interfaces\n        path
+  /Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/nodes/node/neighbor-interfaces/neighbor-interface\n        path
+  /Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/nodes/node/neighbor-interfaces/neighbor-interface/host-addresses\n        path
+  /Cisco-IOS-XR-ipv6-io-oper:ipv6-io/nodes/node/statistics/traffic/ipv6-node-discovery\n        encoding
+  encode-json\n      stream IPv6NeighborDiscoveryStream\n        sensor-group IPv6NeighborDiscoverySensors"'
+state: OK
+trace_id: tr-cdfd732b0c013478be5320dc5cb6ecf3
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

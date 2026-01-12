@@ -1,0 +1,19 @@
+assessment_id: a-b8bb1252a8424d39b5a9beabbe5589ce
+assessment_name: expected_response
+create_time: '2026-01-12T18:08:23.809Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group L2VPN-XCONNECT-OPER\n sensor-path
+    Cisco-IOS-XR-l2vpn-oper:l2vpnv2/active/xconnects\n sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpnv2/active/pseudowires\n
+    sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpnv2/active/bridge-domains\n !\n destination-group
+    DG-L2VPN\n address-family ipv4\n destination 192.0.2.110\n port 57500\n encoding
+    self-describing-gpb\n protocol grpc no-tls\n !\n subscription SUB-L2VPN\n sensor-group-id
+    L2VPN-XCONNECT-OPER sample-interval 60000\n destination-group-id DG-L2VPN\n !\n!"
+last_update_time: '2026-01-12T18:08:23.809Z'
+metadata:
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: ff9115160422f196
+trace_id: tr-a416513f26ead26b4875ca2f9554d875
+valid: true

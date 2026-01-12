@@ -1,0 +1,24 @@
+assessment_id: a-204a5d3ee4b54ad498744b10a93e791d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:48.953Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:30:48.953Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005132'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses the specified IP (192.0.2.122), port
+  (57500), transport (gRPC no-tls), and sample interval (60s). It includes relevant
+  sensor paths for MPLS TE operational monitoring, though the exact paths differ slightly
+  from the reference but are related. The encoding is JSON instead of self-describing
+  GPB as in the reference, which is a notable difference but not disqualifying. The
+  candidate config uses a direct subscription with multiple paths, while the reference
+  uses sensor groups and destination groups, which is acceptable. Overall, the candidate
+  meets the hard requirements but differs in encoding and structure, so a moderate
+  score is appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 39bd51904689923f
+trace_id: tr-cb97120ecaa31dc4e62b247b16534ea0
+valid: true

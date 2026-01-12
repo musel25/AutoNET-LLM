@@ -1,0 +1,23 @@
+assessment_id: a-e354999b7d074c629f2a9e9804573705
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:41.410Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:42:41.410Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005851999999999999'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config does not match the hard requirements. It uses the
+  correct IP (192.0.2.119), port (57500), and transport (grpc no TLS), but the sensor-paths
+  are unrelated to CPU and memory utilization. The candidate includes environmental
+  monitoring, traffic collector, XTC controller, BGP TE connection, and RCMD server
+  details, none of which correspond to CPU or memory operational utilization as requested.
+  The reference expects sensor-paths specifically for processes, CPU utilization,
+  and memory utilization, which are missing in the candidate config. Therefore, the
+  candidate fails to meet the core functional requirement.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bb31834b8d46e308
+trace_id: tr-2ca4972c827590ed387a2fd6045541d1
+valid: true

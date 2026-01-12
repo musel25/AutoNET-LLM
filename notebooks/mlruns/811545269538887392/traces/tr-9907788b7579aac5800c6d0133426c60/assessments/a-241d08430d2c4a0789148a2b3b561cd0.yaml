@@ -1,0 +1,25 @@
+assessment_id: a-241d08430d2c4a0789148a2b3b561cd0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:28.289Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:21:28.289Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00058'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: 'The candidate config correctly uses gRPC no-tls, IP 192.0.2.133, port
+  57500, and encoding self-describing-gpb, meeting the hard requirements. The sample
+  interval is 60000 ms (60 seconds) as requested. However, the sensor paths differ
+  significantly from the expected ones: candidate uses ''Cisco-IOS-XR-l2-eth-infra-oper''
+  model and paths like ''ethernet-cfm/maintenance-domains'', while the expectation
+  uses ''Cisco-IOS-XR-ethernet-cfm-oper'' model with paths under ''cfm/nodes/node/...''.
+  The sensor paths in the candidate are related to Ethernet CFM but do not match the
+  expected operational data paths exactly, which may affect data relevance. Naming
+  and ordering differences are acceptable. Overall, the config is functional but sensor
+  paths are not fully aligned with the expectation.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a6996029ccb53b99
+trace_id: tr-9907788b7579aac5800c6d0133426c60
+valid: true

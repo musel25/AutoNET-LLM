@@ -1,0 +1,17 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for PTP (Precision Time Protocol) operational monitoring: clock, port state, and
+  foreign-master/best-master info. Use gRPC with no TLS. Collector 192.0.2.132:57500.
+  Sample every 30 seconds."}'
+request_time: '2026-01-12T19:06:06.651Z'
+response_preview: '"telemetry model-driven\n subscription PTP-Oper\n  encoding encode-json\n  source
+  model Cisco-IOS-XR-asr9k-ptp-pd-oper\n  filter xpath /platform-ptp/platform-ptp-servo
+  | /platform-ptp/platform-ptp-port | /platform-ptp/platform-ptp-foreign-master\n  sample-interval
+  30000\n  destination-group DG1\n !\n destination-group DG1\n  address family ipv4
+  192.0.2.132 57500\n  protocol grpc no-tls\n !\nend"'
+state: OK
+trace_id: tr-f4db4755c9d89e7ac5f1d6dee82690d6
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

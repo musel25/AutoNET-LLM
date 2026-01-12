@@ -1,0 +1,22 @@
+assessment_id: a-ac52774cebff4467a92a92df49b7d3e5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:32.207Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:38:32.207Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00046'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.129, port 57500,
+  and a 30s sample interval as requested. Sensor paths cover CPU utilization, memory
+  utilization, and processes, though the exact sensor paths differ slightly from the
+  reference but are relevant and appropriate. The candidate uses 'process' under shellutil-oper,
+  while the reference uses 'processes' under procfs-oper; both relate to process monitoring.
+  Minor differences in naming and ordering are acceptable. Overall, the config meets
+  the hard requirements and intent well.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7b63233a43d9f2d8
+trace_id: tr-c3d628c04bd7d26e1f28b6dc7ed1b69b
+valid: true

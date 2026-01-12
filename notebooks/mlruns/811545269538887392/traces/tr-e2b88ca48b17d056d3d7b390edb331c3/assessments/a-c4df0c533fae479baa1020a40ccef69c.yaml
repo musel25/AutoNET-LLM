@@ -1,0 +1,23 @@
+assessment_id: a-c4df0c533fae479baa1020a40ccef69c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:20:58.737Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:20:58.737Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005024000000000001'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.117), and port (57500). It enables model-driven telemetry and includes
+  relevant sensor-paths related to VRF state and route-targets, though the exact sensor-paths
+  differ slightly from the reference (e.g., 'vrfs/vrf/vrf-state' vs 'rsi/vrfs/vrf').
+  The candidate config lacks some additional sensor-paths and configuration elements
+  like sensor-groups, destination-groups, encoding, and subscription details present
+  in the reference. However, the core requirements are met, and the sensor-paths are
+  relevant, so the score is high but not perfect.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 56c65f2342ea8f3e
+trace_id: tr-e2b88ca48b17d056d3d7b390edb331c3
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-3b5e0d5011d849e885dbbcb57587df2e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:32.749Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:33:32.749Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005004'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.125),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths are from a different module (Cisco-IOS-XR-infra-rcmd-oper)
+  and do not match the expected Cisco-IOS-XR-mpls-ldp-oper paths for LDP neighbors,
+  label bindings, and per-node stats. This is a significant deviation from the expected
+  telemetry data and reduces the score substantially. Naming and ordering differences
+  are acceptable, but sensor-path relevance is critical.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 20d02def993816e8
+trace_id: tr-43ce9773cf537b129652511f534f081a
+valid: true

@@ -1,0 +1,19 @@
+assessment_id: a-027dbc8c58d74affa9dd8bc72da55964
+assessment_name: expected_response
+create_time: '2026-01-12T19:21:27.125Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group IPSLA-OPER\n sensor-path Cisco-IOS-XR-ipsla-oper:ipsla/operations\n
+    sensor-path Cisco-IOS-XR-ipsla-oper:ipsla/latest-results\n sensor-path Cisco-IOS-XR-ipsla-oper:ipsla/statistics\n
+    !\n destination-group DG-IPSLA\n address-family ipv4\n destination 192.0.2.134\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-IPSLA\n sensor-group-id IPSLA-OPER sample-interval 30000\n destination-group-id
+    DG-IPSLA\n !\n!"
+last_update_time: '2026-01-12T19:21:27.125Z'
+metadata:
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 156a3f44a38fac0f
+trace_id: tr-9fa5fd4ccadd108a0de4b72986f49a63
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-96ad133d1c0f46debe45d1307213e2ae
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:25.658Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:18:25.658Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005015999999999999'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses the specified IP (192.0.2.130), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 30000 ms (30 seconds) as requested. However, the sensor-paths are less
+  specific and do not match the expected detailed IOS XR model paths for OSPFv3 operational
+  data, which include process, vrf, and more precise hierarchy. The candidate's sensor-paths
+  are related but more generic and may not capture the exact operational state as
+  expected. Naming and ordering differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2df3d33444451137
+trace_id: tr-6366267ce8f0a13eb92b86673e4a53af
+valid: true

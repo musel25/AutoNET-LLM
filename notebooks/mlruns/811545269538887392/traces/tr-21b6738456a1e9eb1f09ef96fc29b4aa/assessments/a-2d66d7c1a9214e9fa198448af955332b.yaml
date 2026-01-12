@@ -1,0 +1,22 @@
+assessment_id: a-2d66d7c1a9214e9fa198448af955332b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:41.064Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:23:41.064Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000482'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.112), and port (57500). It includes sensor-paths related to MPLS LSD clients,
+  interfaces, and label-range, though the exact YANG module prefixes differ from the
+  expectation (mpls-lsd vs Cisco-IOS-XR-mpls-lsd-oper). Encoding is self-describing
+  instead of self-describing-gpb, which is a minor difference. Sample interval and
+  naming differ but are not critical. Overall, the config meets the hard requirements
+  with minor deviations in sensor-path naming and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f30c67c357aa69dc
+trace_id: tr-21b6738456a1e9eb1f09ef96fc29b4aa
+valid: true

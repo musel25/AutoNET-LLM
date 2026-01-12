@@ -1,0 +1,23 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  stream NTP operational state: clock status, associations/peers, and NTP statistics.
+  Use gRPC with no TLS. Server 192.0.2.131 port 57500. Choose relevant sensor-paths
+  and sample every 60 seconds."}'
+request_time: '2026-01-12T18:15:08.273Z'
+response_preview: '"system\n\nCutting Knowledge Date: December 2023\nToday Date: 12
+  Jan 2026\n\nuser\n\nCreate Cisco IOS XR 7.0.1 telemetry configuration to stream
+  NTP operational state: clock status, associations/peers, and NTP statistics. Use
+  gRPC with no TLS. Server 192.0.2.131 port 57500. Choose relevant sensor-paths and
+  sample every 60 seconds.\n\nReturn only IOS XR telemetry configuration. No markdown.
+  No explanation.assistant\n\ntelemetry model-driven\n sensor-group NTP-STATS\n  sensor-path
+  Cisco-IOS-XR-ntp-oper:ntp/processes/process/default/volumes\n  sensor-path Cisco-IOS-XR-ntp-oper:ntp/processes/process/default/locations/location\n  sensor-path
+  Cisco-IOS-XR-ntp-oper:ntp/processes/process/default/statistics\n!\n subscription
+  SUB-NTP\n  sensor-group-id NTP-STATS sample-interval 60000\n  destination-group
+  DG-NTP\n!\n destination-group DG-NTP\n  address-family ipv4 192.0.2.131 port 57500\n   encoding
+  json\n   protocol grpc no-tls\n !\n!\n!"'
+state: OK
+trace_id: tr-930d389a956641c3d1d68126abbe55a5
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

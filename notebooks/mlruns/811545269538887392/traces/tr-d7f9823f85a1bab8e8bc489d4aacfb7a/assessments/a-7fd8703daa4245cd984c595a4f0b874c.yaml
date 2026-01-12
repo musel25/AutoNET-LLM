@@ -1,0 +1,22 @@
+assessment_id: a-7fd8703daa4245cd984c595a4f0b874c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:25.808Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:18:25.808Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005468000000000001'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses the specified IP (192.0.2.120), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 30000 ms (30s), matching the request. However, the sensor-paths differ
+  significantly from the expected ones; the candidate uses 'Cisco-IOS-XR-telemetry-model-driven-oper:lldp-snoop-data'
+  paths, which are related to LLDP but not the exact expected model 'Cisco-IOS-XR-ethernet-lldp-oper:lldp/nodes/node/...'.
+  The candidate's sensor-paths are relevant to LLDP operational state but not the
+  exact expected paths, so a partial penalty is applied.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b7fec5cf23b26ce8
+trace_id: tr-d7f9823f85a1bab8e8bc489d4aacfb7a
+valid: true

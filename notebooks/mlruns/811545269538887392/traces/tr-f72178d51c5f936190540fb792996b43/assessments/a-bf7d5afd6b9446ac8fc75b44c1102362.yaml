@@ -1,0 +1,21 @@
+assessment_id: a-bf7d5afd6b9446ac8fc75b44c1102362
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:50.277Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T19:52:50.277Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005312'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding as required. However, the sensor-paths are from Cisco-IOS-XR-infra-rcmd-oper
+  and relate to ICMP, UDP, and TCP operations, which are unrelated to IP SLA operational
+  monitoring. The expected config uses Cisco-IOS-XR-ipsla-oper sensor-paths specifically
+  for IP SLA operations, latest results, and statistics. The candidate's sensor-paths
+  do not match the requested IP SLA telemetry data, which is a critical mismatch.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: aa48a363c6783919
+trace_id: tr-f72178d51c5f936190540fb792996b43
+valid: true

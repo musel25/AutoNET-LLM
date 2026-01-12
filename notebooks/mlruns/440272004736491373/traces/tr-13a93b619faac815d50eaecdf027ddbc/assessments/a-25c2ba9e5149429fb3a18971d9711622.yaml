@@ -1,0 +1,20 @@
+assessment_id: a-25c2ba9e5149429fb3a18971d9711622
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:42.230Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:42.230Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005863999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: 'The candidate config does not match the hard requirements: it uses incorrect
+  sensor-paths unrelated to RSVP-TE operational state, incorrect destination-group
+  and subscription names, and incorrect syntax for destination-group and subscription
+  lines. The IP, port, and protocol are also incorrectly configured. The candidate
+  config is unrelated to the user request and expectations.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a8ab8f5f22fe613a
+trace_id: tr-13a93b619faac815d50eaecdf027ddbc
+valid: true

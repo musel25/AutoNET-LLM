@@ -1,0 +1,23 @@
+assessment_id: a-7da50562709d404e97fbd048352a3da5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:48.387Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:48.387Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0008087999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: 'The candidate config does not meet the hard requirements: it uses incorrect
+  sensor-paths unrelated to interface generic counters and QoS policy-map stats, includes
+  BGP sensor-paths which are unrelated, and does not properly configure two distinct
+  destination-groups for primary and backup collectors. The IPs and ports are not
+  correctly assigned within destination-groups, and the sample intervals for QoS are
+  not set to 60000 ms as requested. The protocol line is incorrect and the syntax
+  for destination-group and address-family is malformed. Overall, the candidate config
+  is unrelated and incorrect for the user request.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 74de9ec0cad3db88
+trace_id: tr-35267cdefd6c796c9f68fc38d10a389e
+valid: true

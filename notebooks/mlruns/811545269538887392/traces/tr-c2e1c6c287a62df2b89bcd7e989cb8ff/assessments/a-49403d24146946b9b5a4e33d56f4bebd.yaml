@@ -1,0 +1,23 @@
+assessment_id: a-49403d24146946b9b5a4e33d56f4bebd
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:10.024Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:06:10.024Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004744'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.136), and port (57500), and sets the sample interval to 30000 ms as requested.
+  However, it uses a single sensor-path for overall telemetry operational data rather
+  than the three specific sensor-paths for active subscriptions, destination states,
+  and internal counters as expected. Also, the candidate config does not specify encoding
+  (self-describing-gpb) which is in the expectation. Naming differences and ordering
+  are acceptable. Overall, the core transport and destination details are correct,
+  but the sensor-paths and encoding are not fully aligned with the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6c6b0ddd455f1a09
+trace_id: tr-c2e1c6c287a62df2b89bcd7e989cb8ff
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-7f3f086ba0b04a5caa292172271a9c35
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:22.949Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:11:22.949Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005536'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: 'The candidate config correctly specifies the IP address (192.0.2.118),
+  port (57500), and transport protocol (grpc no-tls), meeting the hard requirements.
+  However, the sensor paths differ from the expected ones: the candidate uses generic
+  paths (/frequency-synchronization/summary, /frequency-synchronization/ssm, /frequency-synchronization/interface-data)
+  without the Cisco IOS XR specific module prefixes and node details present in the
+  reference. Also, the candidate config uses ''sensor'' entries instead of ''sensor-path''
+  and lacks encoding specification (self-describing-gpb). The naming and ordering
+  differences are acceptable, but the sensor paths are not fully aligned with the
+  expected model-driven telemetry paths, which reduces the score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 80a8d50d017d67d5
+trace_id: tr-c77dc76a5406056d49d9e97aad74fc8f
+valid: true

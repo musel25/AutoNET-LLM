@@ -1,0 +1,21 @@
+assessment_id: a-675896a3d7074cfdac043df8e1b7cae0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:43.886Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:43.886Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000472'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config uses gRPC with no TLS, correct IP and port, which
+  meets hard requirements. However, it lacks 'model-driven' and 'encoding self-describing-gpb'
+  specifications. Sensor paths are unrelated or incorrect for LDP neighbors and label
+  bindings, referencing unrelated paths like LLDP and infra-rcmd-oper. Sample interval
+  is 60 seconds as requested, but the sensor paths do not match the expected LDP paths,
+  which is a significant deviation.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f77ae5aab6972662
+trace_id: tr-5338ca4754e2013c5aae1b99c13db876
+valid: true

@@ -1,0 +1,25 @@
+assessment_id: a-e6ec82a27481470cbe14c65026bdb090
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:13.771Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:06:13.771Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007864'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses the correct IP (192.0.2.119), port (57500), encoding
+  (self-describing-gpb), and transport protocol (grpc no-tls), which meets the hard
+  requirements. However, the sensor-paths are unrelated to the requested SR-TE / XTC
+  operational monitoring (policies + forwarding + SRMS). The candidate uses sensor-paths
+  for segment-routing srm, srvs, and ipv6 nexthop caching, which do not match the
+  expected sensor-paths for xtc policies, forwarding, and srms. Also, the destination-group
+  and subscription names differ but that is acceptable. The sample-interval is defaulted
+  to 30000ms instead of 60000ms, which is acceptable since the user did not specify
+  interval. Overall, the config meets transport and destination requirements but fails
+  to provide relevant sensor-paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 04caca866787f222
+trace_id: tr-ebfd906b2be1b3d13dfb531139abc7b2
+valid: true

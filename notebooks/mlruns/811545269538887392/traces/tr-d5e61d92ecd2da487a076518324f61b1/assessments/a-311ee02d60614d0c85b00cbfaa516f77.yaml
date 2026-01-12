@@ -1,0 +1,23 @@
+assessment_id: a-311ee02d60614d0c85b00cbfaa516f77
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:14.617Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:06:14.617Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005595999999999999'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC no-tls to 192.0.2.111:57500 and
+  includes relevant sensor-paths for IPv4 ACL and prefix-list operational data including
+  counters and OOR details. The IP, port, and transport match the hard requirements.
+  The sensor-paths differ in naming and structure but are clearly related to the requested
+  data. The candidate uses 'sensor-group' and 'destination-group' with appropriate
+  sensor-paths, though the exact sensor-paths differ from the reference. Sample-interval
+  is different but leniency is allowed. Overall, the candidate meets the core requirements
+  with minor deviations in sensor-path naming and structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4bb1bfcc8581bc68
+trace_id: tr-d5e61d92ecd2da487a076518324f61b1
+valid: true

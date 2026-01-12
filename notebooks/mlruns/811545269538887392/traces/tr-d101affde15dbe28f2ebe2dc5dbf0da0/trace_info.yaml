@@ -1,0 +1,16 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor QoS policy-map statistics (interfaces, class counters, drops). Use gRPC
+  with no TLS. Telemetry server is 192.0.2.113 on port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:42:37.399Z'
+response_preview: '"telemetry\n  version 1\n  sensor-group qos-policy-stats\n    sensor-path
+  Cisco-IOS-XR-infra-policymgr-oper:policy-manager/nodes/node/policy-map/transient-policy-map-type-xr/transient-policy-map-type/transient-policy-map-names/transient-policy-map-name/class-seq-nums/class-seq-num/policy-map-bg/class-infop/statistics\n    sensor-path
+  Cisco-IOS-XR-infra-policymgr-oper:policy-manager/global/policy-map/transient-policy-map-type-xr/transient-policy-map-type/transient-policy-map-names/transient-policy-map-name/class-seq-nums/class-seq-num/policy-map-bg/class-infop/statistics\n    sensor-path
+  Cisco-IOS-XR-infra-policymgr-oper:policy-manager/nodes/node/policy-map/transient-policy-map-type-xr/transient-policy-map-type/transient-policy-map-names/transient-policy-map-name/class-seq-nums/class-seq-num/policy-map-bg/class-infop/statistics/drops\n    sensor-path
+  Cisco-IOS-XR-infra-policymgr-oper:policy-manager/global/policy-map/transient-policy-map-type-xr/transient-policy-map-type/transient-pol...'
+state: OK
+trace_id: tr-d101affde15dbe28f2ebe2dc5dbf0da0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

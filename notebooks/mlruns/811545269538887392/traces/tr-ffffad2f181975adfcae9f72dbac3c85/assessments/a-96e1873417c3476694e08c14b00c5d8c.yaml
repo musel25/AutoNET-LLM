@@ -1,0 +1,24 @@
+assessment_id: a-96e1873417c3476694e08c14b00c5d8c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:47.824Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:04:47.824Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007392'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly specifies the IP (192.0.2.132), port (57500),
+  and transport protocol (gRPC with no TLS) as required. It also includes telemetry
+  for PTP operational monitoring covering clock, port state, and foreign-master/best-master
+  info, matching the user request. However, the candidate config is a YANG module
+  definition rather than the IOS XR CLI configuration format expected in the reference.
+  The sensor-paths are implied but not explicitly shown as in the reference, and the
+  sample interval is set as a default leaf rather than a subscription sample-interval
+  in milliseconds (30000). The candidate config is semantically aligned but does not
+  match the expected CLI syntax and explicit sensor-paths, leading to a partial score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 58932a2c85055148
+trace_id: tr-ffffad2f181975adfcae9f72dbac3c85
+valid: true

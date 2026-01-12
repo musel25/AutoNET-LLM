@@ -1,0 +1,24 @@
+assessment_id: a-eb92203f6aee491fb019f8ef9f59dfab
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:04.638Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:34:04.638Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005356'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config correctly uses the specified IP (192.0.2.110), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), meeting
+  the hard requirements. However, the sensor-paths are from a different model (l2vpn-cfg
+  and evpn namespaces) rather than the expected operational model (Cisco-IOS-XR-l2vpn-oper)
+  and focus on configuration state rather than operational state. The sensor-paths
+  are related to L2VPN pseudowire state but do not exactly match the expected operational
+  paths for xconnect and pseudowires. Sample-interval and naming differences are acceptable.
+  Overall, the config is mostly correct but sensor-paths are not fully aligned with
+  the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7661e3b92f808939
+trace_id: tr-a50abd2ba4555ea557c4802c1c59aa0f
+valid: true

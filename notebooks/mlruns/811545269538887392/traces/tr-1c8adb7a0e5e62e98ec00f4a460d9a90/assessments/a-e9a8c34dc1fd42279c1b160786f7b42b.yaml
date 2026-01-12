@@ -1,0 +1,23 @@
+assessment_id: a-e9a8c34dc1fd42279c1b160786f7b42b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:27.472Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:18:27.472Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000554'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses the specified IP (192.0.2.138), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). It includes
+  sensor-paths for ARP and LLDP, but the ARP sensor-path is less comprehensive and
+  does not match the expected detailed ARP paths (entries, summary, statistics). The
+  LLDP sensor-path is also different and less detailed than expected. The candidate
+  uses two subscriptions with different sample intervals, which matches the request.
+  Overall, the config meets hard requirements but sensor-paths are not fully aligned
+  with expectations, leading to a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 617aed09625b4a23
+trace_id: tr-1c8adb7a0e5e62e98ec00f4a460d9a90
+valid: true

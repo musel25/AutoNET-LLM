@@ -1,0 +1,22 @@
+assessment_id: a-0f75d66ee9b9408bb39d59d67fe74a9b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:43.419Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:43.419Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00044280000000000003'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config uses gRPC no-tls and the correct IP and port, which
+  meets hard requirements. However, the sensor paths are from different models (fib-common-oper
+  and infra-tc-oper) rather than the expected mpls-te-oper model paths for tunnel
+  states, statistics, and summary. The encoding is grpc instead of self-describing-gpb
+  as expected. Sample interval is 60 seconds as requested, but the sensor paths are
+  not aligned with the reference, indicating partial relevance but not fully correct
+  telemetry data sources.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 38bd618d648cc8d4
+trace_id: tr-5e71f62af75eb6bcbfac278835a40802
+valid: true

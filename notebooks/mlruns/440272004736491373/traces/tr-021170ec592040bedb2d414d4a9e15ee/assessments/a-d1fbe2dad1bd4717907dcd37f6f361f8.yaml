@@ -1,0 +1,19 @@
+assessment_id: a-d1fbe2dad1bd4717907dcd37f6f361f8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:25.804Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:57:25.804Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00037799999999999997'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config streams IPv4 neighbor discovery data, not IPv4 ACL
+  and prefix-list operational data as requested. Sensor-paths are unrelated to the
+  user's request. IP, port, and transport match, but encoding differs and sensor-paths
+  are incorrect.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a4f685ee7591ae84
+trace_id: tr-021170ec592040bedb2d414d4a9e15ee
+valid: true

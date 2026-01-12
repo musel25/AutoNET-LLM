@@ -1,0 +1,20 @@
+assessment_id: a-32b9f44e8889440d9fc7c89b4f4708eb
+assessment_name: expected_response
+create_time: '2026-01-12T18:23:39.390Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group OSPFV3-OPER\n sensor-path Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/processes/process/vrfs/vrf/areas\n
+    sensor-path Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/processes/process/vrfs/vrf/interfaces\n
+    sensor-path Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/processes/process/vrfs/vrf/neighbors\n
+    !\n destination-group DG-OSPFV3\n address-family ipv4\n destination 192.0.2.130\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-OSPFV3\n sensor-group-id OSPFV3-OPER sample-interval 30000\n destination-group-id
+    DG-OSPFV3\n !\n!"
+last_update_time: '2026-01-12T18:23:39.390Z'
+metadata:
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: da6fd280ea9cb4cd
+trace_id: tr-920baa0e395fb2f505f49fd6d95fb18f
+valid: true

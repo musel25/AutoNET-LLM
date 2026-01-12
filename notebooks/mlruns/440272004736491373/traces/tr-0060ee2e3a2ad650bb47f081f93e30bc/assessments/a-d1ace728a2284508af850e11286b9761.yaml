@@ -1,0 +1,21 @@
+assessment_id: a-d1ace728a2284508af850e11286b9761
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:46.853Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:43:46.853Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006663999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses unrelated sensor-paths (EVPN and L2VPN) instead
+  of the required BGP VPNv4/VPNv6 L3VPN paths. The destination IP, port, encoding,
+  and protocol are mostly correct but the syntax for destination-group is incorrect
+  (address-family line malformed). Sensor-group and subscription names differ but
+  that is acceptable. Overall, the config does not meet the core requirement of monitoring
+  BGP L3VPN operational views, so the score is low.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a2cc55eae7613e2f
+trace_id: tr-0060ee2e3a2ad650bb47f081f93e30bc
+valid: true

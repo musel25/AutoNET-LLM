@@ -1,0 +1,22 @@
+assessment_id: a-21561e1d39a3491cb7c07ac3318c0458
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:03.149Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:48:03.149Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004864'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.131),
+  and port (57500). It includes relevant sensor-paths for NTP status and associations,
+  but it misses the statistics sensor-path requested by the user and shown in the
+  expectations. The encoding is 'gpb' instead of 'self-describing-gpb' as in the expectations,
+  which is a minor discrepancy but acceptable. Sample interval is 60 seconds as requested,
+  though the expectations show 60000 ms (equivalent). Overall, the config is mostly
+  correct but missing the statistics sensor-path and slight encoding difference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0fa8d1dac39eb0d1
+trace_id: tr-bfa13780c79406b0b7365cb127eb6e13
+valid: true

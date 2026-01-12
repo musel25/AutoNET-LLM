@@ -1,0 +1,19 @@
+assessment_id: a-34d32d023b68490dad50877f138891b1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:40.172Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:40.172Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005732'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is unrelated to the user request. It configures BGP
+  and ethernet interface telemetry, not ACL operational counters. The IP, port, and
+  transport are incorrect or malformed, and sensor-paths do not match the ACL operational
+  counters paths required. The candidate fails all hard requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 390565bbaadcba0a
+trace_id: tr-4d6a63c4dee71b2f47a42e9bceec81b9
+valid: true

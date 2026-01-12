@@ -1,0 +1,19 @@
+assessment_id: a-4914421f2b3c4c7a9f6b37a4f01f60f2
+assessment_name: expected_response
+create_time: '2026-01-12T18:43:40.233Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group LACP-OPER\n sensor-path Cisco-IOS-XR-bundlemgr-oper:bundle-information\n
+    sensor-path Cisco-IOS-XR-lacp-oper:lacp/nodes/node/bundles\n sensor-path Cisco-IOS-XR-lacp-oper:lacp/nodes/node/interfaces\n
+    !\n destination-group DG-LACP\n address-family ipv4\n destination 192.0.2.118\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-LACP\n sensor-group-id LACP-OPER sample-interval 30000\n destination-group-id
+    DG-LACP\n !\n!"
+last_update_time: '2026-01-12T18:43:40.233Z'
+metadata:
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 4e0d6e0fc3abc53c
+trace_id: tr-8e4da24b35c84a299abb526dec6bf8d9
+valid: true

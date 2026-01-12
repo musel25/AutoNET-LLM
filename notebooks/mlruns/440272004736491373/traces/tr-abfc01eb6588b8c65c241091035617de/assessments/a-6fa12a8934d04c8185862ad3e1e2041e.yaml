@@ -1,0 +1,22 @@
+assessment_id: a-6fa12a8934d04c8185862ad3e1e2041e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:24.410Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:08:24.410Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005224'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config correctly uses the specified IP (192.0.2.120), port
+  (57500), and transport protocol (grpc no-tls). It includes relevant sensor-paths
+  for LLDP neighbors and statistics, which aligns with the request. However, it omits
+  the interface LLDP status sensor-path, which is part of the user request. The encoding
+  used is 'gpb' instead of the expected 'self-describing-gpb', which is a minor deviation
+  but notable. Naming differences and ordering are acceptable. Overall, the config
+  is mostly correct but misses one key sensor-path and differs in encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 149b02f291ded78b
+trace_id: tr-abfc01eb6588b8c65c241091035617de
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-12c326533e064da8b25016db4a5aaca4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:12.616Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T20:01:12.616Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005403999999999999'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses the specified IP (192.0.2.111), port
+  (57500), and transport protocol (grpc no-tls) with the correct encoding (self-describing-gpb).
+  However, the sensor-paths are from a different module (Cisco-IOS-XR-ip-rib-ipv4-oper)
+  and include IPv4 and IPv6 rib-summary and route-counts, which are related but not
+  the expected sensor-paths from Cisco-IOS-XR-rib-oper module for vrfs and summary.
+  The sample-interval differs but is not critical. The sensor-group and destination-group
+  names differ but are acceptable. Overall, the sensor-paths are somewhat related
+  but not the expected ones, so partial credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 70564664ede9ca49
+trace_id: tr-2197a2be0a91f6ddbb784a2c807f85c7
+valid: true

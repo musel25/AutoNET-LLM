@@ -1,0 +1,13 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry configuration
+  for multicast (PIM/IGMP) operational monitoring (neighbors, groups, interfaces).
+  Use gRPC with no TLS. Server 192.0.2.116 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:42:37.405Z'
+response_preview: '"telemetry\n  subscription multicast-monitoring\n    sensor-group
+  multicast-sensors\n      sensor-paths\n        /pim/active/default-context/interface-statistics/interface-statistic/input-assert\n        /pim/active/default-context/interface-statistics/interface-statistic/output-assert\n        /pim/active/default-context/interface-statistics/interface-statistic/input-bsr-message\n        /pim/active/default-context/interface-statistics/interface-statistic/output-bsr-message\n        /pim/active/default-context/interface-statistics/interface-statistic/input-candidate-rp-advertisement\n        /pim/active/default-context/interface-statistics/interface-statistic/output-candidate-rp-advertisement\n        /pim/active/default-context/interface-statistics/interface-statistic/input-df-election\n        /pim/active/default-context/interface-statistics/interface-statistic/output-df-election\n        /pim/active/default-context/interface-statistics/interface-statistic/input-graft-ack-message...'
+state: OK
+trace_id: tr-f6ad51b5be5be139d0b48caf7e34b7f0
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

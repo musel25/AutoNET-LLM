@@ -1,0 +1,21 @@
+assessment_id: a-4b9d167ab473499796947b27aab07742
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:04.197Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T19:06:04.197Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006148'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses incorrect sensor paths related to NTP instead
+  of PTP, which is unrelated to the user request. The destination-group and subscription
+  names differ but that is acceptable. The destination IP and port are malformed and
+  incorrectly nested, violating hard requirements. The protocol line is incorrect
+  and the encoding line is missing or misplaced. Overall, the config does not meet
+  the hard requirements and sensor paths are unrelated, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4033fae6cd09cb75
+trace_id: tr-89cdf863611936edafa72ee4a3ad169d
+valid: true

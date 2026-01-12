@@ -1,0 +1,23 @@
+assessment_id: a-168c9086db9d40958424fb1a0d584cf9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:46.182Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:30:46.182Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005239999999999999'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses the specified IP (192.0.2.111), port
+  (57500), and gRPC with no TLS, fulfilling the hard requirements. However, the sensor-paths
+  used are different from the expected ones and appear to be from different YANG models
+  or paths, which may not correspond to the standard Cisco IOS XR RIB operational
+  data. The candidate also uses sensor-groups and stream-attributes differently than
+  the expected subscription and destination-group structure. While the transport and
+  destination are correct, the sensor-paths are not clearly aligned with the reference,
+  leading to a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: cc6a20120c8fc2e9
+trace_id: tr-5cdba40d6544a338a8cb315766809cb7
+valid: true

@@ -1,0 +1,26 @@
+assessment_id: a-fae539ca4ab647389fd44bb8c904d17c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:01.119Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:21:01.119Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007371999999999999'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses the specified IP (192.0.2.120), port
+  (57500), and gRPC with no TLS transport. It includes relevant sensor-paths for LLDP
+  neighbors, interface LLDP status, and counters, matching the user's request. However,
+  the sensor-paths differ from the expected model-driven paths with full module prefixes
+  and node context, which are more precise and standard for IOS XR telemetry. The
+  sample interval is 30s as requested, but the expected config uses 30000 ms (30s)
+  which is consistent. The candidate config is verbose and includes some non-standard
+  elements (like sensor-path-interface and sensor-path-counters as separate leaves)
+  that are not typical in IOS XR telemetry config. Overall, the candidate meets the
+  hard requirements but lacks exact sensor-paths and encoding specification (self-describing-gpb)
+  as in the expectation, so the score is moderate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: e4684f44e60eeca6
+trace_id: tr-cceb5543bafa8901d3614c63d9b099df
+valid: true

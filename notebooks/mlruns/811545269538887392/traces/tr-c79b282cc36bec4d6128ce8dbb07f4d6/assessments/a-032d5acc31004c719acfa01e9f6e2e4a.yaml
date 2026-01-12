@@ -1,0 +1,21 @@
+assessment_id: a-032d5acc31004c719acfa01e9f6e2e4a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:40.699Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:04:40.699Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0003932'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly sets the IP address, port, and uses gRPC
+  with no TLS as requested. However, the sensor-paths used are generic and do not
+  match the expected detailed Cisco IOS XR model paths for RIB and route counters.
+  The candidate also omits encoding and subscription details present in the expectation.
+  Overall, the config partially meets the hard requirements but lacks correct sensor-paths
+  and full telemetry structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 862fff747d0b68be
+trace_id: tr-c79b282cc36bec4d6128ce8dbb07f4d6
+valid: true

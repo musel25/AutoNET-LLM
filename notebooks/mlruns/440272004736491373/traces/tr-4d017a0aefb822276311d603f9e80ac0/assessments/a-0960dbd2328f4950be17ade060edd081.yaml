@@ -1,0 +1,24 @@
+assessment_id: a-0960dbd2328f4950be17ade060edd081
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:46.005Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:43:46.005Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007644'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses sensor-paths from 'Cisco-IOS-XR-ipv6-ospf-oper'
+  instead of the expected 'Cisco-IOS-XR-ipv6-ospfv3-oper' model, which is the correct
+  model for OSPFv3. The IP address and port are correct, and the transport protocol
+  'grpc no-tls' is specified, but the destination-group and subscription names differ
+  and the destination-group syntax is incorrect (address-family line includes IP and
+  port instead of separate lines). Sensor-paths are related to OSPF but not the exact
+  expected ones for OSPFv3. Sample interval is correct. Overall, the config partially
+  meets requirements but has significant deviations in sensor-paths and destination-group
+  syntax.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d68290b60f8f3797
+trace_id: tr-4d017a0aefb822276311d603f9e80ac0
+valid: true

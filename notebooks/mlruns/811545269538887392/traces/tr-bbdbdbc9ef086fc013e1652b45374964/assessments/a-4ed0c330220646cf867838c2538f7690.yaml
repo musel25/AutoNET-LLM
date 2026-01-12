@@ -1,0 +1,22 @@
+assessment_id: a-4ed0c330220646cf867838c2538f7690
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:18.093Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T20:01:18.093Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00045159999999999997'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: 'The candidate config matches the hard requirements: IP (192.0.2.136),
+  port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sensor-paths
+  are relevant to telemetry health monitoring, though slightly different in naming
+  and structure compared to the reference. The sample interval is correctly set to
+  30000 ms (30 seconds). Minor differences in sensor-group and subscription names,
+  and slight variation in sensor-path namespaces, are acceptable. Overall, the config
+  meets the core criteria with only minor deviations.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0fffa903549da8cc
+trace_id: tr-bbdbdbc9ef086fc013e1652b45374964
+valid: true

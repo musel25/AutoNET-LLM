@@ -1,0 +1,20 @@
+assessment_id: a-7468866ef59b402380660d0114625ee5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:47.504Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:47.504Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006056'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is unrelated to the user request. It configures BGP
+  telemetry instead of PTP operational monitoring. The IP, port, transport, and encoding
+  are correct, but the sensor-paths are completely unrelated to PTP. The sensor-group
+  and subscription names do not match the expected PTP context. Therefore, the configuration
+  does not meet the hard requirements for sensor-path relevance.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 856b2e7e655abbf1
+trace_id: tr-9014b3be02fd5cb8e0cad269a8b99545
+valid: true

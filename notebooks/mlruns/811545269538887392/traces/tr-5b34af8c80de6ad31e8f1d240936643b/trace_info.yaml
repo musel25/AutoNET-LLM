@@ -1,0 +1,17 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven config
+  to stream IPv4 ACL and prefix-list operational data (counters/entries and OOR details).
+  Use gRPC no TLS to 192.0.2.111:57500. Pick relevant sensor-paths."}'
+request_time: '2026-01-12T19:23:44.082Z'
+response_preview: '"telemetry model-driven\n sensor-group ACL-PREFIX-LIST\n  sensor-path
+  /oc-telemetry:telemetry-system/oc-telemetry:sensor-groups/oc-telemetry:sensor-group/oc-telemetry:sensor-paths/oc-telemetry:sensor-path[oc-telemetry:path=''Cisco-IOS-XR-ipv4-acl-oper:acl/counters'']\n  sensor-path
+  /oc-telemetry:telemetry-system/oc-telemetry:sensor-groups/oc-telemetry:sensor-group/oc-telemetry:sensor-paths/oc-telemetry:sensor-path[oc-telemetry:path=''Cisco-IOS-XR-ipv4-acl-oper:acl/entry'']\n  sensor-path
+  /oc-telemetry:telemetry-system/oc-telemetry:sensor-groups/oc-telemetry:sensor-group/oc-telemetry:sensor-paths/oc-telemetry:sensor-path[oc-telemetry:path=''Cisco-IOS-XR-ipv4-pfrd-oper:prefix-lists/prefix-list/entry'']\n  sensor-path
+  /oc-telemetry:telemetry-system/oc-telemetry:sensor-groups/oc-telemetry:sensor-group/oc-telemetry:sensor-paths/oc-telemetry:sensor-path[oc-telemetry:path=''Cisco-IOS-XR-ipv4-pfrd-oper:prefix-lists/prefix-list/oorr'']\n
+  !\n destination-group DG-GRPC\n  address-family ipv4\n   desti...'
+state: OK
+trace_id: tr-5b34af8c80de6ad31e8f1d240936643b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

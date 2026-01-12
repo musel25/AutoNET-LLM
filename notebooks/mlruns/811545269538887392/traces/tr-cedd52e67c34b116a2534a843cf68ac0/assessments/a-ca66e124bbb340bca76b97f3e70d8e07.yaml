@@ -1,0 +1,19 @@
+assessment_id: a-ca66e124bbb340bca76b97f3e70d8e07
+assessment_name: expected_response
+create_time: '2026-01-12T18:38:38.531Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group SRTE-OPER\n  sensor-path Cisco-IOS-XR-infra-xtc-agent-oper:xtc/policies\n
+    \ sensor-path Cisco-IOS-XR-infra-xtc-agent-oper:xtc/forwarding\n  sensor-path
+    Cisco-IOS-XR-segment-routing-ms-oper:srms\n !\n subscription SUB-SRTE\n  sensor-group-id
+    SRTE-OPER sample-interval 60000\n  destination-group-id DG-SRTE\n !\n destination-group
+    DG-SRTE\n  address-family ipv4 192.0.2.119 port 57500\n   encoding self-describing-gpb\n
+    \  protocol grpc no-tls\n  !\n !\n!"
+last_update_time: '2026-01-12T18:38:38.531Z'
+metadata:
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: 390a35a12095b0d2
+trace_id: tr-cedd52e67c34b116a2534a843cf68ac0
+valid: true

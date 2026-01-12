@@ -1,0 +1,22 @@
+assessment_id: a-323427ff5971469ba303722073cca221
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:29.222Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:18:29.222Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004812'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.115, and port
+  57500 with self-describing-gpb encoding, meeting the hard requirements. However,
+  the sensor-paths differ from the expected model-driven paths; candidate uses /ntp:ntp/peer-servers/peer-server/state/peer-state
+  and /association, while the expectation uses Cisco-IOS-XR-ip-ntp-oper paths with
+  nodes/node/status and associations. The candidate's sensor-paths are related to
+  NTP peer status and associations but are not the exact expected paths, so partial
+  credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1a10c7c5d7916143
+trace_id: tr-afb1924e7f19bf23cf25eb40b966a643
+valid: true

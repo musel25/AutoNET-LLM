@@ -1,0 +1,23 @@
+assessment_id: a-c84f385f4964459a923ddc03ca167413
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:05.795Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:48:05.795Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000574'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.137),
+  and port (57500). It includes relevant sensor-paths for BGP neighbor state and AFI/SAFI
+  summary per VRF, matching the user's request for VPNv4/VPNv6 operational views.
+  However, the sensor-paths differ from the expected Cisco IOS XR model paths and
+  include standby instances which are not requested. The encoding is 'gpb' instead
+  of 'self-describing-gpb' as expected, and the sample interval is 60 seconds instead
+  of 60000 ms (though this is lenient). Overall, the config is functional but not
+  fully aligned with the reference expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3f185825c9714a63
+trace_id: tr-9d62143083dad21b29768a94c44d2935
+valid: true

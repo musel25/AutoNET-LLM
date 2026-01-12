@@ -1,0 +1,23 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  that exports interface generic counters and QoS policy-map stats to TWO collectors
+  (primary + backup). Use gRPC with no TLS. Primary collector is 192.0.2.139:57500
+  and backup collector is 192.0.2.140:57500. Sample interfaces every 30s and QoS every
+  60s. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:06:09.131Z'
+response_preview: '"```iosxr\ntelemetry model-driven\n destination-group PRIMARY-BACKUP\n  destination
+  COLLECTOR-PRIMARY\n   address ipv4 192.0.2.139 57500\n   protocol grpc no-tls\n  !\n  destination
+  COLLECTOR-BACKUP\n   address ipv4 192.0.2.140 57500\n   protocol grpc no-tls\n  !\n
+  !\n sensor-group INTERFACE-GENERIC-COUNTERS\n  sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters\n
+  !\n sensor-group QOS-POLICY-MAP-STATS\n  sensor-path Cisco-IOS-XR-qos-ma-oper:qos/interface-table/interface/member-interfaces/member-interface/service-policy-names/service-policy-instance/statistics\n
+  !\n subscription INTERFACE-COUNTERS-SUB\n  sensor-group-id INTERFACE-GENERIC-COUNTERS\n  destination-id
+  COLLECTOR-PRIMARY\n  sample-interval 30000\n  encoding self-describing-gpb\n  no
+  state-csv\n  no heartbeat\n  no suppress-redundant\n  destination-id COLLECTOR-BACKUP\n
+  !\n subscription QOS-POLICY-STATS-SUB\n  sensor-group-id QOS-POLICY-MAP-STATS\n  destination-id
+  COLLECT...'
+state: OK
+trace_id: tr-51dc1982b31106990e8aba9049942c65
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

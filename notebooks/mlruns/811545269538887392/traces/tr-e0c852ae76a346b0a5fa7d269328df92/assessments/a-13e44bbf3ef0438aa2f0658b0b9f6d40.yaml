@@ -1,0 +1,22 @@
+assessment_id: a-13e44bbf3ef0438aa2f0658b0b9f6d40
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:13.455Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:45:13.455Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004768'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses the specified IP (192.0.2.110), port
+  (57500), and transport protocol (grpc no-tls) with the correct encoding (self-describing-gpb),
+  meeting the hard requirements. The sensor-paths are relevant to L2VPN xconnect and
+  pseudowire operational state, though they differ in exact paths and model versions
+  from the expectation (l2vpn vs l2vpnv2, and fewer sensor-paths). The sample-interval
+  is different but this is acceptable. Overall, the config is valid and functional
+  but slightly less comprehensive than the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d49f5d921269502b
+trace_id: tr-e0c852ae76a346b0a5fa7d269328df92
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-afe8105e23f048da9b7bb2c10c29ecd9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:40.065Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:23:40.065Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006276'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.138)
+  and port (57500). It defines separate sensor-groups for ARP and LLDP and subscriptions
+  with correct sample intervals (60000 ms for ARP, 30000 ms for LLDP). However, the
+  sensor-paths differ significantly from the expected ones and appear to be from different
+  IOS XR versions or platforms (e.g., 'ncs1k-mxp-lldp-oper' vs 'ethernet-lldp-oper').
+  The candidate also uses separate destination-group and subscription names, which
+  is acceptable. Overall, the key transport and destination parameters are correct,
+  but sensor-paths are not closely aligned with expectations, leading to a moderate
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6399c67e3161371f
+trace_id: tr-605008bf6e340ac7f1658bf9ecf15504
+valid: true

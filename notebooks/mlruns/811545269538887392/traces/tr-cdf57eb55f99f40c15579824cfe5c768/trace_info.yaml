@@ -1,0 +1,23 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  that exports interface generic counters and QoS policy-map stats to TWO collectors
+  (primary + backup). Use gRPC with no TLS. Primary collector is 192.0.2.139:57500
+  and backup collector is 192.0.2.140:57500. Sample interfaces every 30s and QoS every
+  60s. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:21:02.971Z'
+response_preview: '"```yang\ntelemetry-model-driven:telemetry-model-driven {\n  description
+  \"Telemetry configuration for interface counters and QoS stats to two collectors\";\n\n  sensor-groups
+  {\n    sensor-group primary-group {\n      sensor-group-identifier \"primary-group\";\n\n      sensors
+  {\n        sensor {\n          sensor-path \"/interfaces/interface/state/counters\";\n          sample-interval
+  30000; // 30 seconds\n        }\n        sensor {\n          sensor-path \"/qos/interfaces/interface/statistics\";\n          sample-interval
+  60000; // 60 seconds\n        }\n      }\n    }\n\n    sensor-group backup-group
+  {\n      sensor-group-identifier \"backup-group\";\n\n      sensors {\n        sensor
+  {\n          sensor-path \"/interfaces/interface/state/counters\";\n          sample-interval
+  30000; // 30 seconds\n        }\n        sensor {\n          sensor-path \"/qos/interfaces/interface/statistics\";\n          sample-interval
+  60000; // 60 seconds\n        }\n      }\n    }\n  }\n\n  dat...'
+state: OK
+trace_id: tr-cdf57eb55f99f40c15579824cfe5c768
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

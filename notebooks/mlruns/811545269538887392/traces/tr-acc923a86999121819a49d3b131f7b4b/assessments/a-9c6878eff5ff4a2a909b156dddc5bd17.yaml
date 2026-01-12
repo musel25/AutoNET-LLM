@@ -1,0 +1,22 @@
+assessment_id: a-9c6878eff5ff4a2a909b156dddc5bd17
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:51.728Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:13:51.728Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004992'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.130),
+  and port (57500). The encoding self-describing-gpb is also correct. Sensor-paths
+  are relevant to OSPFv3 operational state, covering areas, interfaces, and neighbors,
+  though the candidate omits the VRF level present in the expectation. Naming and
+  ordering differ but are acceptable. Sample interval matches the requested 30 seconds.
+  Overall, the config meets the hard requirements and is functionally appropriate,
+  with minor deviations in sensor-path hierarchy and naming.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3c31138dcc4cef5d
+trace_id: tr-acc923a86999121819a49d3b131f7b4b
+valid: true

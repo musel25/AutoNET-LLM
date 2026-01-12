@@ -1,0 +1,1987 @@
+trace_id,prompt,expected,candidate,score,rationale,system_prompt_variant,vector_db,top_k,temperature,model_chat,model_embed
+tr-4733b6f9fdcdafb954fb6afdec01f350,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for SR-TE / XTC operational monitoring (policies + forwarding + SRMS). Use gRPC with no TLS. Telemetry server is 192.0.2.119 port 57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group SRTE-XTC-MONITOR
+  sensor-path Cisco-IOS-XR-performance-measurement-oper:performance-measurement/nodes/node/sr-policies/sr-policy-details/sr-policy-detail
+  sensor-path Cisco-IOS-XR-mpls-te-oper:mpls-te/sr-te/policies/policy
+  sensor-path Cisco-IOS-XR-mpls-te-oper:mpls-te/sr-te/forwarding/forwarding-entries/forwarding-entry
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.119
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-SRTE-XTC
+  sensor-group-id SRTE-XTC-MONITOR sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.3,"The candidate config correctly uses the specified IP (192.0.2.119), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements. However, the sensor-paths are from different operational models (performance-measurement, mpls-te) rather than the expected XTC, forwarding, and SRMS models. The sensor-paths are related to SR-TE but not the exact or clearly relevant ones requested, which reduces the score significantly. Naming and ordering differences are acceptable.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-d3fc0828d69c030eb3318d4ffbe2dc7e,"Create Cisco IOS XR 7.0.1 telemetry model-driven config to stream NCS4K frequency synchronization operational data (summary, SSM, interface data). Use gRPC no TLS to 192.0.2.118:57500.",,"telemetry model-driven
+ sensor-group FREQSYNC-OP
+  sensor-path Cisco-IOS-XR-ncs4k-freqsync-oper:frequency-synchronization/summary
+  sensor-path Cisco-IOS-XR-ncs4k-freqsync-oper:frequency-synchronization/ssm
+  sensor-path Cisco-IOS-XR-ncs4k-freqsync-oper:frequency-synchronization/interface-data
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.118
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-FREQSYNC-OP
+  sensor-group-id FREQSYNC-OP sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.7,"The candidate config correctly uses gRPC no-tls, IP 192.0.2.118, and port 57500, matching the hard requirements. The encoding self-describing-gpb is also correct. Sensor paths mostly align with the requested data (summary, ssm, interface data), though the candidate uses 'ssm' instead of 'nodes/node/ssm-summary' and 'interface-data' instead of 'interface-datas/interface-data', which is a minor deviation but still related. Naming and ordering differ but are acceptable. Sample interval differs (30000 vs 60000) which is leniently accepted. Overall, the config meets the core requirements with minor sensor-path path differences.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-6e710a5bc78730d010e01235f4f31c01,"Generate Cisco IOS XR 7.0.1 model-driven telemetry configuration for PTP operational data (global summary, node summary, packet counters). Use gRPC with no TLS. Collector is 192.0.2.117 port 57500.",,"telemetry model-driven
+ sensor-group PTP-OPERATIONAL
+  sensor-path /ptp/oper/global-summary
+  sensor-path /ptp/oper/node-summary
+  sensor-path /ptp/oper/packet-counters
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.117
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-PTP-OPERATIONAL
+  sensor-group-id PTP-OPERATIONAL sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.3,"The candidate config correctly uses the specified IP (192.0.2.117), port (57500), and transport protocol (grpc no-tls) with the correct encoding (self-describing-gpb). However, the sensor-paths are not aligned with the expected model-driven telemetry paths for PTP operational data; they are generic and lack the Cisco IOS XR specific module prefixes and correct hierarchy. The sensor-group and destination-group names differ but that is acceptable. The sample-interval is present but not critical. Overall, the key hard requirements are met except for the sensor-paths, which are only loosely related, resulting in a low score.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-4fdd537f03169314b8f93990d99bb2f7,Create Cisco IOS XR 7.0.1 telemetry model-driven configuration for IPv6 Neighbor Discovery operational monitoring (neighbors + interfaces). Use gRPC no TLS to 192.0.2.116 port 57500.,,"telemetry model-driven
+ sensor-group IPV6-ND-OPER
+  sensor-path Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/neighbors/neighbor
+  sensor-path Cisco-IOS-XR-ipv6-nd-oper:ipv6-node-discovery/interfaces/interface
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.116
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-IPV6-ND-OPER
+  sensor-group-id IPV6-ND-OPER sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.7,"The candidate config correctly uses gRPC no-tls, the correct IP (192.0.2.116), and port (57500), and encoding self-describing-gpb, meeting the hard requirements. The sensor-paths are related to IPv6 Neighbor Discovery operational data but differ from the expected more detailed paths. The candidate's sensor-paths are less specific and omit some expected nodes and interfaces details. Naming and ordering differences are acceptable. Overall, the config is functional but less comprehensive than expected.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-5657faac7b9b478e6a66d983841c13bd,I need Cisco IOS XR 7.0.1 model-driven telemetry config for NTP operational health (peer status + associations). Use gRPC no TLS to collector 192.0.2.115:57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group NTP-HEALTH
+  sensor-path /ntp/nodes/node/status
+  sensor-path /ntp/nodes/node/associations
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.115
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-NTP-HEALTH
+  sensor-group-id NTP-HEALTH sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.115), and port (57500), and includes relevant sensor-paths for NTP status and associations. However, it omits the detailed associations sensor-path and the full YANG model prefix in sensor-paths, which are present in the expectation. Naming differences in sensor-group and subscription are acceptable. Overall, the config meets the hard requirements but is slightly incomplete in sensor-path detail.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-f49bccea5a0b97d82377d1d41c28adb8,Generate Cisco IOS XR 7.0.1 model-driven telemetry configuration to monitor ARP operational state and statistics (including ARP-GMP VRF info). Use gRPC with no TLS. Telemetry collector is 192.0.2.110 port 57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group ARP-STATE-STATS
+  sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/summary
+  sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/gmp/vrfs/vrf
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.110
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-ARP-STATE-STATS
+  sensor-group-id ARP-STATE-STATS sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.110), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). It includes relevant sensor-paths for ARP summary and ARP-GMP VRF info, which aligns with the request to monitor ARP operational state and statistics including ARP-GMP VRF info. However, the sensor-paths differ from the reference, which uses more granular node-specific ARP stats and status info, while the candidate uses summary and gmp/vrfs/vrf paths. The naming and ordering differences are acceptable. Overall, the candidate meets the hard requirements and is relevant, but the sensor-paths are not an exact match to the reference.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-632483d0712b4ae345c4f23d79992a28,Create Cisco IOS XR 7.0.1 telemetry model-driven configuration that exports interface generic counters and QoS policy-map stats to TWO collectors (primary + backup). Use gRPC with no TLS. Primary collector is 192.0.2.139:57500 and backup collector is 192.0.2.140:57500. Sample interfaces every 30s and QoS every 60s. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group IF-GENERIC-COUNTERS
+  sensor-path Cisco-IOS-XR-infra-statsd-oper:interfaces/interface/statistics/generic-counters
+ !
+ sensor-group QOS-POLICY-STATS
+  sensor-path Cisco-IOS-XR-qos-ma-sat-oper:qos/interfaces/interface/output/service-policy-names/service-policy-instance/statistics
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.139
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+  !
+  address-family ipv4
+   destination 192.0.2.140
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+  !
+ subscription SUB-IF-GENERIC-COUNTERS
+  sensor-group-id IF-GENERIC-COUNTERS sample-interval 30000
+  destination-group-id DG-GRPC
+ !
+ subscription SUB-QOS-POLICY-STATS
+  sensor-group-id QOS-POLICY-STATS sample-interval 60000
+  destination-group-id DG-GRPC
+ !",0.7,"The candidate config correctly uses gRPC no-tls, the specified IPs and ports for primary and backup collectors, and appropriate sample intervals (30s for interfaces, 60s for QoS). Sensor-paths are relevant but differ from the reference; candidate uses interface generic counters and QoS policy-map stats, which aligns with the request, though the reference includes more detailed and additional sensor-paths. The candidate combines both collectors in one destination-group, while the reference separates primary and backup into distinct destination-groups and subscriptions. Overall, the core requirements are met, but some structural and sensor-path differences reduce the score.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-f910f68acb6d9303471c79a72f2b3f5b,Generate a single Cisco IOS XR 7.0.1 telemetry configuration to stream BOTH (1) ARP entries/summary and (2) LLDP neighbors/interface state to the same collector. Use gRPC with no TLS. Collector is 192.0.2.138:57500. Sample ARP every 60s and LLDP every 30s.,,"telemetry model-driven
+ sensor-group ARP-LLDP
+  sensor-path /arp-oper:arp/entries/entry
+  sensor-path /arp-oper:arp/summary
+  sensor-path /lldp-snoop-data/ethernet-controller-names/ethernet-controller-name
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.138
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-ARP
+  sensor-group-id ARP-LLDP sample-interval 60000
+  destination-group-id DG-GRPC
+ !
+ subscription SUB-LLDP
+  sensor-group-id ARP-LLDP sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.6,"The candidate config correctly uses gRPC no-tls, the correct IP (192.0.2.138), and port (57500), and includes both ARP and LLDP sensor-paths. However, the sensor-paths are not fully aligned with the expected IOS XR 7.0.1 model paths; the candidate uses generic or incomplete paths (/arp-oper:arp/entries/entry and /lldp-snoop-data/ethernet-controller-names/ethernet-controller-name) rather than the detailed node-based paths in the expectation. Also, the candidate combines both ARP and LLDP into a single sensor-group, whereas the expectation uses separate sensor-groups for ARP and LLDP. Sample intervals are correct per the request. Overall, the config is functional but not fully aligned with the expected IOS XR telemetry model and best practices, so a partial score is appropriate.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-474e45dae49d4233a28be0b56c86131a,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for VRRP operational monitoring (summary + IPv4/IPv6 virtual routers). Use gRPC with no TLS. Destination is 192.0.2.114 port 57500.,,"telemetry model-driven
+ sensor-group VRRP-OPER
+  sensor-path Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/summary
+  sensor-path Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv4-virtual-routers/ipv4-virtual-router
+  sensor-path Cisco-IOS-XR-ipv4-vrrp-oper:vrrp/ipv6-virtual-routers/ipv6-virtual-router
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.114
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-VRRP-OPER
+  sensor-group-id VRRP-OPER sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the required IP (192.0.2.114), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sensor paths mostly match the expected ones, but the candidate uses 'ipv4-virtual-routers/ipv4-virtual-router' and 'ipv6-virtual-routers/ipv6-virtual-router' instead of the expected 'ipv4/virtual-routers' and 'ipv6/virtual-routers' paths, which is a minor discrepancy but still related. The destination group and subscription names differ but this is acceptable. Overall, the config meets the hard requirements with minor sensor-path differences, so a high score is given.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-3e6954dd3ceea6320b8d945b5fe52f78,Create Cisco IOS XR 7.0.1 model-driven telemetry configuration to monitor RSVP operational data (including ISSU status and standby). Use gRPC no TLS to 192.0.2.113:57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group RSVP-OPER
+  sensor-path Cisco-IOS-XR-ip-rsvp-oper:rsvp
+  sensor-path Cisco-IOS-XR-ip-rsvp-oper:rsvp-standby
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.113
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-RSVP-OPER
+  sensor-group-id RSVP-OPER sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses gRPC no TLS to 192.0.2.113:57500 with the right encoding and transport. It includes relevant sensor-paths for RSVP and standby, but misses the specific ISSU status sensor-path requested. Naming and ordering differences are acceptable. Sample-interval differs but is not critical. Overall, the config is mostly correct but incomplete regarding ISSU status.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-5ac2be635f55905d89e65ceb86ff7f28,"Generate Cisco IOS XR 7.0.1 MDT telemetry configuration for MPLS LSD operational data (clients, interfaces, and label-range). Use gRPC with no TLS. Collector 192.0.2.112 port 57500.",,"telemetry model-driven
+ sensor-group MPLS-LSD-OP
+  sensor-path /mpls-lsd-nodes/mpls-lsd-node/mpls-lsd-client
+  sensor-path /mpls-lsd-nodes/mpls-lsd-node/mpls-lsd-interface
+  sensor-path /mpls-lsd-nodes/mpls-lsd-node/mpls-lsd-label-range
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.112
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-MPLS-LSD-OP
+  sensor-group-id MPLS-LSD-OP sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.112), port (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements. The sensor-paths are related to MPLS LSD operational data but use different paths and naming conventions compared to the reference, which uses more explicit Cisco IOS XR model paths. The candidate's sensor-paths are valid but less specific. The subscription and destination group names differ but this is acceptable. Overall, the config is functional and aligned with the request, with minor deviations in sensor-path specificity and naming.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-9132bf838c0c70cc5411569a340741c0,Create Cisco IOS XR 7.0.1 telemetry configuration to monitor BGP VPNv4/VPNv6 operational views (L3VPN): per-VRF neighbor/session state and AFI/SAFI summary. Use gRPC with no TLS. Telemetry server is 192.0.2.137 port 57500. Choose relevant sensor-paths and sample every 60 seconds.,,"telemetry model-driven
+ sensor-group BGP-VPNV4-VPNV6
+  sensor-path /l3vpn/vrfs/vrf/bgp/instance/instance-active/neighbor-summaries/neighbor-summary
+  sensor-path /l3vpn/vrfs/vrf/bgp/instance/instance-active/afi-safis/afi-safi
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.137
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-BGP-VPNV4-VPNV6
+  sensor-group-id BGP-VPNV4-VPNV6 sample-interval 60000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.137), port (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The sample interval is set to 60000 ms (60 seconds) as requested. Sensor-paths are related to BGP VPNv4/VPNv6 operational data, focusing on neighbor summaries and AFI/SAFI summaries, which aligns with the user's request for per-VRF neighbor/session state and AFI/SAFI summary. However, the sensor-paths differ from the reference, which uses more specific Cisco IOS XR model paths with explicit namespaces, while the candidate uses a more generic path under /l3vpn/vrfs/vrf/bgp/instance/instance-active. This difference is acceptable but slightly less precise. Naming conventions for sensor-group and destination-group differ but are not penalized. Overall, the candidate meets the hard requirements and is relevant to the request, meriting a high score but not perfect due to sensor-path differences.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-56a7d59c360588c1d51044329940e0d2,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor telemetry/MDT operational health itself: active subscriptions, destination states, and internal counters (drops/errors). Use gRPC with no TLS. Collector 192.0.2.136 port 57500. Sample every 30 seconds.",,"telemetry model-driven
+ sensor-group TELEMETRY-HEALTH
+  sensor-path telemetry-model-driven-oper:telemetry-model-driven/subscriptions/subscription
+  sensor-path telemetry-model-driven-oper:telemetry-model-driven/destination-groups/destination-group
+  sensor-path telemetry-model-driven-oper:telemetry-model-driven/internal-counters
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.136
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-TELEMETRY-HEALTH
+  sensor-group-id TELEMETRY-HEALTH sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.9,"The candidate config matches the hard requirements: correct IP (192.0.2.136), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample interval is 30000 ms as requested. Sensor paths are very similar and relevant to telemetry/MDT operational health, though slightly different in naming and exact paths (e.g., 'internal-counters' vs 'counters'). Names and ordering differ but are acceptable. Overall, the config is correct and functional with minor naming differences.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-b8d3c3223a35aba58166506aa8b17366,Create Cisco IOS XR 7.0.1 telemetry model-driven config to stream IPv4 ACL and prefix-list operational data (counters/entries and OOR details). Use gRPC no TLS to 192.0.2.111:57500. Pick relevant sensor-paths.,,"telemetry model-driven
+ sensor-group ACL-PL-OPDATA
+  sensor-path Cisco-IOS-XR-ipv4-acl-oper:access-lists/access-list/access-list-entries/access-list-entry
+  sensor-path Cisco-IOS-XR-ipv4-acl-oper:access-lists/access-list/oor
+  sensor-path Cisco-IOS-XR-ipv4-prefix-list-oper:prefix-lists/prefix-list/prefix-list-entries/prefix-list-entry
+  sensor-path Cisco-IOS-XR-ipv4-prefix-list-oper:prefix-lists/prefix-list/oor
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.111
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-ACL-PL-OPDATA
+  sensor-group-id ACL-PL-OPDATA sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses gRPC no-tls, the correct IP (192.0.2.111), and port (57500), and self-describing-gpb encoding as required. It includes relevant sensor-paths for IPv4 ACL and prefix-list operational data including counters and OOR details, though the exact sensor-paths differ from the reference but are still related and valid. The sensor-group and subscription names differ but this is acceptable. Overall, the config meets the hard requirements and captures the requested data, so it scores high but not perfect due to differences in sensor-path structure and naming.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-d10c5ddb3014936cb86bf63851ba2bcd,Create Cisco IOS XR 7.0.1 telemetry configuration to monitor syslog operational state: logging status/config summary plus recent message counters. Use gRPC with no TLS. Server 192.0.2.135 port 57500. Choose relevant sensor-paths and sample every 2 minutes.,,"telemetry model-driven
+ sensor-group SYSLOG-STATE
+  sensor-path Cisco-IOS-XR-infra-syslog-oper:syslog/logging-status
+  sensor-path Cisco-IOS-XR-infra-syslog-oper:syslog/message-counters/recent
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.135
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-SYSLOG-STATE
+  sensor-group-id SYSLOG-STATE sample-interval 120000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses gRPC with no TLS, the specified IP 192.0.2.135, and port 57500, matching the hard requirements. The encoding is self-describing-gpb as expected. The sample interval is 120000 ms (2 minutes), which is acceptable. The sensor-paths chosen are relevant to syslog operational state, focusing on logging status and recent message counters, which aligns with the user's request for logging status/config summary plus recent message counters. The reference config uses slightly different sensor-paths (syslog/status, syslog/logging, syslog/statistics) but the candidate's sensor-paths are related and appropriate. Minor differences in sensor-group and destination-group names and ordering are acceptable. Overall, the candidate meets the core requirements with relevant sensor-paths, so a high score is justified.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-93bef4c88a3e30774a22ae85d526169f,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for IP SLA operational monitoring: configured operations, latest results, and summary statistics. Use gRPC with no TLS. Telemetry collector is 192.0.2.134 on port 57500. Sample every 30 seconds.",,"telemetry model-driven
+ sensor-group IP-SLA-OPS
+  sensor-path /Cisco-IOS-XR-man-ipsla-oper:ip-sla/operation/operation
+  sensor-path /Cisco-IOS-XR-man-ipsla-oper:ip-sla/operation/latest-results/latest-result
+  sensor-path /Cisco-IOS-XR-man-ipsla-oper:ip-sla/operation/summary-statistics/summary-statistic
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.134
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-IP-SLA-OPS
+  sensor-group-id IP-SLA-OPS sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.9,"The candidate config correctly uses the specified IP (192.0.2.134), port (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The sensor-paths are relevant to IP SLA operational monitoring, though the exact model names differ slightly from the expectation but are clearly related. Sample interval is correctly set to 30000 ms (30 seconds). Minor differences in naming and sensor-path details do not affect the core correctness.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-dc690bb16b4862712f37e19d284c0934,"Create Cisco IOS XR 7.0.1 telemetry configuration to monitor Ethernet CFM (Connectivity Fault Management) OAM operational data: maintenance domains, MEP database/status, and CFM counters/statistics. Use gRPC with no TLS. Server 192.0.2.133 port 57500. Sample every 60 seconds.",,"telemetry model-driven
+ sensor-group ETHERNET-CFM
+  sensor-path Cisco-IOS-XR-ethernet-cfm-oper:ethernet-cfm/maintenance-domains/maintenance-domain
+  sensor-path Cisco-IOS-XR-ethernet-cfm-oper:ethernet-cfm/mep-database/mep
+  sensor-path Cisco-IOS-XR-ethernet-cfm-oper:ethernet-cfm/counters/statistics
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.133
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-ETHERNET-CFM
+  sensor-group-id ETHERNET-CFM sample-interval 60000
+  destination-group-id DG-GRPC
+ !",0.7,"The candidate config correctly uses gRPC no-tls, IP 192.0.2.133, port 57500, and self-describing-gpb encoding as required. The sample interval is 60000 ms (60 seconds), matching the request. However, the sensor-paths differ from the expectation: candidate uses 'ethernet-cfm/maintenance-domains/maintenance-domain', 'mep-database/mep', and 'counters/statistics' while expectation uses 'cfm/nodes/node/maintenance-domains', 'cfm/nodes/node/meps', and 'cfm/nodes/node/statistics'. The candidate's sensor-paths are related to Ethernet CFM operational data but do not exactly match the expected paths, which may affect data granularity or structure. Naming and ordering differences are acceptable. Overall, the config meets the hard requirements but sensor-paths are not fully aligned, so partial credit is given.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-caad3f193988c519f0e33a18be5242d3,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for PTP (Precision Time Protocol) operational monitoring: clock, port state, and foreign-master/best-master info. Use gRPC with no TLS. Collector 192.0.2.132:57500. Sample every 30 seconds.",,"telemetry model-driven
+ sensor-group PTP-OPER
+  sensor-path Cisco-IOS-XR-ptp-oper:ptp/clock
+  sensor-path Cisco-IOS-XR-ptp-oper:ptp/port-state
+  sensor-path Cisco-IOS-XR-ptp-oper:ptp/foreign-master
+  sensor-path Cisco-IOS-XR-ptp-oper:ptp/best-master
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.132
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-PTP-OPER
+  sensor-group-id PTP-OPER sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.132), port (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The sensor paths mostly match the expected PTP operational data, including clock and foreign-master info. However, the candidate uses 'port-state' and 'best-master' sensor paths instead of the expected 'ports' and 'foreign-masters', which may be slightly different but still related to PTP monitoring. The destination-group name differs but this is acceptable. Sample interval and subscription details are correct. Overall, the config meets the hard requirements with minor sensor-path naming differences, so a high score is given.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-0ec622ffb9baef1c28c87893c5fd83d7,"Create Cisco IOS XR 7.0.1 telemetry configuration to stream NTP operational state: clock status, associations/peers, and NTP statistics. Use gRPC with no TLS. Server 192.0.2.131 port 57500. Choose relevant sensor-paths and sample every 60 seconds.",,"telemetry model-driven
+ sensor-group NTP-STATE
+  sensor-path /ntp/nodes/node/status
+  sensor-path /ntp/nodes/node/associations
+  sensor-path /ntp/nodes/node/associations-detail
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.131
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-NTP-STATE
+  sensor-group-id NTP-STATE sample-interval 60000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.131), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample interval is 60000 ms (60 seconds) as requested. Sensor-paths are relevant to NTP operational state, including clock status and associations, but the candidate includes 'associations-detail' instead of 'statistics' as in the expectation. The candidate also omits the explicit YANG model prefix (Cisco-IOS-XR-ip-ntp-oper) in sensor-paths, which is acceptable but noted. Naming differences in sensor-group and destination-group are acceptable. Overall, the config meets the hard requirements with minor deviations in sensor-path details.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-05033db6c9a461b1284ed9a48aa688b8,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor OSPFv3 (IPv6 OSPF) operational state: areas, interfaces, and neighbors. Use gRPC with no TLS. Telemetry collector is 192.0.2.130 on port 57500. Choose relevant sensor-paths and sample every 30 seconds.",,"telemetry model-driven
+ sensor-group OSPFV3-STATE
+  sensor-path Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/instances/instance/areas/area
+  sensor-path Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/instances/instance/area-interface-all/area-interface/area-interface-briefs/area-interface-brief
+  sensor-path Cisco-IOS-XR-ipv6-ospfv3-oper:ospfv3/instances/instance/neighbors/neighbor
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.130
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-OSPFV3-STATE
+  sensor-group-id OSPFV3-STATE sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.130), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample interval is 30000 ms as requested. Sensor-paths are relevant to OSPFv3 operational state monitoring, covering areas, interfaces, and neighbors, though the exact sensor-paths differ from the reference. The candidate uses 'ospfv3/instances/instance/...' paths while the reference uses 'ospfv3/processes/process/vrfs/vrf/...'. Both are valid for OSPFv3 telemetry but differ in hierarchy and naming. The sensor-group and destination-group names differ but this is acceptable. Overall, the candidate meets the hard requirements and provides relevant sensor-paths, so a high score is justified despite minor differences in sensor-path structure.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-afe98cc977daf2b34189fc48c2801c79,"Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor system resource pressure: CPU utilization, memory utilization, and top processes (process list). Use gRPC with no TLS. Collector 192.0.2.129:57500. Use a 30s sample interval.",,"telemetry model-driven
+ sensor-group SYS-RESOURCE-PRESSURE
+  sensor-path /system-monitoring/cpu-utilization
+  sensor-path /system-monitoring/memory
+  sensor-path /system-monitoring/processes/process
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.129
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-SYS-RESOURCE-PRESSURE
+  sensor-group-id SYS-RESOURCE-PRESSURE sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.129), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample interval is 30000 ms (30s), matching the request. Sensor paths are related to system resource pressure but differ in exact paths and namespaces from the expectation; for example, memory path is /system-monitoring/memory instead of /system-monitoring/memory-utilization, and process path is more specific (/system-monitoring/processes/process) versus the expected /processes. These differences are minor and acceptable as they still monitor CPU, memory, and processes. Naming differences in sensor-group and destination-group are acceptable. Overall, the config meets the hard requirements and is functionally correct with minor deviations in sensor paths.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-6e9af6d0b424293b7277cf12940dbccd,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor optics/transceivers with extra emphasis on thresholds and lane data (so alarms can be detected). Use gRPC with no TLS. Telemetry server 192.0.2.128 port 57500. Sample every 2 minutes.,,"telemetry model-driven
+ sensor-group OPTICS-TRANSCEIVER-THRESHOLDS-LANES
+  sensor-path Cisco-IOS-XR-controller-optics-oper:optics/transceiver
+  sensor-path Cisco-IOS-XR-controller-optics-oper:optics/transceiver/thresholds
+  sensor-path Cisco-IOS-XR-controller-optics-oper:optics/transceiver/lanes
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.128
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-OPTICS-TRANSCEIVER
+  sensor-group-id OPTICS-TRANSCEIVER-THRESHOLDS-LANES sample-interval 120000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.128), port (57500), and encoding (self-describing-gpb). The sample interval is set to 120000 ms (2 minutes) as requested. The sensor-paths focus on optics/transceiver, thresholds, and lanes, which aligns with the user's emphasis on thresholds and lane data for alarms. However, the sensor-paths differ from the reference, which uses optics-oper/optics-ports/optics-port/optics-info and its subpaths. The candidate's sensor-paths are related but not identical, indicating a partial match. Naming and ordering differences are acceptable. Overall, the candidate meets the hard requirements and is relevant to the request but does not exactly match the reference sensor-paths.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-09a90c94e78b1464b56933eeb9cf6269,Create a single Cisco IOS XR 7.0.1 telemetry configuration that streams BOTH (1) interface generic counters and data-rate and (2) BGP neighbor/session operational views to the SAME collector. Use gRPC with no TLS. Collector is 192.0.2.127:57500. Use 30s sampling for interfaces and 15s sampling for BGP.,,"telemetry model-driven
+ sensor-group IF-GEN-COUNTERS
+  sensor-path Cisco-IOS-XR-manageability-perfmgmt-cfg:statistics/generic-counter-interface
+  sensor-path Cisco-IOS-XR-manageability-perfmgmt-cfg:statistics/data-rate
+ !
+ sensor-group BGP-NEIGHBOR-SESSION
+  sensor-path Cisco-IOS-XR-manageability-perfmgmt-cfg:statistics/bgp
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.127
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-IF-GEN-COUNTERS
+  sensor-group-id IF-GEN-COUNTERS sample-interval 30000
+  destination-group-id DG-GRPC
+ !
+ subscription SUB-BGP-NEIGHBOR-SESSION
+  sensor-group-id BGP-NEIGHBOR-SESSION sample-interval 15000
+  destination-group-id DG-GRPC
+ !",0.6,"The candidate config correctly uses the specified IP (192.0.2.127), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements. It defines two sensor groups for interfaces and BGP, and two subscriptions with the correct sample intervals (30s for interfaces, 15s for BGP). However, the sensor-paths used are from a different model (Cisco-IOS-XR-manageability-perfmgmt-cfg) and do not match the expected operational model sensor-paths for interface generic counters/data-rate and BGP neighbor/session views. The sensor-paths are related to performance management but not the requested operational views, which is a partial mismatch. Also, the destination-group name differs but that is acceptable. Overall, the config is functional but does not fully meet the expected sensor-path requirements.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-c3537b0b0af5c0d3fa8600caa21f51d0,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for ISIS deep operational monitoring: adjacencies, interface state, and SPF/summary statistics. Use gRPC with no TLS. Telemetry server is 192.0.2.126 port 57500. Sample every 60 seconds.",,"telemetry model-driven
+ sensor-group ISIS-OPER-MONITORING
+  sensor-path Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/adjacencies/adjacency
+  sensor-path Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/interface-properties/interface-property
+  sensor-path Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/spf-summary
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.126
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-ISIS-OPER-MONITORING
+  sensor-group-id ISIS-OPER-MONITORING sample-interval 60000
+  destination-group-id DG-GRPC
+ !",0.7,"The candidate config correctly uses the specified IP (192.0.2.126), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements. The sensor-paths correspond to ISIS operational data (adjacencies, interface state, SPF summary), which aligns with the user's request for deep operational monitoring. However, the sensor-group and destination-group names differ from the expectation, which is acceptable. The sample interval is 60000 ms (60 seconds), matching the request. The only minor issue is that the sensor-paths differ slightly from the reference, which uses neighbors, interfaces, and statistics, but the candidate's paths are related and relevant to ISIS operational monitoring, so this is acceptable.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-6f7c552d1253d3000c9c2d776896ca46,"Create Cisco IOS XR 7.0.1 telemetry configuration to monitor LDP at higher fidelity: LDP neighbors, label bindings, and per-node LDP stats. Use gRPC with no TLS. Collector 192.0.2.125 on port 57500. Sample every 60 seconds.",,"telemetry model-driven
+ sensor-group LDP-MONITOR
+  sensor-path Cisco-IOS-XR-infra-rcmd-oper:ldp/sessions/session
+  sensor-path Cisco-IOS-XR-infra-rcmd-oper:ldp/remote-lfa-s/remote-lfa
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.125
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-LDP-MONITOR
+  sensor-group-id LDP-MONITOR sample-interval 60000
+  destination-group-id DG-GRPC
+ !",0.3,"The candidate config uses the correct IP (192.0.2.125), port (57500), and transport protocol (grpc no-tls) with the correct encoding (self-describing-gpb), meeting the hard requirements. However, the sensor-paths are incorrect and unrelated to the expected LDP neighbors, label bindings, and per-node LDP stats. The candidate uses 'Cisco-IOS-XR-infra-rcmd-oper:ldp/sessions/session' and 'remote-lfa' which are unrelated to the expected 'Cisco-IOS-XR-mpls-ldp-oper:mpls-ldp/ldp/nodes/node/neighbors', 'bindings', and 'statistics'. The sensor-group and destination-group names differ but that is acceptable. Sample interval is correct. Due to incorrect sensor-paths, the score is low despite correct transport and destination details.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-759311b357193ac1a9d0c80fd85f7ed9,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for platform inventory + hardware state (FRU inventory entities + operational status). Use gRPC with no TLS. Server 192.0.2.124 port 57500. Use a 2-minute sample interval.,,"telemetry model-driven
+ sensor-group PLATFORM-HW-STATE
+  sensor-path Cisco-IOS-XR-plat-chas-invmgr-oper:platform-inventory/fru
+  sensor-path Cisco-IOS-XR-plat-chas-invmgr-oper:platform-hardware-state/fru-oper
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.124
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-PLATFORM-HW-STATE
+  sensor-group-id PLATFORM-HW-STATE sample-interval 120000
+  destination-group-id DG-GRPC
+ !",0.7,"The candidate config correctly uses gRPC with no TLS, the correct IP address (192.0.2.124), and port (57500), and sets the sample interval to 120000 ms (2 minutes), meeting the hard requirements. The encoding is self-describing-gpb as expected. However, the sensor paths differ: the candidate uses 'platform-inventory/fru' and 'platform-hardware-state/fru-oper' while the expectation uses 'inventory/entities', 'inventory/summary', and 'platforms/platform'. These sensor paths are related to platform inventory and hardware state but are not the exact expected paths, indicating partial but not full alignment with the request. Naming differences and ordering are acceptable. Overall, the config is mostly correct but the sensor paths do not fully match the expected ones.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-d29e50a55db179fe3873356ad99a14c0,"Create Cisco IOS XR 7.0.1 telemetry configuration to monitor RSVP-TE operational state: RSVP interfaces, neighbors, and sessions (for signaling health). Use gRPC with no TLS. Telemetry server is 192.0.2.123 port 57500. Sample every 30 seconds.",,"telemetry model-driven
+ sensor-group RSVP_TE_OPS
+  sensor-path Cisco-IOS-XR-ip-rsvp-oper:rsvp/interfaces/interface
+  sensor-path Cisco-IOS-XR-ip-rsvp-oper:rsvp/neighbors/neighbor
+  sensor-path Cisco-IOS-XR-ip-rsvp-oper:rsvp/sessions/session
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.123
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-RSVP_TE_OPS
+  sensor-group-id RSVP_TE_OPS sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.9,"The candidate config correctly uses the specified IP (192.0.2.123), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample interval is 30000 ms (30 seconds), matching the request. Sensor paths are related to RSVP-TE operational state but use a slightly different model namespace (Cisco-IOS-XR-ip-rsvp-oper vs Cisco-IOS-XR-mpls-rsvp-oper) and include 'interface' vs 'interfaces' and 'neighbor' vs 'neighbors' which is acceptable. Naming differences in sensor-group and destination-group are minor and acceptable. Overall, the config meets the hard requirements and is functionally correct.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-9ee7aa17d1d56cad791aa8b5735c81c9,"Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration for MPLS Traffic Engineering (TE) operational monitoring: tunnel states, tunnel statistics, and TE summary. Use gRPC with no TLS. Collector 192.0.2.122:57500. Use a 60s sample interval.",,"telemetry model-driven
+ sensor-group MPLS-TE-TELEMETRY
+  sensor-path /mpls-te-oper:mpls-te/tunnel-states
+  sensor-path /mpls-te-oper:mpls-te/tunnel-statistics
+  sensor-path /mpls-te-oper:mpls-te/te-summary
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.122
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-MPLS-TE
+  sensor-group-id MPLS-TE-TELEMETRY sample-interval 60000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.122), port (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), fulfilling the hard requirements. The sample interval is correctly set to 60000 ms (60s). Sensor paths are relevant to MPLS TE telemetry but differ in naming and exact paths compared to the reference; the candidate uses '/mpls-te-oper:mpls-te/tunnel-states' and '/mpls-te-oper:mpls-te/te-summary' instead of the reference's 'Cisco-IOS-XR-mpls-te-oper:mpls-te/tunnels' and '.../summary'. While related, the sensor paths are not exact matches and the sensor-group and destination-group names differ, which is acceptable. Overall, the config meets the core requirements with minor deviations in sensor path naming and grouping.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-7f91a10fbc801adb29989c9fa699850a,Create Cisco IOS XR 7.0.1 telemetry configuration to stream IPv4 ARP operational data (ARP entries + summary + per-node stats). Use gRPC with no TLS. Server 192.0.2.121 port 57500. Pick relevant sensor-paths and use 60s sampling.,,"telemetry model-driven
+ sensor-group ARP-OPER
+  sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/entries/entry
+  sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/summary
+  sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/traffic-node
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.121
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-ARP-OPER
+  sensor-group-id ARP-OPER sample-interval 60000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.121), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sensor-paths are relevant to IPv4 ARP operational data but differ in structure from the reference, using 'arp/entries/entry', 'arp/summary', and 'arp/traffic-node' instead of 'arp/nodes/node/entries', 'arp/nodes/node/summary', and 'arp/nodes/node/statistics'. This is a minor deviation but still related. The sample-interval is correctly set to 60000 ms (60s). Naming differences in destination-group and subscription are acceptable. Overall, the config meets the hard requirements with slight sensor-path variations, warranting a high but not perfect score.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-3309873240491d6c816c56ab71a71b8e,Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor LLDP operational state (neighbors + interface LLDP status + counters). Use gRPC with no TLS. Telemetry collector is 192.0.2.120 on port 57500. Choose relevant sensor-paths and use a 30s sample interval.,,"telemetry model-driven
+ sensor-group LLDP-STATE
+  sensor-path lldp-snoop-data/ethernet-controller-names/ethernet-controller-name
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.120
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-LLDP-STATE
+  sensor-group-id LLDP-STATE sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.6,"The candidate config correctly uses the specified IP (192.0.2.120), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements. The sample interval is also set to 30000 ms as requested. However, the sensor-paths in the candidate config are less comprehensive and do not match the expected detailed LLDP operational paths (neighbors, interfaces, statistics) from the reference. The candidate uses a single sensor-path 'lldp-snoop-data/ethernet-controller-names/ethernet-controller-name' which is related but not fully aligned with the expected sensor-paths. Naming differences and ordering are acceptable, but the sensor-path coverage is incomplete, leading to a moderate penalty.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-3aff94a2c49b76bbba0221336c181530,Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor CPU and memory operational utilization (processes and summary). Use gRPC with no TLS. Telemetry server 192.0.2.119 port 57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group CPU-MEMORY-UTILIZATION
+  sensor-path /system-monitoring/cpu-utilization
+  sensor-path /rcmd/memory
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.119
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-CPU-MEMORY
+  sensor-group-id CPU-MEMORY-UTILIZATION sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.6,"The candidate config correctly uses the specified IP (192.0.2.119), port (57500), and transport protocol (grpc no-tls) with the correct encoding (self-describing-gpb). However, the sensor-paths are not fully aligned with the expected ones. The candidate uses /system-monitoring/cpu-utilization and /rcmd/memory, which are partially relevant but do not include the process-level CPU and memory utilization paths as in the expectation. The expected config includes specific Cisco IOS XR model paths for processes and memory utilization, which are more precise and relevant. The candidate's sensor-paths are somewhat related but not fully appropriate, leading to a moderate score.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-d2c1827e6f0cfdccce80af8d87e4e5e0,"Generate Cisco IOS XR 7.0.1 telemetry configuration for LACP/EtherChannel operational monitoring (bundles, members, counters). Use gRPC with no TLS. Telemetry server is 192.0.2.118 on port 57500. Choose relevant sensor-paths.",,"telemetry model-driven
+ sensor-group LACP-OPERATIONAL
+  sensor-path Cisco-IOS-XR-bundlemgr-cfg:lacp
+  sensor-path Cisco-IOS-XR-bundlemgr-cfg:lacp/cisco-extensions
+  sensor-path Cisco-IOS-XR-bundlemgr-cfg:lacp/timeout
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.118
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-LACP-OPERATIONAL
+  sensor-group-id LACP-OPERATIONAL sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.3,"The candidate config correctly uses gRPC no-tls, IP 192.0.2.118, and port 57500, matching the hard requirements. However, the sensor-paths are from the configuration model (Cisco-IOS-XR-bundlemgr-cfg) rather than the operational model (Cisco-IOS-XR-bundlemgr-oper and Cisco-IOS-XR-lacp-oper) as expected. The sensor-paths in the candidate are related to LACP but do not match the operational monitoring paths requested. Naming differences in sensor-group and destination-group are acceptable. Overall, the config meets transport and destination requirements but the sensor-paths are not aligned with the operational monitoring intent, resulting in a low score.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-4e2ff5fa359068fe336b3584f99032b1,Create Cisco IOS XR 7.0.1 telemetry model-driven configuration for VRF operational monitoring (VRF state and route-targets). Use gRPC with no TLS. Telemetry server 192.0.2.117 port 57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group VRF-OPER-MONITOR
+  sensor-path Cisco-IOS-XR-infra-rsi-cfg:vrfs/vrf/state
+  sensor-path Cisco-IOS-XR-infra-rsi-cfg:vrfs/vrf/route-targets
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.117
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-VRF-OPER-MONITOR
+  sensor-group-id VRF-OPER-MONITOR sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.6,"The candidate config correctly uses the specified IP (192.0.2.117), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements. However, the sensor-paths are from the configuration model (Cisco-IOS-XR-infra-rsi-cfg) rather than the operational model (Cisco-IOS-XR-infra-rsi-oper) as requested, and the paths are less comprehensive, missing some relevant operational data like 'afs/af'. The sensor-group and destination-group names differ but that is acceptable. Sample-interval differs but is not penalized. Overall, the config is functional but does not fully meet the operational monitoring intent.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-f0d204145277804aa252022fcd13119f,"Generate Cisco IOS XR 7.0.1 telemetry configuration for multicast (PIM/IGMP) operational monitoring (neighbors, groups, interfaces). Use gRPC with no TLS. Server 192.0.2.116 port 57500. Choose relevant sensor-paths.",,"telemetry model-driven
+ sensor-group MULTICAST-OP
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/groups/group
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/summary
+  sensor-path Cisco-IOS-XR-ipv4-igmp-oper:igmp/active/default-context/interfaces/interface
+  sensor-path Cisco-I",0.6,"The candidate config uses the correct IP (192.0.2.116), port (57500), and transport protocol (grpc no-tls) as requested, fulfilling the hard requirements. However, it only includes IGMP sensor-paths repeatedly and omits PIM sensor-paths, which are relevant for multicast operational monitoring as per the request. The sensor-group and destination-group names differ but that is acceptable. The excessive repetition of the same sensor-paths is unnecessary and likely an error. Overall, the config partially meets the requirements but misses key sensor-paths for PIM and multicast interfaces, so the score is moderate.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-f435cd63d7fa915e5934ccf384985471,"Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor NetFlow/flow monitor operational statistics (exporter, cache, drops). Use gRPC with no TLS. Telemetry server 192.0.2.115 port 57500. Choose relevant sensor-paths.",,"telemetry model-driven
+ sensor-group NETFLOW-OPER-STATS
+  sensor-path Cisco-IOS-XR-dnx-netflow-oper:net-flow/flow-monitor/exporter
+  sensor-path Cisco-IOS-XR-dnx-netflow-oper:net-flow/flow-monitor/cache
+  sensor-path Cisco-IOS-XR-dnx-netflow-oper:net-flow/flow-monitor/drops
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.115
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-NETFLOW-OPER
+  sensor-group-id NETFLOW-OPER-STATS sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.7,"The candidate config correctly uses the specified IP (192.0.2.115), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements. The sensor-paths are relevant to NetFlow operational statistics (exporter, cache, drops) as requested, though they differ from the reference paths which include flow and exporters under different modules. The candidate's sensor-paths are valid and related to NetFlow monitoring, so no penalty for unrelated paths. Sample-interval differs (30000 vs 60000) but this is acceptable. Overall, the candidate meets the core requirements with minor differences in sensor-paths and naming.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-357f538a7b81a4f707b12f20b234adf6,Generate Cisco IOS XR 7.0.1 telemetry configuration for ACL operational counters (hit counts per ACE and interface bindings). Use gRPC with no TLS. Server 192.0.2.114 port 57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group ACL-COUNTERS
+  sensor-path Cisco-IOS-XR-tty-server-oper:tty/console-nodes/console-node/console-line/console-statistics/aaa
+  sensor-path Cisco-IOS-XR-tty-server-oper:tty/console-nodes/console-node/console-line/console-statistics/general-statistics
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.114
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-ACL-COUNTERS
+  sensor-group-id ACL-COUNTERS sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.0,"The candidate config uses sensor-paths unrelated to ACL operational counters; it monitors console statistics instead. Although IP, port, transport, and encoding match the requirements, the sensor-paths do not correspond to ACL hit counts or interface bindings as requested.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-b69760e25262e97f4e0b19a7077fb636,"Create Cisco IOS XR 7.0.1 telemetry model-driven configuration to monitor QoS policy-map statistics (interfaces, class counters, drops). Use gRPC with no TLS. Telemetry server is 192.0.2.113 on port 57500. Choose relevant sensor-paths.",,"telemetry model-driven
+ sensor-group QOS-POLICY-STATS
+  sensor-path Cisco-IOS-XR-qos-ma-sat-cfg:qos
+  sensor-path Cisco-IOS-XR-qos-ma-sat-cfg:qos/output
+  sensor-path Cisco-IOS-XR-qos-ma-sat-cfg:qos/input
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.113
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-QOS-POLICY-STATS
+  sensor-group-id QOS-POLICY-STATS sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.4,"The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.113), and port (57500), and the encoding self-describing-gpb, meeting the hard requirements. However, the sensor-paths are from the 'Cisco-IOS-XR-qos-ma-sat-cfg' model which is configuration data, not operational data as requested. The expectation is to monitor QoS policy-map statistics (interfaces, class counters, drops) which are operational data under 'Cisco-IOS-XR-qos-ma-oper'. The candidate's sensor-paths are related to QoS but do not match the operational telemetry paths expected for statistics monitoring, thus only partial credit is given.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-fb050f2f00a974c7589e6c2bf4797a44,Generate Cisco IOS XR 7.0.1 telemetry configuration for CEF/FIB operational monitoring (forwarding entries and statistics). Use gRPC with no TLS. Telemetry server 192.0.2.112 port 57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group CEF-FIB-OPERATIONAL
+  sensor-path Cisco-IOS-XR-fib-oper:fib/nodes/node/protocols/protocol/vrfs/vrf/ipv4-vrf-prefixes/ipv4-vrf-prefix
+  sensor-path Cisco-IOS-XR-fib-oper:fib/nodes/node/protocols/protocol/vrfs/vrf/ipv6-vrf-prefixes/ipv6-vrf-prefix
+  sensor-path Cisco-IOS-XR-fib-oper:fib/nodes/node/protocols/protocol/forwarding-summary
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.112
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-CEF-FIB-OP
+  sensor-group-id CEF-FIB-OPERATIONAL sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.6,"The candidate config correctly uses gRPC with no TLS, the correct IP address (192.0.2.112), and port (57500), and the encoding self-describing-gpb, meeting the hard requirements. However, the sensor-paths differ significantly from the expected ones; the candidate uses Cisco-IOS-XR-fib-oper with specific VRF prefixes and forwarding-summary, while the expectation uses Cisco-IOS-XR-fib-common-oper with protocols, summary, and statistics paths. The sensor-paths are related to FIB/CEF operational data but are not closely matching the expected paths, which is a moderate discrepancy. Naming and sample-interval differences are acceptable. Overall, the config is functional and relevant but not closely aligned with the expected sensor-paths.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-62d534bdff3136be9ff6edc406a35871,Create telemetry model-driven configuration for Cisco IOS XR 7.0.1 to stream routing information base (RIB) summary and route counters (IPv4/IPv6). Use gRPC with no TLS. Telemetry server is 192.0.2.111 port 57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group RIB-STATS
+  sensor-path Cisco-IOS-XR-ip-rib-ipv4-oper:rib/ipv4/rib-summary
+  sensor-path Cisco-IOS-XR-ip-rib-ipv4-oper:rib/ipv6/rib-summary
+  sensor-path Cisco-IOS-XR-ip-rib-ipv4-oper:rib/ipv4/route-counts
+  sensor-path Cisco-IOS-XR-ip-rib-ipv4-oper:rib/ipv6/route-counts
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.111
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-RIB-STATS
+  sensor-group-id RIB-STATS sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.6,"The candidate config correctly uses the specified IP (192.0.2.111), port (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements. However, the sensor-paths are from Cisco-IOS-XR-ip-rib-ipv4-oper and include both IPv4 and IPv6 RIB summaries and route counts, which are related but differ from the expected Cisco-IOS-XR-rib-oper paths focusing on vrfs and summary. The candidate includes route-counts which are not requested, and the sample-interval differs (30000 vs 60000). Naming and ordering differences are acceptable. Overall, the config is relevant but not fully aligned with the expected sensor-paths, resulting in a moderate score.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small
+tr-e0c852ae76a346b0a5fa7d269328df92,Generate Cisco IOS XR 7.0.1 telemetry configuration to monitor L2VPN xconnect/pseudowire operational state. Use gRPC with no TLS. Telemetry server address is 192.0.2.110 with port 57500. Choose relevant sensor-paths.,,"telemetry model-driven
+ sensor-group L2VPN-XCONNECT-STATE
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/xconnects/xconnect
+  sensor-path Cisco-IOS-XR-l2vpn-oper:l2vpn/pseudowires/pseudowire
+ !
+ destination-group DG-GRPC
+  address-family ipv4
+   destination 192.0.2.110
+    port 57500
+    encoding self-describing-gpb
+    protocol grpc no-tls
+ !
+ subscription SUB-L2VPN-XCONNECT
+  sensor-group-id L2VPN-XCONNECT-STATE sample-interval 30000
+  destination-group-id DG-GRPC
+ !",0.8,"The candidate config correctly uses the specified IP (192.0.2.110), port (57500), and transport protocol (grpc no-tls) with the correct encoding (self-describing-gpb), meeting the hard requirements. The sensor-paths are relevant to L2VPN xconnect and pseudowire operational state, though they differ in exact paths and model versions from the expectation (l2vpn vs l2vpnv2, and fewer sensor-paths). The sample-interval is different but this is acceptable. Overall, the config is valid and functional but slightly less comprehensive than the reference.",strict,fixed_window_embeddings,10,0.0,gpt-4.1-mini,text-embedding-3-small

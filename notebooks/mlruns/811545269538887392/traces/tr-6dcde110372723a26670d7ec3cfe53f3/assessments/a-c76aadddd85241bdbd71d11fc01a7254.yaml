@@ -1,0 +1,24 @@
+assessment_id: a-c76aadddd85241bdbd71d11fc01a7254
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:56.817Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:13:56.817Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005403999999999999'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: 'The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.117),
+  and port (57500). The encoding is self-describing-gpb as expected. However, the
+  sensor-paths differ significantly from the expected ones: candidate uses ''ptp/global-summary'',
+  ''ptp/node-summaries/node-summary'', and ''ptp/packet-counters'' while expectation
+  uses ''ptp/summary'', ''ptp/nodes/node/summary'', and ''ptp/nodes/node/packet-counters''.
+  These paths are related but not exact and could cause issues. Naming and ordering
+  differences are acceptable. Sample-interval is missing in candidate but leniently
+  ignored. Overall, the config is mostly correct but sensor-paths are not fully aligned
+  with expectations.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 04047f86633eff38
+trace_id: tr-6dcde110372723a26670d7ec3cfe53f3
+valid: true

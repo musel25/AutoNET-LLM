@@ -1,0 +1,24 @@
+assessment_id: a-1e52cd8e069e49bca84b908340dc8a55
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:45.931Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:30:45.931Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004664'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses gRPC with no TLS, and the server IP
+  and port match the requirements. However, the sensor-paths include unrelated MPLS-TE
+  operational data, which is not relevant to multicast (PIM/IGMP) monitoring. Also,
+  the candidate config lacks the model-driven telemetry structure, sensor groups,
+  destination groups, encoding, and subscription details present in the reference.
+  The sensor-paths for IGMP are partially correct but incomplete compared to the expected
+  PIM and interface paths. Overall, the config meets the hard requirements but includes
+  unrelated sensor-paths and misses key structural elements, resulting in a partial
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1df61c0d7289e03e
+trace_id: tr-a1c0ec96cdfb777654fc4b439e1389ab
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-cdd1bebbde454c18a643d5c5b1c51116
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:30.300Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:21:30.300Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004852'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses the specified IP (192.0.2.114), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). It includes
+  sensor paths for VRRP summary and both IPv4 and IPv6 virtual routers, matching the
+  request. Minor differences in sensor-group and subscription names and slight path
+  variations (e.g., 'virtual-router' vs 'virtual-routers') are acceptable. The destination-group
+  naming and ordering differ but do not affect functionality. Overall, the config
+  meets the hard requirements with only minor naming and path detail differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 731202d13e62df24
+trace_id: tr-3d46b921971b1c9a556c7347338c5f1e
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-a321f37813de4600bdade8ecc8915c19
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:28.895Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:08:28.895Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005547999999999999'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config uses the correct IP (192.0.2.115), port (57500), and
+  transport protocol (gRPC no-tls), which meets the hard requirements. However, the
+  sensor-paths are from a different YANG model (Cisco-IOS-XR-ntp-oper) and do not
+  clearly correspond to the requested NTP operational health paths (peer status and
+  associations) from Cisco-IOS-XR-ip-ntp-oper. The encoding used is 'gpb' instead
+  of the expected 'self-describing-gpb'. The sample-interval and sensor-group naming
+  differ but are less critical. Overall, the config partially meets the requirements
+  but the sensor-paths and encoding are not aligned with the expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: dc1cd2410fb44112
+trace_id: tr-01bd9db28eae54b44187caa383d224b4
+valid: true

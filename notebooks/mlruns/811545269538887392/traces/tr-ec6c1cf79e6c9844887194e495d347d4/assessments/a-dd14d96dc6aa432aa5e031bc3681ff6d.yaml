@@ -1,0 +1,25 @@
+assessment_id: a-dd14d96dc6aa432aa5e031bc3681ff6d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:53.174Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:30:53.174Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0008531999999999999'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config uses telemetry version 7.0.1 and specifies the collector
+  IP 192.0.2.138 with port 57500 and gRPC with no TLS, which matches the hard requirements.
+  However, it does not include the required sensor-paths for ARP and LLDP as specified
+  in the expectations. Instead, it uses generic sensor groups and criteria without
+  referencing the exact sensor-paths for ARP entries/summary and LLDP neighbors/interface
+  state. Also, the candidate config separates ARP and LLDP into different collection
+  groups and streams, whereas the user requested a single configuration streaming
+  both to the same collector. The encoding is not explicitly stated as self-describing-gpb
+  as in the expectations. Due to missing or unrelated sensor-paths and lack of combined
+  streaming, the score is low despite correct transport and collector details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3acd767230549103
+trace_id: tr-ec6c1cf79e6c9844887194e495d347d4
+valid: true

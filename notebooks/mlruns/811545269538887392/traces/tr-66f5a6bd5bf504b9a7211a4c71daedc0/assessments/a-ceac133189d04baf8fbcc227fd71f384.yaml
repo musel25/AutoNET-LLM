@@ -1,0 +1,22 @@
+assessment_id: a-ceac133189d04baf8fbcc227fd71f384
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:17.359Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T20:01:17.359Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004564'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses the specified IP (192.0.2.131), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). Sensor-paths
+  are relevant to NTP operational state, including clock status and associations,
+  but it includes 'associations-detail' instead of 'statistics' as in the expectation.
+  The sample-interval is 60000 ms (60 seconds), matching the request. Naming differences
+  and ordering are acceptable. Overall, the config meets most requirements with a
+  minor deviation in sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1fc70bb7e550e560
+trace_id: tr-66f5a6bd5bf504b9a7211a4c71daedc0
+valid: true

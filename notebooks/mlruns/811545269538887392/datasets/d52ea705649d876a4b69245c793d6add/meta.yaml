@@ -1,0 +1,10 @@
+digest: b25bc8c1
+name: dataset
+profile: '{"num_rows": 40, "num_elements": 120}'
+schema: '{"mlflow_colspec": [{"type": "object", "properties": {"prompt": {"type":
+  "string", "required": true}}, "name": "inputs", "required": true}, {"type": "string",
+  "name": "outputs", "required": true}, {"type": "object", "properties": {"expected_response":
+  {"type": "string", "required": true}}, "name": "expectations", "required": true}]}'
+source: '{"tags": {"mlflow.user": "pesim", "mlflow.source.name": "/home/pesim/uni/3sem/iscf/AutoNET-LLM/.venv/lib/python3.11/site-packages/ipykernel_launcher.py",
+  "mlflow.source.type": "LOCAL"}}'
+source_type: code

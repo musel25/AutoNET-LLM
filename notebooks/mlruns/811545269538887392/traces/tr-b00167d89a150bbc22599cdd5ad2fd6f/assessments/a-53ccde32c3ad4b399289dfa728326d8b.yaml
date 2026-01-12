@@ -1,0 +1,23 @@
+assessment_id: a-53ccde32c3ad4b399289dfa728326d8b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:40.906Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:23:40.906Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006616'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IPs and
+  ports for primary and backup collectors, and appropriate sample intervals (30s for
+  interfaces, 60s for QoS). Sensor-paths for interfaces and QoS are relevant but fewer
+  than expected; the candidate omits some additional sensor-paths present in the reference,
+  such as data-rate and policy-map/class-map paths. Also, the candidate combines both
+  destinations in each subscription, whereas the reference uses separate subscriptions
+  per destination. Overall, the core requirements are met, but the config is less
+  comprehensive and differs in subscription structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9f69e18b6cc9bc96
+trace_id: tr-b00167d89a150bbc22599cdd5ad2fd6f
+valid: true

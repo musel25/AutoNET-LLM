@@ -1,0 +1,25 @@
+assessment_id: a-ea3422fbf5eb49598ad9ecf4dacef807
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:51.766Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:04:51.766Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005192'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly sets the IP address (192.0.2.118), port
+  (57500), and uses gRPC with no TLS, meeting the hard requirements. However, the
+  sensor paths are generic and do not match the detailed Cisco IOS XR model paths
+  expected (e.g., missing 'Cisco-IOS-XR-ncs4k-freqsync-oper' namespace and specific
+  paths like 'nodes/node/ssm-summary' and 'interface-datas/interface-data'). The candidate's
+  sensor paths are related but less specific and may not capture all required data.
+  The subscription and destination group structure is simplified and lacks some IOS
+  XR specific elements, but this is acceptable given leniency on names and ordering.
+  Overall, the config partially meets the requirements but lacks precise sensor-path
+  details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 81d763558cd89035
+trace_id: tr-3fea3065a5e8895e12276f1c1249d72b
+valid: true

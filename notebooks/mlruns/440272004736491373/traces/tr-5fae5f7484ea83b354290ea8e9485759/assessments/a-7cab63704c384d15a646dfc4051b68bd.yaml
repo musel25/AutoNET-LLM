@@ -1,0 +1,25 @@
+assessment_id: a-7cab63704c384d15a646dfc4051b68bd
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:24.402Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:08:24.402Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005828'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.126), port
+  (57500), and transport protocol (grpc no-tls). It includes sensor-paths related
+  to ISIS adjacencies and statistics, which are relevant to the user''s request. However,
+  the sensor-paths differ from the reference: the candidate uses ''adjacencies'' and
+  ''statistics-global'' while the reference expects ''neighbors'', ''interfaces'',
+  and ''statistics''. The encoding in the candidate is ''gpb'' instead of ''self-describing-gpb''
+  as in the reference, which is a minor deviation but still acceptable. The sample
+  interval is correctly set to 60000 ms (60 seconds). Overall, the candidate meets
+  the hard requirements but the sensor-paths are not fully aligned with the reference,
+  leading to a moderate score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a619fc8f3417d544
+trace_id: tr-5fae5f7484ea83b354290ea8e9485759
+valid: true

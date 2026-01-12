@@ -1,0 +1,21 @@
+assessment_id: a-de1d43f0f8dc4307ba0fb2c6231639a0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:05:58.769Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:05:58.769Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006364'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses the correct IP, port, and transport protocol
+  grpc no-tls as required. However, the sensor-paths are unrelated to CEF/FIB operational
+  monitoring; they reference unrelated interfaces and collaborators paths. The destination-group
+  and subscription names differ but that is acceptable. The sample-interval is defaulted
+  to 30000 ms, which is acceptable. Overall, the config meets hard requirements but
+  fails to include relevant sensor-paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9b459c9805b2a371
+trace_id: tr-ab2748d58609c5b67dadd66e1ca54c60
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-68a3d0a5764b4439a8f1f4cc58e880b7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:49.704Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:42:49.704Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004548'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: 'The candidate config correctly uses gRPC with no TLS, and the destination
+  IP and port match the requirements. However, the sensor paths differ significantly
+  from the expected ones: the candidate includes unrelated sensor paths and misses
+  the ''summary'' sensor path. The sample interval and naming conventions differ but
+  are less critical. Overall, the candidate partially meets the hard requirements
+  but includes unrelated sensor paths and misses key expected paths, resulting in
+  a low score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4f0569fd7eff5ae8
+trace_id: tr-ab221b2dd4f4f4a03ea0122f71377377
+valid: true

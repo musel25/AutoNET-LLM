@@ -1,0 +1,23 @@
+assessment_id: a-5c1e37e80058471a88a6f4fdb6b809ad
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:47.535Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:00:47.535Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000518'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config uses the correct IP (192.0.2.122), port (57500), transport
+  (grpc no-tls), and encoding (self-describing-gpb), which meets the hard requirements.
+  However, the sensor-paths are from Cisco-IOS-XR-infra-tc-oper and do not match the
+  expected Cisco-IOS-XR-mpls-te-oper sensor paths for MPLS TE operational monitoring.
+  The sample interval is correct at 60000 ms (60s). The candidate config uses a subscription
+  directly with sensor-paths rather than sensor-groups and destination-groups as in
+  the expectation, but this is acceptable. The main penalty is for unrelated sensor-paths
+  that do not correspond to MPLS TE operational data as requested.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 15972403192e6563
+trace_id: tr-a352b4e6cbf2bbc230976502d29be449
+valid: true

@@ -1,0 +1,14 @@
+artifact_uri: file:///home/pesim/uni/3sem/iscf/AutoNET-LLM/notebooks/mlruns/811545269538887392/1dc3c4e7be1d40ee98b460f55f002162/artifacts
+end_time: 1768245516026
+entry_point_name: ''
+experiment_id: '811545269538887392'
+lifecycle_stage: active
+run_id: 1dc3c4e7be1d40ee98b460f55f002162
+run_name: strict|fixed_window_embeddings|k=5|t=0.0|chat=gpt-4.1-nano|emb=text-embedding-3-small
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1768244777670
+status: 3
+tags: []
+user_id: pesim

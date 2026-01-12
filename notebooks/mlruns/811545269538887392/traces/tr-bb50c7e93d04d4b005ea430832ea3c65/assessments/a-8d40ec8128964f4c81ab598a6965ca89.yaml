@@ -1,0 +1,23 @@
+assessment_id: a-8d40ec8128964f4c81ab598a6965ca89
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:12.894Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:03:12.894Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005884'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.114), and port 57500, fulfilling the hard requirements. However, the encoding
+  is 'proto' instead of the expected 'self-describing-gpb'. The sensor paths include
+  many unrelated paths (e.g., subscriber session info) not relevant to VRRP operational
+  monitoring, and the expected sensor paths focus on summary and virtual routers only.
+  The sample interval is 300000 ms (5 minutes) instead of the expected 30000 ms (30
+  seconds), but this is less critical. Overall, the config partially matches but includes
+  extraneous paths and incorrect encoding, so the score is low but not zero.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5bd0074832f594dc
+trace_id: tr-bb50c7e93d04d4b005ea430832ea3c65
+valid: true

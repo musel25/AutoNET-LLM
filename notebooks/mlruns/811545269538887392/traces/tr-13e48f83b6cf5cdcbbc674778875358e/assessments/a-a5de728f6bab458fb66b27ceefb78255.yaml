@@ -1,0 +1,26 @@
+assessment_id: a-a5de728f6bab458fb66b27ceefb78255
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:45.219Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:45.219Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007304'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config uses the correct IP (192.0.2.124), port (57500), and
+  transport (gRPC no TLS) as requested. The sample interval is correctly set to 120000
+  ms (2 minutes). However, the sensor paths differ significantly from the expected
+  ones. The candidate uses paths under Cisco-IOS-XR-invmgr-oper:inventory with detailed
+  nested paths, while the expectation uses Cisco-IOS-XR-plat-chas-invmgr-oper:inventory/entities
+  and other platform inventory paths. The encoding in the candidate is PROTOBUF, while
+  the expectation is self-describing-gpb, which is a notable difference. The candidate
+  also uses a different subscription and sensor group naming and structure. Overall,
+  the candidate meets the hard requirements for IP, port, and transport but diverges
+  on encoding and sensor paths, which are critical for telemetry data relevance. Hence,
+  the score is low but not zero due to correct transport and addressing.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7b5d625c1f5c5842
+trace_id: tr-13e48f83b6cf5cdcbbc674778875358e
+valid: true

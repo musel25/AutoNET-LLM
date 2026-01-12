@@ -1,0 +1,20 @@
+assessment_id: a-68e8bc7ccd89454c939a88e267e7174c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:38.412Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:35:38.412Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00044679999999999996'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config uses incorrect telemetry model (model-driven-gRPC
+  instead of model-driven), incorrect encoding (encode-json instead of self-describing-gpb),
+  incorrect sensor paths unrelated to ARP and LLDP, and merges sample intervals improperly.
+  The IP, port, and transport are correct, but the sensor paths and encoding do not
+  match the expectations, failing the hard requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8469e525309c4e76
+trace_id: tr-3047087d45b39fe3164556e1923ac70e
+valid: true

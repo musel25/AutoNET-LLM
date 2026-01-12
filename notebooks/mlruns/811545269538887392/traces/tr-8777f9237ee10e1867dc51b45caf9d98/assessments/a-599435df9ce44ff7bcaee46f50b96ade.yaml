@@ -1,0 +1,23 @@
+assessment_id: a-599435df9ce44ff7bcaee46f50b96ade
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:53.189Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T20:08:53.189Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004644'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.129, port 57500,
+  and encoding self-describing-gpb as required. The sample interval is 30000 ms (30s),
+  matching the request. Sensor paths cover CPU utilization, memory utilization, and
+  processes, though the exact sensor paths and group names differ from the reference.
+  The candidate uses generic sensor paths without the IOS XR specific model prefixes,
+  but they are relevant to system resource pressure monitoring. Overall, the config
+  meets the hard requirements and intent, with minor differences in sensor-path naming
+  and grouping.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6cb6e8b39b5f285a
+trace_id: tr-8777f9237ee10e1867dc51b45caf9d98
+valid: true

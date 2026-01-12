@@ -1,0 +1,22 @@
+assessment_id: a-978187bdb65c47af95769764d0a6ae00
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:58.140Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:08:58.140Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007092'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config uses the correct IP (192.0.2.117), port (57500), and
+  transport protocol (grpc no-tls) with self-describing-gpb encoding, which matches
+  the hard requirements. However, the sensor-paths are from a different model (Cisco-IOS-XR-asr9k-ptp-pd-oper)
+  and do not correspond to the requested PTP operational data paths (global summary,
+  node summary, packet counters) from Cisco-IOS-XR-ptp-oper. The sensor-group and
+  subscription names differ but that is acceptable. The sensor-paths are related to
+  PTP but not the expected ones, so the config only partially meets the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3ccc5e4424320262
+trace_id: tr-c1c64aadbbd73ac7eca47ab02a5c560b
+valid: true

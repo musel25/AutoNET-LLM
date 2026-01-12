@@ -1,0 +1,23 @@
+assessment_id: a-7a6606bd87dc4f6db463bd4f8b4a0710
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:25.927Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:08:25.927Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006116'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config only includes BGP sensor paths and omits the interface
+  generic counters and data-rate sensor paths required by the prompt. The collector
+  IP, port, and transport (grpc no-tls) are correct, but the encoding is 'gpb' instead
+  of 'self-describing-gpb' as in the expectation. Also, the candidate uses a single
+  subscription for BGP with a 30s sample interval, not matching the requested 15s
+  for BGP and 30s for interfaces. The candidate does not configure two subscriptions
+  for the two sensor groups as requested. Overall, the config partially meets the
+  requirements but misses key sensor paths and sampling intervals.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9acbf852de0b789b
+trace_id: tr-957be0b71fb08c73adf0979c9de6efc7
+valid: true

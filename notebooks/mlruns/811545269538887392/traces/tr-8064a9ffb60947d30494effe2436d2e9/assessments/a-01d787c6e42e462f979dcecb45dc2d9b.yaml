@@ -1,0 +1,23 @@
+assessment_id: a-01d787c6e42e462f979dcecb45dc2d9b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:32.321Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:35:32.321Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00049'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses the specified IP (192.0.2.112), port
+  (57500), and gRPC with no TLS transport. It includes relevant sensor-paths related
+  to CEF/FIB operational data, though the exact sensor-paths differ from the reference
+  but are still related. The encoding is gpb, which is acceptable though the reference
+  expects self-describing-gpb. Sample intervals differ but this is not penalized.
+  Overall, the config meets the hard requirements and uses appropriate sensor-paths,
+  but slight differences in encoding and sensor-path granularity reduce the score
+  slightly.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 33eac22bb9da5dfe
+trace_id: tr-8064a9ffb60947d30494effe2436d2e9
+valid: true

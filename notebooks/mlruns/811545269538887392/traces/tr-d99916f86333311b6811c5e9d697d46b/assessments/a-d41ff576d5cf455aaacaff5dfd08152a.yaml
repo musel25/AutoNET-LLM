@@ -1,0 +1,23 @@
+assessment_id: a-d41ff576d5cf455aaacaff5dfd08152a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:55.422Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:30:55.422Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005039999999999999'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: 'The candidate config correctly uses gRPC no TLS to 192.0.2.118:57500 with
+  gpb encoding, matching the hard requirements. However, the sensor paths differ from
+  the expected ones: the candidate uses generic paths under /frequency-synchronization/,
+  while the expectation specifies detailed Cisco IOS XR model paths with node and
+  interface specifics. The candidate''s sensor paths are related but not precise or
+  fully aligned with the expected model-driven telemetry paths. Naming and ordering
+  differences are acceptable, but the sensor paths should be closer to the expected
+  ones for a higher score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c4e5da6e3831b06a
+trace_id: tr-d99916f86333311b6811c5e9d697d46b
+valid: true

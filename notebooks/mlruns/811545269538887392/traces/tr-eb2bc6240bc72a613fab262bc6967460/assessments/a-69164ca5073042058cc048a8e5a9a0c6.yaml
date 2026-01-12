@@ -1,0 +1,25 @@
+assessment_id: a-69164ca5073042058cc048a8e5a9a0c6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:52.276Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:08:52.276Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006732'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding as required. It configures two sensor groups and two subscriptions
+  with the correct sample intervals (30s for interfaces, 15s for BGP). However, the
+  sensor-paths for interface counters and BGP operational data are different and do
+  not match the expected sensor-paths for interface generic counters and data-rate
+  or the BGP neighbor/session operational views. The candidate's interface sensor-paths
+  are unrelated to the expected ones, and the BGP sensor-paths are duplicated and
+  do not cover the full operational views as requested. The destination group name
+  differs but that is acceptable. Overall, the config meets transport and destination
+  requirements but fails to provide the correct sensor-paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d063aacbf7a8cc77
+trace_id: tr-eb2bc6240bc72a613fab262bc6967460
+valid: true

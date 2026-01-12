@@ -1,0 +1,22 @@
+assessment_id: a-bd45519cb5a34a9eaf67a949bfd0042b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:27.879Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:18:27.879Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004772'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses the specified IP (192.0.2.112), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), fulfilling
+  the hard requirements. The sensor-paths are related to MPLS LSD operational data,
+  though the candidate includes an extra generic 'mpls-lsd-nodes' path and lacks the
+  explicit Cisco IOS XR model prefix seen in the expectation. Naming and ordering
+  differences are acceptable. Sample interval differs (30000 vs 60000) which is lenient.
+  Overall, the config is functionally correct with minor deviations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 963c4fa21339303b
+trace_id: tr-9c5251c5fbdb1a6e208f9de73bc432fc
+valid: true

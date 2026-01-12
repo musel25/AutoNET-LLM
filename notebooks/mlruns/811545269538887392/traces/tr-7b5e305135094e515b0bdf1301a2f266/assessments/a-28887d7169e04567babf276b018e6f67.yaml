@@ -1,0 +1,23 @@
+assessment_id: a-28887d7169e04567babf276b018e6f67
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:09.254Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:34:09.254Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000528'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config correctly uses the specified IP (192.0.2.130), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 30000 ms (30 seconds) as requested. However, the sensor-paths differ
+  significantly from the expected model-driven paths; the candidate uses generic /ospfv3
+  paths without the full IOS XR model prefix and structure, which may not be valid
+  or complete for IOS XR 7.0.1. The sensor-group and destination-group names differ
+  but that is acceptable. Overall, the config meets hard requirements but sensor-paths
+  are not aligned with the expected IOS XR operational model.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d481518588ec8a52
+trace_id: tr-7b5e305135094e515b0bdf1301a2f266
+valid: true

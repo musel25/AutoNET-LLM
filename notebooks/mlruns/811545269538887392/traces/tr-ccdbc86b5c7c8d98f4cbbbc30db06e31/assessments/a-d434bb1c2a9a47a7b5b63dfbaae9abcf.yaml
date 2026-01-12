@@ -1,0 +1,24 @@
+assessment_id: a-d434bb1c2a9a47a7b5b63dfbaae9abcf
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:44.416Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:04:44.416Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005491999999999999'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses the specified IP (192.0.2.123), port
+  (57500), and gRPC protocol with no TLS, matching the hard requirements. The sample
+  interval is set to 30000 ms (30 seconds), which is appropriate. The sensor paths
+  target RSVP interfaces, neighbors, and sessions, though the YANG module names differ
+  slightly from the expectation (Cisco-IOS-XR-ip-rsvp-oper vs Cisco-IOS-XR-mpls-rsvp-oper),
+  but they are related and relevant to RSVP-TE operational state. The candidate uses
+  telemetry-model-driven syntax, while the expectation uses sensor-group and sensor-path
+  commands, but this is acceptable as the user did not specify syntax preference.
+  Overall, the candidate meets the core requirements with minor acceptable deviations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 81df6f7ef3cf1fc5
+trace_id: tr-ccdbc86b5c7c8d98f4cbbbc30db06e31
+valid: true

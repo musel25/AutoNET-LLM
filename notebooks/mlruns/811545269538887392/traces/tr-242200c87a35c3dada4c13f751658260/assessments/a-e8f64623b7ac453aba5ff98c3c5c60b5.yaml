@@ -1,0 +1,23 @@
+assessment_id: a-e8f64623b7ac453aba5ff98c3c5c60b5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:33.727Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:07:33.727Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004992'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.112), and port (57500), and the encoding self-describing-gpb, meeting the
+  hard requirements. However, the sensor-paths are not precise and do not match the
+  expected detailed paths for clients, interfaces, and label-range under the Cisco-IOS-XR-mpls-lsd-oper
+  model. The candidate uses multiple sensor-paths that are either too broad or unrelated
+  (e.g., mpls-lsd-nodes). Also, the candidate config lacks sensor-group and destination-group
+  constructs, which are part of the expected configuration structure. Overall, the
+  config partially meets the requirements but misses key sensor-path details and structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c2b65be31c94c35d
+trace_id: tr-242200c87a35c3dada4c13f751658260
+valid: true

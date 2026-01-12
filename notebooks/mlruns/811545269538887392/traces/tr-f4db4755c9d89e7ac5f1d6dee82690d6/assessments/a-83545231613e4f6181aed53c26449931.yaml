@@ -1,0 +1,25 @@
+assessment_id: a-83545231613e4f6181aed53c26449931
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:10.023Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:06:10.023Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005424'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: 'The candidate config uses the correct IP (192.0.2.132), port (57500),
+  and transport protocol (grpc no-tls) as required. However, the encoding is ''encode-json''
+  instead of the expected ''self-describing-gpb''. The sensor paths differ significantly:
+  candidate uses ''Cisco-IOS-XR-asr9k-ptp-pd-oper'' model with xpath filters, while
+  the expectation uses ''Cisco-IOS-XR-ptp-oper'' model with explicit sensor-paths
+  for clock, ports, and foreign-masters. The sample interval matches the requested
+  30000 ms. The naming and ordering differences are acceptable, but the sensor paths
+  are not aligned with the expected PTP operational data. Overall, the config partially
+  meets the hard requirements but diverges on encoding and sensor paths, leading to
+  a low score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b6cfe67c8fbab426
+trace_id: tr-f4db4755c9d89e7ac5f1d6dee82690d6
+valid: true

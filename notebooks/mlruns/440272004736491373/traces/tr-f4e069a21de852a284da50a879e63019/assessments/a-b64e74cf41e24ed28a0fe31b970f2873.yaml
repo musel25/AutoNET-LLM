@@ -1,0 +1,21 @@
+assessment_id: a-b64e74cf41e24ed28a0fe31b970f2873
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:13.544Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:15:13.544Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004908'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate config uses incorrect sensor-paths unrelated to MPLS LSD
+  operational data; it includes MPLS signalling counters and L2VPN data instead of
+  clients, interfaces, and label-range. The IP, port, and transport protocol (grpc
+  no-tls) are correct, but encoding is 'gpb' instead of 'self-describing-gpb' as expected.
+  Sensor-group and subscription names differ but are acceptable. Overall, the config
+  fails to meet the core requirement of correct sensor-paths and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5bf506ed01293022
+trace_id: tr-f4e069a21de852a284da50a879e63019
+valid: true

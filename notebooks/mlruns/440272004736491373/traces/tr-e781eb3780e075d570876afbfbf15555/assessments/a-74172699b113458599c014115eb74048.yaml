@@ -1,0 +1,22 @@
+assessment_id: a-74172699b113458599c014115eb74048
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:05.028Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:06:05.028Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006307999999999999'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: 'The candidate config does not meet the hard requirements: it uses incorrect
+  sensor-paths unrelated to syslog operational state, the destination-group and subscription
+  names differ from expectations but that is acceptable, the destination IP and port
+  are malformed (address-family line incorrectly includes IP and port), and the required
+  ''protocol grpc no-tls'' line is malformed and misplaced. Overall, the candidate
+  config fails to provide relevant sensor-paths and correct destination configuration
+  as per the user request and expectations.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 272552d6d1077c2a
+trace_id: tr-e781eb3780e075d570876afbfbf15555
+valid: true

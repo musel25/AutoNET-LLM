@@ -1,0 +1,20 @@
+assessment_id: a-a9ecb52a886243829349c8e851c2054a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:06.897Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:34:06.897Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0009639999999999999'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config uses incorrect sensor paths unrelated to interface
+  generic counters and BGP neighbor/session operational views; it includes VRRP paths
+  instead of BGP. The IP, port, transport, and encoding are correct, but the sensor
+  paths do not match the requested telemetry data, failing the hard requirement for
+  relevant sensor paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: acbb42c4dc9d058f
+trace_id: tr-587a163e81caad051ff43881856403d1
+valid: true

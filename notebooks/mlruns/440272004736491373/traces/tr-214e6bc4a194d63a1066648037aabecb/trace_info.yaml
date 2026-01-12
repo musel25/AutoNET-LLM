@@ -1,0 +1,21 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor QoS policy-map statistics (interfaces, class counters, drops). Use gRPC
+  with no TLS. Telemetry server is 192.0.2.113 on port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:08:18.355Z'
+response_preview: '"system\n\nCutting Knowledge Date: December 2023\nToday Date: 12
+  Jan 2026\n\nuser\n\nCreate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor QoS policy-map statistics (interfaces, class counters, drops). Use gRPC
+  with no TLS. Telemetry server is 192.0.2.113 on port 57500. Choose relevant sensor-paths.\n\nReturn
+  only IOS XR telemetry configuration. No markdown. No explanation.assistant\n\ntelemetry
+  model-driven\n sensor-group QoS-STATS\n  sensor-path Cisco-IOS-XR-qos-ma-oper:qos/interface-table/interface/input/service-policy-names/service-policy-instance/statistics\n  sensor-path
+  Cisco-IOS-XR-qos-ma-oper:qos/interface-table/interface/output/service-policy-names/service-policy-instance/statistics\n!\n
+  subscription SUB-QoS\n  sensor-group-id QoS-STATS sample-interval 30000\n  destination-group
+  DG-QoS\n!\n destination-group DG-QoS\n  address-family ipv4 192.0.2.113 port 57500\n   encoding
+  gpb\n   protocol grpc no-tls\n !\n!\n!"'
+state: OK
+trace_id: tr-214e6bc4a194d63a1066648037aabecb
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

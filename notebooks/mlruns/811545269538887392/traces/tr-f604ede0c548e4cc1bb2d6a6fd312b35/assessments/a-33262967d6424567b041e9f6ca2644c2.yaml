@@ -1,0 +1,23 @@
+assessment_id: a-33262967d6424567b041e9f6ca2644c2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:32.126Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:33:32.126Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005415999999999999'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses the specified IP (192.0.2.120), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The
+  sample interval is set to 30000 ms (30s) as requested. Sensor-paths are related
+  to LLDP operational data but use a different model namespace (Cisco-IOS-XR-lldp-oper
+  vs Cisco-IOS-XR-ethernet-lldp-oper) and slightly different paths. However, they
+  cover neighbors, interface status, and counters, which aligns with the request.
+  Minor differences in naming and ordering are acceptable. Overall, the config meets
+  the hard requirements and is relevant to the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1ea735d3c595ccda
+trace_id: tr-f604ede0c548e4cc1bb2d6a6fd312b35
+valid: true

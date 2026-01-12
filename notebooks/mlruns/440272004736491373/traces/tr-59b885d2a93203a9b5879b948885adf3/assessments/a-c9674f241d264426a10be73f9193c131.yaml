@@ -1,0 +1,23 @@
+assessment_id: a-c9674f241d264426a10be73f9193c131
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:09.132Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:15:09.132Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005239999999999999'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate config uses the correct IP (192.0.2.123), port (57500), and
+  transport protocol (grpc no-tls) as required. However, the sensor-paths are incorrect
+  and unrelated to RSVP-TE operational state; they reference evp and rsvte tunnels
+  summary instead of RSVP interfaces, neighbors, and sessions. The encoding used is
+  gpb instead of self-describing-gpb as in the expectation, which is a minor deviation
+  but notable. Sample interval is correctly set to 30000 ms (30 seconds). Overall,
+  the config meets transport and destination requirements but fails on sensor-path
+  accuracy and encoding, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5d0a2089a40359c7
+trace_id: tr-59b885d2a93203a9b5879b948885adf3
+valid: true

@@ -1,0 +1,20 @@
+assessment_id: a-bdd6a47fad134f8991880f35e120b514
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:26.602Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:08:26.602Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005068'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config monitors L2VPN and EVPN operational data, which is
+  unrelated to the requested BGP VPNv4/VPNv6 L3VPN telemetry. The IP, port, and transport
+  match, but sensor-paths are clearly unrelated to BGP L3VPN neighbor/session state
+  and AFI/SAFI summary. Encoding is gpb instead of self-describing-gpb as expected,
+  but the main failure is the irrelevant sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c1fde45961ed4e29
+trace_id: tr-69f7739396d749550fc715039fbf9793
+valid: true

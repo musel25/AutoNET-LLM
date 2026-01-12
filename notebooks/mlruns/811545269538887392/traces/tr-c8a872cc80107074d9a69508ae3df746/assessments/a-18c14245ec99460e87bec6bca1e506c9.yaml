@@ -1,0 +1,23 @@
+assessment_id: a-18c14245ec99460e87bec6bca1e506c9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:32.448Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:33:32.448Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005092'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.122),
+  and port (57500). The sample interval is 60000 ms (60s) as requested. Sensor paths
+  mostly match the expected operational data, though 'tunnels/tunnel' and 'statistics'
+  are used instead of 'tunnels' and 'tunnel-statistics', which is a minor discrepancy
+  but still relevant. The candidate omits 'encoding self-describing-gpb' and 'address-family
+  ipv4' which are present in the expectation but not explicitly required. Naming differences
+  and ordering are acceptable. Overall, the config meets the hard requirements with
+  minor sensor-path naming differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0c957420e21664c2
+trace_id: tr-c8a872cc80107074d9a69508ae3df746
+valid: true

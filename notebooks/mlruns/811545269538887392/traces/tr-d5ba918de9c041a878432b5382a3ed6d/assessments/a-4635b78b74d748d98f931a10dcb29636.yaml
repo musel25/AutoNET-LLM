@@ -1,0 +1,21 @@
+assessment_id: a-4635b78b74d748d98f931a10dcb29636
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:33.161Z'
+feedback:
+  value: 1.0
+last_update_time: '2026-01-12T18:38:33.161Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00044919999999999997'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: 'The candidate config matches the hard requirements exactly: IP address
+  192.0.2.131, port 57500, transport protocol grpc with no TLS, and encoding self-describing-gpb.
+  The sensor-paths correspond correctly to NTP operational state including clock status,
+  associations, and statistics. Minor differences in naming and ordering are acceptable
+  and do not affect functionality. Sample interval is correctly set to 60000 ms (60
+  seconds). Overall, the configuration meets the user''s request fully.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6d99c33aaf520932
+trace_id: tr-d5ba918de9c041a878432b5382a3ed6d
+valid: true

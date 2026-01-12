@@ -1,0 +1,25 @@
+assessment_id: a-7cf522fbff464dc8ba361b845d9aabb7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:28.289Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:08:28.289Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006232'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config uses incorrect IP address (192.2.2.111 instead of
+  192.0.2.111) and port (57500 correct). The transport protocol is correct (gRPC no-tls).
+  The encoding is gpb instead of self-describing-gpb as expected, which is a minor
+  difference but notable. Sensor-paths are related to IPv4 ACL but differ in detail
+  and namespaces; candidate uses Cisco-IOS-XR-ip-pfilter-oper with paths that seem
+  less comprehensive and possibly incorrect compared to the expected Cisco-IOS-XR-ipv4-acl-oper
+  paths including OOR details. Sample interval differs (30000 vs 60000) but this is
+  lenient. Naming and ordering differences are acceptable. Overall, the config partially
+  meets requirements but has critical IP mismatch and less accurate sensor-paths,
+  so score is low but not zero.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b8de0610a7f75b0e
+trace_id: tr-8627bde4c06cab4c7597246176cbac2b
+valid: true

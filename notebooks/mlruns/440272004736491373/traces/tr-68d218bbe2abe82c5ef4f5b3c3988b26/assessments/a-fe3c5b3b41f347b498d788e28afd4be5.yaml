@@ -1,0 +1,21 @@
+assessment_id: a-fe3c5b3b41f347b498d788e28afd4be5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:19.812Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:36:19.812Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004896'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate configuration does not match the user's request or the expected
+  configuration. It configures telemetry for ISIS statistics and unrelated sensor-paths,
+  not for routing information base (RIB) summary and route counters (IPv4/IPv6). The
+  IP address, port, and transport protocol are correct, but the sensor-paths are unrelated
+  to the request. Encoding is gpb instead of self-describing-gpb as expected. Overall,
+  the configuration is incorrect and does not fulfill the user's requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a46537c066247f8a
+trace_id: tr-68d218bbe2abe82c5ef4f5b3c3988b26
+valid: true

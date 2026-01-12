@@ -1,0 +1,24 @@
+assessment_id: a-9a6e29920c914054b5eb42ae19adc3ff
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:48.734Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:00:48.734Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005296'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: 'The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.126), and port (57500), and the encoding self-describing-gpb, which meets
+  the hard requirements. However, the sensor-paths differ: the candidate uses adjacencies,
+  interface state, and spf-summary/statistics, while the expectation uses neighbors,
+  interfaces, and statistics. The candidate''s sensor-paths are related to ISIS operational
+  data but not exactly matching the expected ones, which is acceptable but not ideal.
+  The candidate also uses a different subscription and destination-group naming, which
+  is acceptable. Overall, the candidate meets the critical transport and destination
+  requirements but partially matches the sensor-paths, resulting in a moderate score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 15cfc78c99e5a930
+trace_id: tr-8a589ce0a923219c3e400a4c1dbccc66
+valid: true

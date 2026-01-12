@@ -1,0 +1,23 @@
+assessment_id: a-af040cef3d6c41baa94c5b0dbbb96e1e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:12.028Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T20:01:12.028Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047359999999999997'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. However, the sensor-paths differ significantly from the expected
+  ones. The candidate uses /system-monitoring/cpu-utilization and /rcmd/memory, which
+  are not aligned with the expected Cisco IOS XR model-driven paths for CPU and memory
+  utilization (processes and system-monitoring/cpu-utilization and memory-utilization).
+  The sensor-paths in the candidate are partially relevant but not fully correct or
+  complete, leading to a moderate penalty.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8e66123e05143f37
+trace_id: tr-12d32464bc3b2f88cd14c0ae26cb2494
+valid: true

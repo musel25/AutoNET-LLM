@@ -1,0 +1,23 @@
+assessment_id: a-5352c73ae5f64d4f977abadb4c877ea7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:06.575Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:48:06.575Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004928'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, fulfilling the hard requirements. However, it uses 'grpc' encoding instead
+  of 'self-describing-gpb' as expected. The sensor paths are mostly relevant but use
+  a different YANG model namespace (Cisco-IOS-XR-freqsync-oper vs Cisco-IOS-XR-ncs4k-freqsync-oper),
+  which may indicate a mismatch. The candidate includes an extra unrelated path (esmc-statistics).
+  The candidate config lacks sensor-group and subscription grouping structure present
+  in the reference. Overall, it partially meets requirements but misses key details
+  and structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4dd32101d8c8f06c
+trace_id: tr-50b82622532e7492342222b063f18349
+valid: true

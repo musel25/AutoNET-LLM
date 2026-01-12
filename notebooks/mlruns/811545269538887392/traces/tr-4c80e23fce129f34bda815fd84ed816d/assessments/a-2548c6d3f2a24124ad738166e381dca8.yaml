@@ -1,0 +1,24 @@
+assessment_id: a-2548c6d3f2a24124ad738166e381dca8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:28.041Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:38:28.041Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005376'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.110), and port (57500). It includes relevant sensor-paths related to L2VPN
+  xconnect/pseudowire operational state, though the exact sensor-paths differ from
+  the reference but are still related to l2vpn-forwarding and session monitoring.
+  The candidate uses a sensor-group and subscription properly. However, the candidate
+  omits encoding specification (self-describing-gpb) and the destination-group naming
+  and structure differ. Sample-interval is different but leniently accepted. Overall,
+  the config meets the hard requirements and is relevant, but some details differ
+  from the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a78e4db2e37785ac
+trace_id: tr-4c80e23fce129f34bda815fd84ed816d
+valid: true

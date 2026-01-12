@@ -1,0 +1,25 @@
+assessment_id: a-3d7317065c224e74ac24b6910ca9c91e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:04.564Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:48:04.564Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005712'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses the specified IP (192.0.2.110), port
+  (57500), and gRPC with no TLS, and sets encoding to proto, which is acceptable.
+  However, the sensor-paths differ significantly from the reference; the candidate
+  includes arp-gmp/vrfs/vrf-info and arp-gmp/vrf-infos/vrf-info, but the reference
+  expects arp/nodes/node/arp-stats and arp/nodes/node/arp-status-info along with arp-gmp/vrf-infos/vrf-info.
+  The candidate's sensor-paths partially cover the ARP-GMP VRF info but miss key ARP
+  operational state and statistics paths. Sample interval and subscription naming
+  differences are acceptable. Overall, the config meets transport and destination
+  requirements but only partially matches sensor-path expectations, warranting a moderate
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 84b97709f7ca4a48
+trace_id: tr-2065076d963e947e057c699279ae6ee4
+valid: true

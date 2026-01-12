@@ -1,0 +1,21 @@
+assessment_id: a-a992ddc15dcf489c9bba07b18c678739
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:41.268Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:23:41.268Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004112'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC no TLS to the specified IPv4 address
+  and port, and the encoding matches (self-describing-gpb). However, the sensor-path
+  is too generic and does not include the detailed paths for neighbors and interfaces
+  as requested. The subscription and destination group names differ but that is acceptable.
+  Overall, the key transport and destination details are correct, but the sensor-paths
+  are incomplete and less specific than expected.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 274d770792456557
+trace_id: tr-6efa0abf01217468ad23ee158fe24c0d
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-4f834704a255425a965aeb4019766a61
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:49.733Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:30:49.733Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005428'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses the specified IP (192.0.2.126), port
+  (57500), and transport (grpc no-tls) with a 60-second sample interval, meeting the
+  hard requirements. However, the sensor paths and sensor groups differ significantly
+  from the expected ones, with different namespaces and paths that are not clearly
+  related to the reference. The candidate uses 'Cisco-IOS-XR-isis-oper' while the
+  reference uses 'Cisco-IOS-XR-clns-isis-oper', and the sensor paths do not match
+  the expected ones for adjacencies, interfaces, and statistics. The candidate's sensor
+  groups and subscription structure also differ. Due to these discrepancies in sensor
+  paths and groups, the score is low despite meeting transport and addressing requirements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 61655929e5161a96
+trace_id: tr-04048e3c1dbb41957f7863657c790a92
+valid: true

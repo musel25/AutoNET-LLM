@@ -1,0 +1,23 @@
+assessment_id: a-1aee3085ef0f422aad0e5fda89440163
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:44.891Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:23:44.891Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005604'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config correctly uses gRPC no-tls, the correct IP (192.0.2.138),
+  and port (57500), and includes both ARP and LLDP sensor-paths. However, the sensor-paths
+  are generic and do not match the expected Cisco IOS XR specific paths, which are
+  more precise and standard for IOS XR telemetry. The candidate combines ARP and LLDP
+  into one sensor-group but uses two subscriptions with different sample intervals,
+  which is acceptable. The encoding and transport are correct. Overall, the config
+  meets the hard requirements but the sensor-paths are not aligned with the expected
+  IOS XR model-driven paths, so the score is slightly reduced.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: faaffadc601f6e9a
+trace_id: tr-b5cdca91e5de2ea4640590e7e62de910
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-642c21269857487aac11078eb5b2e6a4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:22.805Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:45:22.805Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005268'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses the required IP (192.0.2.114), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sensor
+  paths mostly match the expected ones, but the candidate uses 'ipv4-virtual-routers/ipv4-virtual-router'
+  and 'ipv6-virtual-routers/ipv6-virtual-router' instead of the expected 'ipv4/virtual-routers'
+  and 'ipv6/virtual-routers' paths, which is a minor discrepancy but still related.
+  The destination group and subscription names differ but this is acceptable. Overall,
+  the config meets the hard requirements with minor sensor-path differences, so a
+  high score is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b387321d677b2c85
+trace_id: tr-474e45dae49d4233a28be0b56c86131a
+valid: true

@@ -1,0 +1,13 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor CPU and memory operational utilization (processes and summary). Use gRPC
+  with no TLS. Telemetry server 192.0.2.119 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:18:17.854Z'
+response_preview: '"telemetry model-driven\n sensor-group CPU-MEM-UTIL\n  sensor-path
+  Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/oper/telemetry-model-driven/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/oper/telemetry-model-driven/ope...'
+state: OK
+trace_id: tr-8ea02c518120dff0b40b585b0744bed2
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

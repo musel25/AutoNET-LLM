@@ -1,0 +1,20 @@
+assessment_id: a-1786e7f7eef2487e9fea12935ea2e875
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:44.578Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:44.578Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005819999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is unrelated to the user request. It configures BGP
+  telemetry instead of platform inventory and hardware state. The IP, port, transport,
+  and encoding are incorrect or malformed. Sensor paths do not match the expected
+  inventory and hardware state paths. The subscription and destination group names
+  and sample interval are also incorrect.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 95563ee3f417a207
+trace_id: tr-60e55413701ba0d616e85185b75ea098
+valid: true

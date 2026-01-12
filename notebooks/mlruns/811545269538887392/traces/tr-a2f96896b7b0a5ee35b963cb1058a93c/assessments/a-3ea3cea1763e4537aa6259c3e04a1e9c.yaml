@@ -1,0 +1,26 @@
+assessment_id: a-3ea3cea1763e4537aa6259c3e04a1e9c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:35.818Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:23:35.818Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006307999999999999'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.110), and port (57500). The transport and encoding are mostly correct,
+  though the candidate uses 'encode-kvgpb' encoding instead of 'self-describing-gpb'
+  as in the expectation, which is a minor deviation but acceptable. Sensor-paths are
+  relevant to L2VPN xconnect/pseudowire operational state, though they differ in exact
+  paths and grouping from the reference; the candidate uses 'l2vpn/pseudowire-classes/pseudowire-class'
+  and 'l2vpn/xconnect-groups/xconnect-group/xconnects/xconnect' which are related
+  but not identical to the expected 'l2vpnv2/active/xconnects' and 'l2vpnv2/active/pseudowires'.
+  The candidate also includes an extra sensor-path for pseudowires. Overall, the config
+  meets the hard requirements and is relevant, but some differences in sensor-paths
+  and encoding reduce the score slightly.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c47f63a4b177c733
+trace_id: tr-a2f96896b7b0a5ee35b963cb1058a93c
+valid: true

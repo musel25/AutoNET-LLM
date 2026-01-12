@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create telemetry model-driven configuration for Cisco
+  IOS XR 7.0.1 to stream routing information base (RIB) summary and route counters
+  (IPv4/IPv6). Use gRPC with no TLS. Telemetry server is 192.0.2.111 port 57500. Choose
+  relevant sensor-paths."}'
+request_time: '2026-01-12T19:00:43.675Z'
+response_preview: '"```shell\ntelemetry model-driven\n destination-group CiscoRIBDest\n  address
+  ipv4 192.0.2.111 57500\n  no-tls\n !\n sensor-group CiscoRIBSensors\n  sensor-path
+  Cisco-IOS-XR-ip-rib-ipv4-oper:rib/summary\n  sensor-path Cisco-IOS-XR-ip-rib-ipv6-oper:ipv6-rib/summary\n  sensor-path
+  Cisco-IOS-XR-ip-rib-ipv4-oper:rib/summary/route-counters\n  sensor-path Cisco-IOS-XR-ip-rib-ipv6-oper:ipv6-rib/summary/route-counters\n
+  !\n subscription CiscoRIBSub\n  sensor-group-id CiscoRIBSensors\n  destination-id
+  CiscoRIBDest\n  sample-interval 10000\n  encoding self-describing-gpb\n !\n!\n```"'
+state: OK
+trace_id: tr-4e9457c7ff811bfefc6125d1f75e860c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

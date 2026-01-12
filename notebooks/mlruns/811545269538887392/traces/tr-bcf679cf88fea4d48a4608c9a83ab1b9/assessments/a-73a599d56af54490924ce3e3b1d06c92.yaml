@@ -1,0 +1,23 @@
+assessment_id: a-73a599d56af54490924ce3e3b1d06c92
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:58.264Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T20:11:58.264Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005015999999999999'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses the specified IP (192.0.2.133), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sample interval is 60000 ms (60 seconds), which matches the
+  request. However, the sensor-paths in the candidate config are broader and include
+  global and summary nodes, not specifically the requested maintenance domains, MEP
+  database/status, and CFM counters/statistics. The reference config targets more
+  precise sensor-paths directly related to the requested data. The candidate's sensor-paths
+  are related but less specific, so a partial penalty is applied.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0c9b5ff91c4f1c82
+trace_id: tr-bcf679cf88fea4d48a4608c9a83ab1b9
+valid: true

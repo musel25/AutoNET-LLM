@@ -1,0 +1,23 @@
+assessment_id: a-746736fe10e0475498a599da4e112286
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:20:58.674Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:20:58.674Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048719999999999997'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct server
+  IP (192.0.2.114), and port (57500). However, it lacks the explicit encoding (self-describing-gpb)
+  and protocol declaration (grpc no-tls) as required. The sensor-paths chosen are
+  relevant to ACL hit counts and interface counters but do not match the expected
+  detailed ACL operational paths under Cisco-IOS-XR-acl-oper namespace. The candidate's
+  sensor-paths are related but less specific and do not include VRFs or interface
+  bindings as requested. Overall, the config partially meets the requirements but
+  misses key elements and exact sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f89bf12bf85ca79a
+trace_id: tr-072258c1bba2c2385440cb754a3229d1
+valid: true

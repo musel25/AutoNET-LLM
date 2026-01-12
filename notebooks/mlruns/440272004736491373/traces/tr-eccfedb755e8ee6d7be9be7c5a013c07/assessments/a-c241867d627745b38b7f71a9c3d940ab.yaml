@@ -1,0 +1,24 @@
+assessment_id: a-c241867d627745b38b7f71a9c3d940ab
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:22.314Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:22.314Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004996'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP (192.0.2.124), port (57500), and
+  transport protocol (grpc no-tls), which meets the hard requirements. However, the
+  encoding is 'gpb' instead of the expected 'self-describing-gpb'. The sensor paths
+  in the candidate config are unrelated to the requested platform inventory and hardware
+  state; they focus on memory summary and CPU utilization instead of FRU inventory
+  entities and operational status. The sample interval is 10000 ms (10 seconds) instead
+  of the requested 120000 ms (2 minutes), but sample interval is lenient. Overall,
+  the config fails to meet the core sensor-path requirements and encoding, resulting
+  in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 656bb4e7cdec31a3
+trace_id: tr-eccfedb755e8ee6d7be9be7c5a013c07
+valid: true

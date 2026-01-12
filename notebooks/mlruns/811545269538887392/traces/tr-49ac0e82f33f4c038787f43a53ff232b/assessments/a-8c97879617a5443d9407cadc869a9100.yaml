@@ -1,0 +1,28 @@
+assessment_id: a-8c97879617a5443d9407cadc869a9100
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:52.207Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:04:52.207Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007128'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config uses the correct IP (192.0.2.115), port (57500), and
+  transport protocol (grpc no-tls) as requested, which meets the hard requirements.
+  However, the sensor-paths are from the configuration model (Cisco-IOS-XR-ip-ntp-cfg)
+  rather than the operational model (Cisco-IOS-XR-ip-ntp-oper) as requested. The user
+  specifically asked for operational health data (peer status and associations), which
+  is typically under the operational model. The candidate's sensor-paths are related
+  to NTP peers and associations but are configuration state paths, not operational
+  state paths. This is a significant deviation from the expectation. Also, the candidate
+  config lacks subscription and destination-group constructs, which are present in
+  the reference and important for telemetry configuration. Overall, the candidate
+  partially meets the transport and destination requirements but fails to provide
+  the correct sensor-paths and full telemetry subscription structure, resulting in
+  a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 817c3be83f9ae054
+trace_id: tr-49ac0e82f33f4c038787f43a53ff232b
+valid: true

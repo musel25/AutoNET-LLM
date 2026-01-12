@@ -1,0 +1,24 @@
+assessment_id: a-1b69ccc07aed47acbd48c80c832593b3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:10.525Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:06:10.525Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006984'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses incorrect sensor-paths unrelated to NTP operational
+  health; it uses 'Cisco-IOS-XR-ntpd-oper' paths instead of the expected 'Cisco-IOS-XR-ip-ntp-oper'
+  paths for peer status and associations. The destination IP and port are correct,
+  and the protocol 'grpc no-tls' is used as required. However, the config has syntax
+  errors such as duplicated 'port' line and misplaced indentation. The subscription
+  and sensor-group naming is acceptable but the sample-interval is defaulted to 30000ms
+  instead of the expected 120000ms. Overall, the config partially meets transport
+  and destination requirements but fails on sensor-path relevance and some syntax
+  correctness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 199a06cd36c381c7
+trace_id: tr-7ea6283e9740c61777b3ca1483589b5c
+valid: true

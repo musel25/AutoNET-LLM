@@ -1,0 +1,23 @@
+assessment_id: a-d94b66a4ae264700a60d30a15c34bb74
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:34.825Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:23:34.825Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004724'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.116), and port (57500). Encoding is self-describing-gpb as expected. Sensor-paths
+  include relevant multicast operational data (IGMP, PIM, MLD), though the reference
+  expects more specific paths with '/active' and interface details. The candidate
+  uses a sensor-group-id 101 instead of a named group, which is acceptable. Sample
+  interval differs but is not penalized. Overall, the config meets the hard requirements
+  and includes relevant sensor-paths, but lacks some specificity in sensor-paths compared
+  to the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 037dffe2690db3d6
+trace_id: tr-f29b4f0e65e3f833bbdda6232d2db338
+valid: true

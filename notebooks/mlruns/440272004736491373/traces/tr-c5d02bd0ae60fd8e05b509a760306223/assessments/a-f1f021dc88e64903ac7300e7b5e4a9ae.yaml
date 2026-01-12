@@ -1,0 +1,20 @@
+assessment_id: a-f1f021dc88e64903ac7300e7b5e4a9ae
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:50.604Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:50.604Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006112'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is for BGP telemetry, not PTP operational data as
+  requested. The IP, port, transport, and encoding are correct, but the sensor-paths
+  are unrelated to PTP and do not match the expected PTP sensor-paths. The subscription
+  and destination-group names also do not match the expected ones. Therefore, the
+  configuration does not meet the user's request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 879407cd4e7b3d52
+trace_id: tr-c5d02bd0ae60fd8e05b509a760306223
+valid: true

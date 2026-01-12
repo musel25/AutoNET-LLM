@@ -1,0 +1,20 @@
+assessment_id: a-734f682bdee045cabc68d81edd6ec1ec
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:26.404Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:18:26.404Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0003952'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config uses incorrect sensor-paths unrelated to IP SLA operational
+  monitoring; it references performance measurement paths instead of IP SLA operations,
+  latest results, and statistics. The IP, port, transport (grpc no-tls), and encoding
+  are correct, but the core sensor-paths do not match the requirement, which is a
+  hard failure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1be2801b2ded4cf0
+trace_id: tr-a625d2ede6f5c114121da7ebd86554c4
+valid: true

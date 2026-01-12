@@ -1,0 +1,24 @@
+assessment_id: a-a732524136524c4182f1c0a8cff183c9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:06.820Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:06:06.820Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005767999999999999'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config uses gRPC no-tls and the correct IP and port, which
+  meets hard requirements. However, the sensor-paths for interfaces and BGP do not
+  match the expected ones; the candidate uses different sensor paths that are not
+  clearly related to the requested interface generic counters, data-rate, and BGP
+  neighbor/session operational views. The encoding is encode-kvgpb instead of self-describing-gpb
+  as expected, which is a minor mismatch but notable. Sample intervals are correct
+  per subscription. Overall, the config partially meets transport and destination
+  requirements but fails to use the correct sensor paths and encoding, resulting in
+  a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7273ecd30a69f7b9
+trace_id: tr-c44769b83c2c339920ae15dd4816402e
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-a1fc1b9ea4b44a09a8dc4da110a97582
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:11.917Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:15:11.917Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005172'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate config uses the correct IP (192.0.2.133), port (57500), transport
+  (grpc no-tls), and encoding (self-describing-gpb), which meets the hard requirements.
+  However, the sensor-paths are incorrect and unrelated to the requested Ethernet
+  CFM operational data (maintenance domains, MEP database/status, and CFM counters/statistics).
+  The sample interval is correctly set to 60000 ms (60 seconds). The naming and ordering
+  differences are acceptable, but the sensor-paths do not match the expected ones,
+  which is a significant issue.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a20c2ce11f97f994
+trace_id: tr-2778e49ae38196217902d1d14c245a29
+valid: true

@@ -1,0 +1,21 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven config
+  to stream NCS4K frequency synchronization operational data (summary, SSM, interface
+  data). Use gRPC no TLS to 192.0.2.118:57500."}'
+request_time: '2026-01-12T18:36:26.931Z'
+response_preview: '"system\n\nCutting Knowledge Date: December 2023\nToday Date: 12
+  Jan 2026\n\nuser\n\nCreate Cisco IOS XR 7.0.1 telemetry model-driven config to stream
+  NCS4K frequency synchronization operational data (summary, SSM, interface data).
+  Use gRPC no TLS to 192.0.2.118:57500.\n\nReturn only IOS XR telemetry configuration.
+  No markdown. No explanation.assistant\n\ntelemetry model-driven\n sensor-group NCS4K-STATS\n  sensor-path
+  Cisco-IOS-XR-nto-misc-oper:memory-summary/nodes/node/summary\n  sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization\n  sensor-path
+  Cisco-IOS-XR-pfi-im-cmd-oper:interfaces/interface-xr/interface\n!\n subscription
+  SUB-NCS4K\n  sensor-group-id NCS4K-STATS sample-interval 30000\n  destination-group
+  DG-NCS4K\n!\n destination-group DG-NCS4K\n  address-family ipv4 192.0.2.118 port
+  57500\n   encoding gpb\n   protocol gpb\n !\n!\n!"'
+state: OK
+trace_id: tr-9dbcd5fe92f7bd11f52cfc7ea25de072
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

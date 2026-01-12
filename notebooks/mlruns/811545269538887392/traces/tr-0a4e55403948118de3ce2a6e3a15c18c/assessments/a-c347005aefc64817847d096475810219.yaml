@@ -1,0 +1,21 @@
+assessment_id: a-c347005aefc64817847d096475810219
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:24.811Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:21:24.811Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004744'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.125, port 57500,
+  and encoding self-describing-gpb, meeting the hard requirements. However, the sensor-path
+  used (Cisco-IOS-XR-infra-rcmd-oper:ldp/sessions/session) is different and less specific
+  than the expected detailed LDP paths (neighbors, bindings, statistics) under Cisco-IOS-XR-mpls-ldp-oper.
+  This indicates partial but not full fidelity monitoring of LDP as requested. Naming
+  differences and sample-interval (60000 ms) are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5bf6a66bfabbe686
+trace_id: tr-0a4e55403948118de3ce2a6e3a15c18c
+valid: true

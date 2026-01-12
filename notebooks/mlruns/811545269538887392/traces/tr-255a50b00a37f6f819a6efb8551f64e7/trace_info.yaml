@@ -1,0 +1,21 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry configuration
+  for LACP/EtherChannel operational monitoring (bundles, members, counters). Use gRPC
+  with no TLS. Telemetry server is 192.0.2.118 on port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:20:55.613Z'
+response_preview: '"telemetry:\n  version: 1\n  package:\n    name: cisco-ios-xr-telemetry\n  subscription:\n    -
+  id: lacp-etherchannel-monitor\n      sensor-group: lacp-sensor-group\n      destination:\n        address:
+  192.0.2.118\n        port: 57500\n        transport: grpc\n        tls: false\n      encoding:
+  protobuf\n      stream: operational\n  sensor-group:\n    - name: lacp-sensor-group\n      sensor-paths:\n        -
+  /telemetry-model-driven:telemetry/telemetry-model-driven:bundles/bundle/members/member/counters\n        -
+  /telemetry-model-driven:telemetry/telemetry-model-driven:bundles/bundle/operational\n        -
+  /telemetry-model-driven:telemetry/telemetry-model-driven:bundles/bundle/state\n        -
+  /telemetry-model-driven:telemetry/telemetry-model-driven:bundles/bundle/operational/counters\n        -
+  /telemetry-model-driven:telemetry/telemetry-model-driven:bundles/bundle/operational/members/member/counters\n        -
+  /telemetry-model-driven:telemetry/telemetry-model-driven:bundles/bund...'
+state: OK
+trace_id: tr-255a50b00a37f6f819a6efb8551f64e7
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

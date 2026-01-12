@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor CPU and memory operational utilization (processes and summary). Use gRPC
+  with no TLS. Telemetry server 192.0.2.119 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:04:37.566Z'
+response_preview: '"```yang\ntelemetry-configuration {\n  source-address {\n    ipv4-address
+  192.0.2.119;\n    port 57500;\n  }\n  protocol grpc {\n    no-tls;\n  }\n  sensor-group
+  {\n    name cpu-memory-monitor;\n    sensors {\n      sensor {\n        name cpu-operational-utilization;\n        path
+  \"/Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/oper-data/cpu/oper-data\";\n        encoding
+  \"gpb\";\n      }\n      sensor {\n        name memory-operational-utilization;\n        path
+  \"/Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/oper-data/memory/oper-data\";\n        encoding
+  \"gpb\";\n      }\n    }\n  }\n  subscription {\n    name cpu-memory-subscription;\n    sensor-group
+  cpu-memory-monitor;\n    sample-interval 30000; // 30 seconds\n  }\n}\n```"'
+state: OK
+trace_id: tr-3101469489bb5e5d25261d1eddca9244
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

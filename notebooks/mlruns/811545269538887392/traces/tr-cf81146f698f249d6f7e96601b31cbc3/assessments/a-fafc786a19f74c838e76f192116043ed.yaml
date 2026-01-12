@@ -1,0 +1,21 @@
+assessment_id: a-fafc786a19f74c838e76f192116043ed
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:37.469Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:35:37.469Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00045719999999999995'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config uses gRPC with no TLS, correct IP and port, which
+  meets hard requirements. However, the sensor paths are unrelated to LDP neighbors,
+  label bindings, and per-node LDP stats; they reference unrelated operational data.
+  The encoding is JSON instead of the expected self-describing-gpb. Sample interval
+  is 60 seconds vs. 60000 ms in expectation, but this is lenient. Overall, the config
+  fails to monitor the requested LDP telemetry data properly.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a664c9906daa7842
+trace_id: tr-cf81146f698f249d6f7e96601b31cbc3
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-6df67c037043470581b0a1209dda070f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:40.904Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:42:40.904Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006236'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config uses gRPC with no TLS and the correct server IP and
+  port, meeting hard requirements. However, the sensor-paths are unrelated to the
+  expected RIB summary and route counters paths; they reference different operational
+  data and include standby and L2RIB statistics not requested. The expected config
+  uses specific sensor-paths under Cisco-IOS-XR-rib-oper for IPv4 and IPv6 unicast
+  and summary, which are missing. Also, the candidate config lacks encoding and subscription
+  details as per expectations. Overall, the config partially meets transport and destination
+  requirements but fails on relevant sensor-paths and encoding, resulting in a low
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: edfaf1323b51a769
+trace_id: tr-0f33812a9a0547e104e6f9afd1f361ed
+valid: true

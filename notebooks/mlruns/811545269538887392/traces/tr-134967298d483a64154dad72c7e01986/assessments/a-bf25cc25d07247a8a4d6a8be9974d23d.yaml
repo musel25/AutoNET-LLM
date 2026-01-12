@@ -1,0 +1,24 @@
+assessment_id: a-bf25cc25d07247a8a4d6a8be9974d23d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:49.136Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:30:49.136Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006648'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config does not match the expected IOS XR telemetry CLI configuration
+  format. It provides a YANG module snippet rather than the required CLI commands.
+  The IP address (192.0.2.123), port (57500), and transport (grpc no-tls) are mentioned
+  but not in the correct syntax. The sensor paths are not specified as per expectations;
+  instead, it lists RSVP interfaces, neighbors, and sessions in a generic container
+  without referencing the exact sensor paths. Sample interval is 30 seconds in candidate
+  vs 30000 ms (30 seconds) in expectations, which is acceptable. Overall, the candidate
+  fails to provide a valid IOS XR telemetry configuration and is mostly unrelated
+  to the expected output.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 29a8d5cad8c0a677
+trace_id: tr-134967298d483a64154dad72c7e01986
+valid: true

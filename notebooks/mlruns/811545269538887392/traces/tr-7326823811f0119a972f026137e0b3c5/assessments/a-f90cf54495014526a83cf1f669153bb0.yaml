@@ -1,0 +1,21 @@
+assessment_id: a-f90cf54495014526a83cf1f669153bb0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:12:00.880Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T20:12:00.880Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00042879999999999996'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.115, port 57500,
+  and relevant sensor-paths for NTP peer status and associations, matching the hard
+  requirements. The sensor-group and subscription names differ, and the candidate
+  omits 'associations-detail' sensor-path and has a different sample-interval, but
+  these are acceptable per instructions. Overall, the config is accurate and relevant
+  with minor acceptable deviations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b88992531350af0a
+trace_id: tr-7326823811f0119a972f026137e0b3c5
+valid: true

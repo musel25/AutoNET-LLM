@@ -1,0 +1,23 @@
+assessment_id: a-bcfeede12c124a068274a94c72b64558
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:12.622Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T20:01:12.622Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005108000000000001'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses the specified IP (192.0.2.117), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. However, the sensor-paths are from the configuration model (Cisco-IOS-XR-infra-rsi-cfg)
+  rather than the operational model (Cisco-IOS-XR-infra-rsi-oper) as requested, and
+  the sensor-paths are fewer and less comprehensive than expected. The sensor-group
+  and destination-group names differ but that is acceptable. Sample-interval differs
+  but is not penalized. Overall, the config is mostly correct but the sensor-paths
+  do not fully match the operational monitoring intent.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: fe120d0caa3af9bb
+trace_id: tr-d8125948bd5144748a773168bc89868c
+valid: true

@@ -1,0 +1,20 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor telemetry/MDT operational health itself: active subscriptions, destination
+  states, and internal counters (drops/errors). Use gRPC with no TLS. Collector 192.0.2.136
+  port 57500. Sample every 30 seconds."}'
+request_time: '2026-01-12T18:45:44.763Z'
+response_preview: '"```iosxr\ntelemetry model-driven\n destination-group GRPC-DEST\n  address-family
+  ipv4\n   address 192.0.2.136 57500\n  !\n  protocol grpc\n  no tls\n !\n subscription
+  SUBSCRIPTION-HEALTH\n  sensor-path Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/telemetry-system/state\n  sample-interval
+  30000\n  destination-id GRPC-DEST\n !\n subscription SUBSCRIPTION-DEST-STATE\n  sensor-path
+  Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/telemetry-system/destination-groups/destination-group/state\n  sample-interval
+  30000\n  destination-id GRPC-DEST\n !\n subscription SUBSCRIPTION-COUNTERS\n  sensor-path
+  Cisco-IOS-XR-telemetry-model-driven-oper:telemetry-model-driven/telemetry-system/internal-counters/state\n  sample-interval
+  30000\n  destination-id GRPC-DEST\n !\n!\n```"'
+state: OK
+trace_id: tr-85987e047ad71e99f5b924a61c00eae6
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

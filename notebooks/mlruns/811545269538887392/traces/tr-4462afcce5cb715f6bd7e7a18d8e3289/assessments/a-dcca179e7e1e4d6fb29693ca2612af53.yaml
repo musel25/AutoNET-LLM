@@ -1,0 +1,26 @@
+assessment_id: a-dcca179e7e1e4d6fb29693ca2612af53
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:06.876Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:21:06.876Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006692'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.111:57500 and
+  includes sensor paths related to IPv4 ACL and prefix-list operational data, which
+  matches the hard requirements. However, the sensor paths in the candidate are generic
+  YANG paths (/acl/ipv4/acl-sets/acl-set/entries/entry and /prefix-list/prefixes/prefix)
+  rather than the specific Cisco IOS XR operational model paths expected (e.g., Cisco-IOS-XR-ipv4-acl-oper:ipv4-acl-and-prefix-list/access-list-manager/accesses).
+  Also, the candidate config lacks the OOR details as a separate sensor path, instead
+  including it as a flag within the sensor-path config, which may not be equivalent.
+  The candidate does not specify encoding (self-describing-gpb) or subscription and
+  destination-group sections, which are present in the reference. Overall, the candidate
+  partially meets the requirements but misses key details and exact sensor paths,
+  so the score is moderate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ac466502ceba2736
+trace_id: tr-4462afcce5cb715f6bd7e7a18d8e3289
+valid: true

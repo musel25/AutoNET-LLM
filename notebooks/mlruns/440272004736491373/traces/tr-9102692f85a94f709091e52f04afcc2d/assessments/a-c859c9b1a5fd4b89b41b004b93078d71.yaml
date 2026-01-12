@@ -1,0 +1,19 @@
+assessment_id: a-c859c9b1a5fd4b89b41b004b93078d71
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:41.654Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:41.654Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000578'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is for BGP telemetry, not VRF operational monitoring
+  as requested. The sensor-paths are unrelated to VRF state and route-targets. The
+  destination IP, port, and protocol are mostly correct but the sensor paths and sensor-group
+  do not match the user request or expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 07c58882a03af382
+trace_id: tr-9102692f85a94f709091e52f04afcc2d
+valid: true

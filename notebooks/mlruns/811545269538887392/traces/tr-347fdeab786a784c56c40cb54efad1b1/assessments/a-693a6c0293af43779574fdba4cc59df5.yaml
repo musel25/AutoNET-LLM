@@ -1,0 +1,24 @@
+assessment_id: a-693a6c0293af43779574fdba4cc59df5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:32.589Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:33:32.589Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000562'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.121), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sampling
+  interval is 60000 ms (60s) as requested. However, the sensor-paths differ from the
+  expected ones: candidate uses ''arp/entries/entry'', ''arp/summary'', ''arp/traffic-node'',
+  and ''arp/resolution-history-client'' while the expectation is for ''arp/nodes/node/entries'',
+  ''arp/nodes/node/summary'', and ''arp/nodes/node/statistics''. The candidate includes
+  unrelated sensor-paths and misses the per-node structure, which is important for
+  the requested per-node stats. Naming and ordering differences are acceptable, but
+  sensor-path relevance is partially off, so a moderate penalty is applied.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d0a615c2d93157e5
+trace_id: tr-347fdeab786a784c56c40cb54efad1b1
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-062f00deade44d8fb341f286db2d4c0f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:27.998Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:38:27.998Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048760000000000003'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.117),
+  and port (57500). However, the sensor-paths used are from different operational
+  models (subscriber/session and traffic-collector) rather than the expected VRF operational
+  model paths (rsi/vrfs and route-targets). The destination-group and subscription
+  naming differ but that is acceptable. The encoding is not explicitly specified in
+  the candidate, which is a minor omission. Overall, the key hard requirements are
+  met except the sensor-paths are not closely aligned with the expected VRF operational
+  monitoring paths, leading to a moderate penalty.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d2f1e32ef92f8d26
+trace_id: tr-687dc2d1819aa2a7ccc5064748a931b2
+valid: true

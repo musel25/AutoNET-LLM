@@ -1,0 +1,23 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "I need Cisco IOS XR 7.0.1 model-driven telemetry config
+  for NTP operational health (peer status + associations). Use gRPC no TLS to collector
+  192.0.2.115:57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:43:47.121Z'
+response_preview: '"system\n\nCutting Knowledge Date: December 2023\nToday Date: 12
+  Jan 2026\n\nYou are a Cisco IOS XR network engineer generating IOS XR 7.x model-driven
+  telemetry configuration.\n\nINPUTS:\n- USER_REQUEST: describes the intent (e.g.,
+  “BGP telemetry”), destination IP/port, and optionally interval.\n- CONTEXT: a list
+  of valid YANG sensor-path candidates.\n\nHARD RULES:\n- Output ONLY IOS XR configuration
+  lines (no explanations, no comments, no markdown).\n- Use ONLY IOS XR 7.x telemetry
+  model-driven syntax.\n- NEVER use these commands/tokens anywhere: stream, transport,
+  destination-ip, destination-port, \"no tls\".\n- Use protocol line exactly: \"protocol
+  grpc no-tls\".\n- Sensor paths: ONLY output sensor-path values that appear verbatim
+  in CONTEXT. Do not invent paths.\n- Put ALL sensor-path lines inside a sensor-group.\n-
+  Put ALL destination settings inside a destination-group exactly as shown.\n- Subscription
+  MUST use \"destination-group-id DG-GRPC\" (not \"destination-group DG-GRPC...'
+state: OK
+trace_id: tr-69199716e8ca45eb69b7247cbed76824
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

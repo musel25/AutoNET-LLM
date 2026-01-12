@@ -1,0 +1,22 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor optics/transceivers with extra emphasis on thresholds and lane data (so
+  alarms can be detected). Use gRPC with no TLS. Telemetry server 192.0.2.128 port
+  57500. Sample every 2 minutes."}'
+request_time: '2026-01-12T18:11:14.938Z'
+response_preview: '"```yaml\ntelemetry:\n  model-driven:\n    enable: true\n    gRPC:\n      server-address:
+  192.0.2.128\n      port: 57500\n      tls: false\n    sample-interval: 120  # seconds
+  (2 minutes)\n    # Define the sensor groups for optics/transceivers with thresholds
+  and lane data\n    sensor-groups:\n      optics-transceivers:\n        sensor-group-attributes:\n          sensor-group-name:
+  optics-transceivers\n          sensor-group-interval: 120\n        sensor-paths:\n          -
+  sensor-path: \"Cisco-IOS-XR-telemetry-model-driven-oper:telemetry/optics/transceivers/transceiver\"\n            config:\n              exclude-filter:
+  false\n            sensor-attributes:\n              sensor-name: transceiver\n              description:
+  \"Optics/transceiver data including thresholds and lane info\"\n              threshold:\n                alarm-high:
+  85\n                alarm-low: 15\n                warning-high: 80\n                warning-low:
+  20\n              lane-data:\n             ...'
+state: OK
+trace_id: tr-0bc1341dc4c34db26c444c531bd10303
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,23 @@
+assessment_id: a-b896c7cf9e8b4f80aff8da33103387e7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:26:10.547Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:26:10.547Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005196'
+  mlflow.assessment.sourceRunId: e41af719a0d24784b6bf3c80a5f6109a
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sensor-paths
+  are relevant to SR-TE and XTC operational monitoring but differ from the reference
+  paths, using Cisco-IOS-XR-segment-routing-ms-oper instead of Cisco-IOS-XR-infra-xtc-agent-oper
+  for policies and forwarding, and the srms path is included in both. The sensor-group
+  and subscription names differ, which is acceptable. Sample-interval differs but
+  is not penalized. Overall, the config meets the hard requirements and uses relevant
+  sensor-paths, though not exactly matching the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0a00524c4d4fbb87
+trace_id: tr-0b4524ec0470bf92467c310addfecb95
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-16467a173a1f4b64913e9237af464b2d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:54.745Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:13:54.745Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00046679999999999996'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.112), and port (57500), and self-describing-gpb encoding, meeting the hard
+  requirements. However, it lacks the detailed sensor-paths for clients, interfaces,
+  and label-range as specified in the expectations, instead using a generic sensor-path
+  'mpls-lsd:mpls-lsd'. The subscription and transport method structure is simplified
+  and does not include sensor-groups or destination-groups as expected. Sample-interval
+  differs but is not penalized heavily. Overall, the config is partially correct but
+  incomplete in sensor-path specificity and grouping.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d1ca7e47f6b69836
+trace_id: tr-d4a7ee9ca9e5e5a9f5901ae015990997
+valid: true

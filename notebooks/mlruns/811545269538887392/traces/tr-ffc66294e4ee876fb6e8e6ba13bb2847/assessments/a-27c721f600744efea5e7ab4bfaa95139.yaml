@@ -1,0 +1,23 @@
+assessment_id: a-27c721f600744efea5e7ab4bfaa95139
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:00.883Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:48:00.883Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005388'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.122), and port (57500), meeting the hard requirements. However, the sensor
+  paths are unrelated to MPLS TE operational monitoring; they reference traffic collector,
+  BGP, and BFD paths instead of MPLS TE tunnels, tunnel statistics, and summary. The
+  sample interval is 60 seconds as requested, but the candidate uses 'sample-interval
+  60' instead of milliseconds (60000), which is acceptable as lenient. Overall, the
+  config meets transport and destination requirements but fails to specify the correct
+  sensor paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c32acdd618a3241c
+trace_id: tr-ffc66294e4ee876fb6e8e6ba13bb2847
+valid: true

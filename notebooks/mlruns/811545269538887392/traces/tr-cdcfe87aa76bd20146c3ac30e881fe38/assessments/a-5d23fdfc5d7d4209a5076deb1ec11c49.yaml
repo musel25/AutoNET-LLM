@@ -1,0 +1,20 @@
+assessment_id: a-5d23fdfc5d7d4209a5076deb1ec11c49
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:56.095Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T20:11:56.095Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00037799999999999997'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config uses an unrelated sensor-path (traffic-collector/afs/af/counters)
+  instead of the required system resource pressure paths (CPU utilization, memory
+  utilization, and processes). IP, port, transport, and encoding are correct, but
+  the sensor-paths do not match the user request or expectations, which is a hard
+  requirement.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3f5c4987fb6e0e59
+trace_id: tr-cdcfe87aa76bd20146c3ac30e881fe38
+valid: true

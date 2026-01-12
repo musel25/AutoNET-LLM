@@ -1,0 +1,20 @@
+assessment_id: a-68090e684bd4484ea037d538842d7f59
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:27.510Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:57:27.510Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00039559999999999997'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses sensor paths related to NTP instead of PTP operational
+  data as requested. The transport protocol is grpc with TLS enabled, whereas the
+  requirement specifies grpc with no TLS. The encoding is json instead of self-describing-gpb.
+  Although the IP and port match, the sensor paths and transport protocol do not meet
+  the hard requirements, resulting in a failing score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a4a8e1d4a93cae96
+trace_id: tr-12ee3a3ff78034c900fa58065b5e268f
+valid: true

@@ -1,0 +1,17 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor system resource pressure: CPU utilization, memory utilization, and top
+  processes (process list). Use gRPC with no TLS. Collector 192.0.2.129:57500. Use
+  a 30s sample interval."}'
+request_time: '2026-01-12T18:47:59.152Z'
+response_preview: '"telemetry\n  version 1.0\n  protocol grpc\n  no-tls\n  destination-group
+  DEST_GROUP\n    address 192.0.2.129\n    port 57500\n  subscription SYSTEM_RESOURCE_PRESSURE\n    sample-interval
+  30\n    encoding encode-json\n    destination-group DEST_GROUP\n    filter\n      /Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs/af/counters\n      /Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs\n      /Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table/default-vrf/afs/af/counters/labels/label\n    data\n      /Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs/af/counters\n      /Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs\n      /Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table/default-vrf/afs/af/counters/labels/label\n  sensor-group
+  SYSTEM_RESOURCES\n    sensor CPU-Utilization\n      path /Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs/af/counters\n      resource-type
+  cpu\n    sensor Memory-Utilization\n      path /Cisco-IOS-XR-infra-tc-oper:traffic-collector/afs/af/counters...'
+state: OK
+trace_id: tr-5027d628615f6bb0611f7f161a1d177b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

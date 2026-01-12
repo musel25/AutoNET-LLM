@@ -1,0 +1,22 @@
+assessment_id: a-1e992d337fb04c29acf65ef3522c2a85
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:27.050Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:57:27.050Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00044439999999999996'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP (192.0.2.113) and port (57500)
+  and gRPC transport, but it incorrectly specifies 'tls' instead of 'no-tls'. The
+  encoding is 'gpb' instead of the expected 'self-describing-gpb'. Sensor-paths are
+  related to RSVP but differ from the expected ones; they are not clearly unrelated
+  but not fully aligned either. Sample interval and naming differ but are not penalized
+  heavily. Overall, the config partially meets requirements but fails on critical
+  transport and encoding settings.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 50f6c73e0e023a41
+trace_id: tr-7f42750393b33f4d51914a4bf0cb2fb1
+valid: true

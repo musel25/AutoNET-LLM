@@ -1,0 +1,22 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for IPv6 Neighbor Discovery operational monitoring (neighbors + interfaces). Use
+  gRPC no TLS to 192.0.2.116 port 57500."}'
+request_time: '2026-01-12T18:30:53.659Z'
+response_preview: '"```yang\nmodule Cisco-IOS-XR-telemetry-model-driven-cfg-ixr701
+  {\n  namespace \"http://cisco.com/ns/yang/Cisco-IOS-XR-telemetry-model-driven-cfg-ixr701\";\n  prefix
+  telemetry-model-driven-cfg-ixr701;\n\n  import ietf-inet-types {\n    prefix inet;\n  }\n  import
+  Cisco-IOS-XR-types {\n    prefix xr;\n  }\n  import cisco-semver {\n    prefix semver;\n  }\n\n  organization\n    \"Cisco
+  Systems, Inc.\";\n  contact\n    \"Cisco Systems, Inc.\n     Customer Service\n     Postal:
+  170 West Tasman Drive\n     San Jose, CA 95134\n     Tel: +1 800 553-NETS\n     E-mail:
+  cs-yang@cisco.com\";\n  description\n    \"Telemetry configuration for IPv6 Neighbor
+  Discovery operational monitoring (neighbors + interfaces) on IOS XR 7.0.1, using
+  gRPC no TLS to 192.0.2.116 port 57500.\";\n\n  revision 2024-04-27 {\n    description
+  \"Configuration for IPv6 ND operational telemetry on XR 7.0.1.\";\n    semver:module-version
+  \"1.0.0\";\n  }\n\n  container telemetry {\n    description \"Telemetry client config...'
+state: OK
+trace_id: tr-c5fa224b0da800ac302e22fcdb8b70cf
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

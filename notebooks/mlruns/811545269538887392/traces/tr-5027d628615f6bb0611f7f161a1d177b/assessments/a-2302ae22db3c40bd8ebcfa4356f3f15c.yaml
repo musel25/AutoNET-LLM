@@ -1,0 +1,20 @@
+assessment_id: a-2302ae22db3c40bd8ebcfa4356f3f15c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:01.113Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:48:01.113Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048319999999999993'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config uses incorrect sensor paths unrelated to system resource
+  pressure; it monitors traffic collector counters instead of CPU, memory, and process
+  list. The transport protocol, IP, and port are correct, but encoding is 'encode-json'
+  instead of 'self-describing-gpb' as expected. Sample interval is 30 seconds as requested,
+  but sensor paths are clearly unrelated, which is a critical error.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ab969b183c0d6950
+trace_id: tr-5027d628615f6bb0611f7f161a1d177b
+valid: true

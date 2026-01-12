@@ -1,0 +1,21 @@
+assessment_id: a-620c37d0cf934dfda441c6de0b5c6ade
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:47.528Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:00:47.528Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004971999999999999'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.125, and port
+  57500, and encoding self-describing-gpb, meeting the hard requirements. However,
+  the sensor-paths are mostly unrelated to LDP; they reference LLDP and rcmd instead
+  of MPLS LDP neighbors, bindings, and statistics as requested. The sample-interval
+  is 60000 ms (60 seconds), which is correct. Naming and ordering differences are
+  acceptable. Due to incorrect sensor-paths, the config only partially meets the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 046b52a9f6bd9624
+trace_id: tr-6aa1dc9c2bf558073d48639ab19be935
+valid: true

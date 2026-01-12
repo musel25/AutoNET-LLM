@@ -1,0 +1,26 @@
+assessment_id: a-fb1d0f432f5e4057a1b2018cd06b29b6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:53.466Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:30:53.466Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007212'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly specifies two collectors with the correct
+  IPs, ports, gRPC protocol, and no TLS, meeting the hard requirements. It defines
+  sensor groups for interface counters and QoS stats with appropriate sample intervals.
+  However, the sensor-paths used are generic and do not match the detailed Cisco IOS
+  XR specific sensor-paths expected in the reference, which include specific operational
+  data models for interfaces and QoS. The candidate's sensor-paths are related but
+  less precise and do not fully align with the expected paths, which is a moderate
+  penalty. The candidate also lacks explicit subscription and encoding details (self-describing-gpb)
+  present in the reference, which affects completeness but not the hard requirements.
+  Overall, the candidate meets the core transport and destination requirements but
+  falls short on sensor-path specificity and encoding details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: abff9e2dadb0e887
+trace_id: tr-eb597b522ef21cac509802006b0b2106
+valid: true

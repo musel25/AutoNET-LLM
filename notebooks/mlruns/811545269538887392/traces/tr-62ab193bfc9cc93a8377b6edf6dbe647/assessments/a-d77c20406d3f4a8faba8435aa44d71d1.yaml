@@ -1,0 +1,21 @@
+assessment_id: a-d77c20406d3f4a8faba8435aa44d71d1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:23.617Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:18:23.617Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004472'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.125, port 57500,
+  and sample interval 60000 ms as requested. However, the sensor-paths are generic
+  and do not match the expected detailed IOS XR LDP operational model paths, which
+  are more specific and include namespaces. The sensor-group and destination-group
+  names differ but that is acceptable. Overall, the config meets transport and destination
+  requirements but sensor-paths are only partially aligned, reducing the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 36e0069ed2079d07
+trace_id: tr-62ab193bfc9cc93a8377b6edf6dbe647
+valid: true

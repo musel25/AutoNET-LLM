@@ -1,0 +1,23 @@
+assessment_id: a-c9b22874069f4245a10cd1025ba8f637
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:03.422Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:21:03.422Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005367999999999999'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.130),
+  and port (57500). It specifies sample-interval as 30 seconds, which is acceptable.
+  However, the sensor-paths are simplified and do not match the detailed and fully
+  qualified YANG model paths expected (missing 'processes/process/vrfs/vrf' hierarchy
+  and module prefix). The candidate's sensor-paths are related to OSPFv3 operational
+  state but are less precise and may not be accepted by the device as is. Encoding
+  is not specified in the candidate config, which is a minor omission. Overall, the
+  config meets hard requirements but lacks full accuracy in sensor-paths and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ff6e81eab4fcce8f
+trace_id: tr-fedcd953f8882a58640ba8a8feb2a022
+valid: true

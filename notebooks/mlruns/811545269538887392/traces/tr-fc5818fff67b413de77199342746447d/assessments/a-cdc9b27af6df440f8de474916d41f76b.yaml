@@ -1,0 +1,24 @@
+assessment_id: a-cdc9b27af6df440f8de474916d41f76b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:46.327Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:30:46.327Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005135999999999999'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.112), and port (57500), fulfilling the hard requirements. However, the
+  sensor-paths used are from the cef-lba model, which is not aligned with the expected
+  sensor-paths from the fib-common-oper model for FIB operational monitoring. The
+  candidate includes unrelated sensor-paths (lfib and lfib-statistics) that are not
+  relevant to the request. The candidate also lacks encoding specification and subscription/destination-group
+  structure present in the expectation. Overall, the transport and connection details
+  are correct, but the sensor-paths and configuration structure do not meet the expectations
+  for FIB operational monitoring.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 088d3cabe851e381
+trace_id: tr-fc5818fff67b413de77199342746447d
+valid: true

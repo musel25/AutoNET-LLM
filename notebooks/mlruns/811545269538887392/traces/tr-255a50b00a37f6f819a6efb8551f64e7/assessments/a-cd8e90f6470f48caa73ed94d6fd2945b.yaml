@@ -1,0 +1,25 @@
+assessment_id: a-cd8e90f6470f48caa73ed94d6fd2945b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:20:58.835Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:20:58.835Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006180000000000001'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses the specified IP (192.0.2.118), port
+  (57500), transport (grpc no TLS), and encoding (protobuf). It includes multiple
+  sensor-paths related to LACP/EtherChannel bundles, members, and counters, which
+  are relevant though more verbose and with different namespaces than the reference.
+  The reference uses specific Cisco IOS XR operational paths and self-describing-gpb
+  encoding, while the candidate uses telemetry-model-driven paths and protobuf encoding.
+  The candidate's sensor-paths are related but not exactly matching the reference's
+  expected paths. Overall, the candidate meets the hard requirements and captures
+  relevant telemetry data, but differs in sensor-path specificity and encoding type,
+  resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 280460aca66f43e6
+trace_id: tr-255a50b00a37f6f819a6efb8551f64e7
+valid: true

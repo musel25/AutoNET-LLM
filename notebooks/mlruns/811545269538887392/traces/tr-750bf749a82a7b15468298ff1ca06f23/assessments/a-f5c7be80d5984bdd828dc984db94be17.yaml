@@ -1,0 +1,23 @@
+assessment_id: a-f5c7be80d5984bdd828dc984db94be17
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:56.705Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:13:56.705Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004944'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), meeting
+  the hard requirements. Sensor-paths are relevant to SR-TE and XTC operational monitoring
+  but differ from the reference in module names and paths, which may reflect different
+  IOS XR versions or naming conventions. The candidate uses 'destination' instead
+  of 'address-family ipv4' but this is acceptable. Sample-interval differs but is
+  not penalized. Overall, the config is functionally aligned but with some deviations
+  in sensor-path naming and grouping.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0404592108cd84d1
+trace_id: tr-750bf749a82a7b15468298ff1ca06f23
+valid: true

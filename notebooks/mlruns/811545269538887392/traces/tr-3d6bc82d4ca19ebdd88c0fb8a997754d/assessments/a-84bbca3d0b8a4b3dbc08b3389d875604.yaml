@@ -1,0 +1,23 @@
+assessment_id: a-84bbca3d0b8a4b3dbc08b3389d875604
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:48.941Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T20:08:48.941Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000516'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config correctly uses the specified IP (192.0.2.115), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sensor-paths are related to NetFlow statistics but differ
+  from the expected ones; they focus on 'Cisco-IOS-XR-dnx-netflow-oper' paths rather
+  than 'Cisco-IOS-XR-netflow-oper' and 'Cisco-IOS-XR-flowspec-oper' as in the reference.
+  The sensor-group and destination-group names differ but that is acceptable. Sample-interval
+  differs (30000 vs 60000) which is lenient. Overall, the config is relevant and functional
+  but not fully aligned with the expected sensor-paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 77df7a079170972a
+trace_id: tr-3d6bc82d4ca19ebdd88c0fb8a997754d
+valid: true

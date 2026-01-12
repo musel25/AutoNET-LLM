@@ -1,0 +1,23 @@
+assessment_id: a-f5046d277a3849258051393b30c8e1ea
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:41.028Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:42:41.028Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047599999999999997'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.114), and port (57500), and uses proto encoding which is acceptable. However,
+  the sensor-paths differ from the expected ones; the candidate uses Cisco-IOS-XR-infra-tc-oper
+  paths related to traffic collector ACL counters, while the expectation is for Cisco-IOS-XR-acl-oper
+  paths related to active ACLs and interfaces. The sample interval differs but is
+  not penalized. Overall, the candidate meets transport and addressing requirements
+  but the sensor-paths are related but not the exact expected ones, so partial credit
+  is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f7690f8b435e1a6c
+trace_id: tr-211e6e9ec7cabb5261bf88f039345426
+valid: true

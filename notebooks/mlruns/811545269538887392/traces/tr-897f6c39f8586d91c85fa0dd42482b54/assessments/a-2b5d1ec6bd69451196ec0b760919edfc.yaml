@@ -1,0 +1,23 @@
+assessment_id: a-2b5d1ec6bd69451196ec0b760919edfc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:47:58.266Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:47:58.266Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005195999999999999'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.110), and port (57500), and sets encoding to self-describing-json (close
+  to expected self-describing-gpb). However, the sensor-paths used are different and
+  more specific to l2fibx-con-l2tpv2s rather than the broader l2vpnv2 active xconnects
+  and pseudowires expected. The candidate also uses a different config structure and
+  naming conventions. Sample interval and heartbeat interval differ but are not critical.
+  Overall, the candidate meets transport and destination requirements but diverges
+  on sensor-paths and encoding format, leading to a partial score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 48dd7e39078cf47f
+trace_id: tr-897f6c39f8586d91c85fa0dd42482b54
+valid: true

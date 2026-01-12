@@ -1,0 +1,17 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 model-driven telemetry configuration
+  for PTP operational data (global summary, node summary, packet counters). Use gRPC
+  with no TLS. Collector is 192.0.2.117 port 57500."}'
+request_time: '2026-01-12T18:13:53.903Z'
+response_preview: '"telemetry-model-driven model-driven-telemetry 100\n sensor-group
+  PTP-OPER\n  sensor-path Cisco-IOS-XR-ptp-oper:ptp/global-summary\n  sensor-path
+  Cisco-IOS-XR-ptp-oper:ptp/node-summaries/node-summary\n  sensor-path Cisco-IOS-XR-ptp-oper:ptp/packet-counters\n
+  !\n subscription PTP-OPER-SUB\n  sensor-group-id 100\n  encoding self-describing-gpb\n  stream-model-gpb\n  destination-group
+  DG-PTP\n !\n!\ndestination-group DG-PTP\n address-family ipv4\n  destination 192.0.2.117\n  port
+  57500\n  protocol grpc\n  no-tls\n !\n!"'
+state: OK
+trace_id: tr-6dcde110372723a26670d7ec3cfe53f3
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

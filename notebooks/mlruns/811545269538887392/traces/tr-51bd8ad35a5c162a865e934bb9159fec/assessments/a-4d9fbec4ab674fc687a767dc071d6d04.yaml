@@ -1,0 +1,21 @@
+assessment_id: a-4d9fbec4ab674fc687a767dc071d6d04
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:35.132Z'
+feedback:
+  value: 1.0
+last_update_time: '2026-01-12T18:33:35.132Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005152'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: 'The candidate config matches the hard requirements exactly: IP address
+  192.0.2.134, port 57500, transport protocol grpc with no TLS, and encoding self-describing-gpb.
+  The sensor paths correspond correctly to the requested IP SLA operational monitoring
+  data (configured operations, latest results, and summary statistics). Minor differences
+  in naming and ordering are acceptable as per instructions. Sample interval is consistent
+  at 30000 ms (30 seconds). No unrelated sensor paths are present.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 65be9786a5b52b77
+trace_id: tr-51bd8ad35a5c162a865e934bb9159fec
+valid: true

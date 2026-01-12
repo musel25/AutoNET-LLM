@@ -1,0 +1,25 @@
+assessment_id: a-2edfb8c1b1694a56a8546c3df1e33c5e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:51.830Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:08:51.830Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000742'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config uses the correct IP (192.0.2.126), port (57500), transport
+  (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements.
+  However, the sensor paths differ significantly from the expected ones. The user
+  requested ISIS deep operational monitoring including adjacencies, interface state,
+  and SPF/summary statistics, which correspond to neighbors, interfaces, and statistics
+  sensor paths in the reference. The candidate's sensor paths focus on NSR status
+  and XTC topology nodes, which are related to ISIS but not aligned with the requested
+  data. Sample interval is 60000 ms in both, which is acceptable. Overall, the config
+  meets transport and destination requirements but the sensor paths are not clearly
+  related to the requested telemetry data, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c7748888f08714b8
+trace_id: tr-d10cfdf6bd3d891bac2184a02cc0c306
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-2551d5dbf5004d40bd55d370973e482b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:19.305Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:57:19.305Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP (192.0.2.113) and port (57500)
+  and gRPC transport, but incorrectly specifies 'tls' instead of 'no-tls'. The encoding
+  is 'json' instead of 'self-describing-gpb' as expected. Sensor-paths are related
+  to QoS policy-map statistics but differ from the expected paths; they are more specific
+  to interface service-policy instances rather than node-level policy-map and class-map
+  data. Sample-interval is much higher (300000 vs 30000) but this is lenient. Overall,
+  the config partially meets requirements but has critical mismatches in transport
+  security and encoding, and sensor-paths differ from expectations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0c968076b642d8c8
+trace_id: tr-282ecb2734616828a5dda8a11aeca400
+valid: true

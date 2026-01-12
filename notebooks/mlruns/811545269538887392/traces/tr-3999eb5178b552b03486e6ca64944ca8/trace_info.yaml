@@ -1,0 +1,16 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  to monitor optics/transceivers with extra emphasis on thresholds and lane data (so
+  alarms can be detected). Use gRPC with no TLS. Telemetry server 192.0.2.128 port
+  57500. Sample every 2 minutes."}'
+request_time: '2026-01-12T19:03:02.538Z'
+response_preview: '"telemetry\n  model-driven\n    subscription OpticsTelemetrySubscription\n      destination-group
+  OpticsDestinationGroup\n        gRPC\n          address 192.0.2.128\n          port
+  57500\n          no-tls\n      sample-interval 120\n      trigger-on-change\n      encoding
+  encode-json\n      filter\n        container optics-oper\n          leaf-list path\n            /optics-oper/optics-ports/optics-port\n            /optics-oper/optics-ports/optics-port/optics-info/extended-alarm-alarm-info/lo-tec1\n            /optics-oper/optics-ports/optics-port/optics-info/extended-alarm-alarm-info/lo-tec2\n            /optics-oper/optics-ports/optics-port/optics-lanes/optics-lane\n            /optics-oper/optics-ports/optics-port/optics-dwdm-carrier-channel-map\n            /optics-oper/optics-ports/optics-port/ots-spectrum-info\n            /optics-oper/optics-ports/optics-port/ots-spectrum-info/spectrum-info\n            /optics-oper/optics-ports/optics-port/optics-info/lane-data/lane-alarm-...'
+state: OK
+trace_id: tr-3999eb5178b552b03486e6ca64944ca8
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

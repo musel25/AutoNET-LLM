@@ -1,0 +1,22 @@
+assessment_id: a-c01affa6a6bc4c518eff34058365ed39
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:20.048Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:57:20.048Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00046239999999999996'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP (192.0.2.110) and port (57500)
+  and gRPC transport, but incorrectly specifies 'tls' instead of 'no-tls'. The encoding
+  is 'json' instead of the expected 'self-describing-gpb'. Sensor-paths are related
+  to L2VPN but differ from the expected ones, including some unrelated paths and missing
+  pseudowire-specific paths. Naming and sample-interval differences are acceptable,
+  but the protocol TLS setting and encoding are hard mismatches, significantly reducing
+  the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8bfe48334ba04450
+trace_id: tr-5b5b781709aa72db415e32309528822b
+valid: true

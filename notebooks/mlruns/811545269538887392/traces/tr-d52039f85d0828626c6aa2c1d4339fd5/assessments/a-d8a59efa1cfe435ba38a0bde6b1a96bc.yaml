@@ -1,0 +1,22 @@
+assessment_id: a-d8a59efa1cfe435ba38a0bde6b1a96bc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:31.716Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:07:31.716Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005851999999999999'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.137),
+  and port (57500). Encoding is encode-gpb which is acceptable though the reference
+  uses self-describing-gpb. Sensor-paths are relevant to L3VPN BGP neighbors and AFI/SAFI
+  summaries, though they use Cisco-IOS-XR-mpls-vpn-oper instead of Cisco-IOS-XR-ipv4-bgp-oper
+  as in the reference. Sample interval is 60000 ms (60 seconds) as requested. The
+  config is functionally correct and meets hard requirements, minor differences in
+  sensor-path namespaces and encoding are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f5acf77fa702d4f9
+trace_id: tr-d52039f85d0828626c6aa2c1d4339fd5
+valid: true

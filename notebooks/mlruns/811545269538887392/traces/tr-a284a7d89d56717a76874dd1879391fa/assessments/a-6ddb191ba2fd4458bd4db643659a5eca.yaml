@@ -1,0 +1,25 @@
+assessment_id: a-6ddb191ba2fd4458bd4db643659a5eca
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:12:00.560Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T20:12:00.560Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006000000000000001'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses the specified IP (192.0.2.137), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sample interval is 60000 ms (60 seconds), which matches the
+  request. However, the sensor-paths chosen focus on 'performance-statistics/global/te-connection'
+  for active and standby instances, which are not directly related to per-VRF neighbor/session
+  state and AFI/SAFI summary as requested. The reference config includes sensor-paths
+  for vrf, neighbors, and afs/af, which are more relevant to the user's request. The
+  candidate's sensor-group name and destination-group name differ but that is acceptable.
+  Overall, the config is functional but the sensor-paths are only partially aligned
+  with the request, leading to a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0862444cda6d6631
+trace_id: tr-a284a7d89d56717a76874dd1879391fa
+valid: true

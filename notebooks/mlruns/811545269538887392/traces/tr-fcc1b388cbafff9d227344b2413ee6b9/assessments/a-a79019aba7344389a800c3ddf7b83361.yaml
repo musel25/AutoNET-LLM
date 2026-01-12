@@ -1,0 +1,24 @@
+assessment_id: a-a79019aba7344389a800c3ddf7b83361
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:14.244Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:34:14.244Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005632'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.114, and port
+  57500 as required. Encoding is self-describing-gpb, matching expectations. However,
+  sensor-group and sensor-paths differ significantly from the expected model-driven
+  paths for VRRP operational data (summary + IPv4/IPv6 virtual routers). The candidate
+  uses a different sensor-group name and unrelated sensor-paths under /vrrp:vrp-briefs,
+  which do not clearly correspond to the requested VRRP operational monitoring data.
+  Destination-group and subscription naming differ but are less critical. Overall,
+  the config meets transport and destination requirements but partially misses the
+  correct sensor-paths, resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 85c889cb000b471b
+trace_id: tr-fcc1b388cbafff9d227344b2413ee6b9
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-f2cfe73313784e959388c0298d613eed
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:12.959Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:11:12.959Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005032'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.117), and port (57500). It includes relevant sensor-paths for VRF and route-targets,
+  though the exact sensor-paths differ from the reference, which uses Cisco-IOS-XR-infra-rsi-oper
+  paths, while the candidate uses Cisco-IOS-XR-ip-vrf-oper paths. The candidate's
+  sensor-paths are related to VRF operational data but do not fully match the expected
+  model-driven telemetry paths. Encoding and sample-interval are not specified in
+  the candidate, which is acceptable as per instructions. Overall, the candidate meets
+  the hard requirements but differs in sensor-path specifics, leading to a partial
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 10b5adb6726ae0de
+trace_id: tr-738497f14f236e5329acd7a0f4ba0c32
+valid: true

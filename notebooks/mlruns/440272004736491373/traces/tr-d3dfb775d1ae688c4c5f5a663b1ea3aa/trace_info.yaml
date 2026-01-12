@@ -1,0 +1,16 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven config
+  to stream NCS4K frequency synchronization operational data (summary, SSM, interface
+  data). Use gRPC no TLS to 192.0.2.118:57500."}'
+request_time: '2026-01-12T18:57:25.808Z'
+response_preview: '"telemetry model-driven\n sensor-group NCS-4K-STATS\n  sensor-path
+  Cisco-IOS-XR-ncs-4k-oper:ncs-4k/active/summary\n  sensor-path Cisco-IOS-XR-ncs-4k-oper:ncs-4k/active/phase-locking/phase-lock\n!\n
+  subscription SUB-NCS-4K\n  sensor-group-id NCS-4K-STATS sample-interval 300000\n  destination-group
+  DG-NCS-4K\n!\n destination-group DG-NCS-4K\n  address-family ipv4 192.0.2.118 port
+  57500\n   encoding json\n   protocol grpc no-tls\n !\n!\n!"'
+state: OK
+trace_id: tr-d3dfb775d1ae688c4c5f5a663b1ea3aa
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

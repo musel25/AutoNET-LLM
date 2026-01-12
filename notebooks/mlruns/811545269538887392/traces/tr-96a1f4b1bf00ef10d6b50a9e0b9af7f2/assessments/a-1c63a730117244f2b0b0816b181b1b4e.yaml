@@ -1,0 +1,24 @@
+assessment_id: a-1c63a730117244f2b0b0816b181b1b4e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:20.160Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:11:20.160Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006496'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.137),
+  and port (57500). It includes sensor-paths related to BGP VPNv4/VPNv6 per-VRF neighbor/session
+  state and AFI/SAFI summary, which aligns with the request. However, the sensor-paths
+  are somewhat repetitive and not fully aligned with the expected paths, which include
+  instance-active and more comprehensive VRF and AF paths. The sample interval is
+  60 seconds as requested, but the expected config uses 60000 ms (60 seconds) in a
+  different format. The candidate config lacks encoding specification and destination-group/subscription
+  structure present in the expected config. Overall, it meets the hard requirements
+  but is incomplete and partially mismatched in sensor-paths and structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 12ccb0668f2a8e40
+trace_id: tr-96a1f4b1bf00ef10d6b50a9e0b9af7f2
+valid: true

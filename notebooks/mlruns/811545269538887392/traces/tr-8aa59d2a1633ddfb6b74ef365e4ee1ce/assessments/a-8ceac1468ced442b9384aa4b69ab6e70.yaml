@@ -1,0 +1,25 @@
+assessment_id: a-8ceac1468ced442b9384aa4b69ab6e70
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:08.727Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:03:08.727Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00058'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config uses gRPC with no TLS, correct IP 192.0.2.133 and
+  port 57500, which meets the hard requirements. However, it lacks the 'model-driven'
+  keyword and uses 'gpb' encoding instead of 'self-describing-gpb' as expected. The
+  sample interval is 60 seconds (60000 ms expected), which is acceptable. The sensor
+  paths in the candidate are mostly unrelated or incorrect compared to the expected
+  maintenance domains, MEP database/status, and CFM counters/statistics paths. Also,
+  the candidate config uses 'source-address' and 'source-port' incorrectly instead
+  of destination group and subscription structure. Overall, the config partially meets
+  transport and connection requirements but fails to properly specify sensor paths
+  and encoding, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5bf17b7f3c24da2b
+trace_id: tr-8aa59d2a1633ddfb6b74ef365e4ee1ce
+valid: true

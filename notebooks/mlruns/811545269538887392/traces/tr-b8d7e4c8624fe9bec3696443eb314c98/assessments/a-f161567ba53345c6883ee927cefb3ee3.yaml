@@ -1,0 +1,22 @@
+assessment_id: a-f161567ba53345c6883ee927cefb3ee3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:43.540Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:42:43.540Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005015999999999999'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.128),
+  and port (57500), and sets the sample interval to 120 seconds as requested. It includes
+  sensor paths related to optics-oper and threshold alarms, which aligns with the
+  emphasis on thresholds and lane data. However, it lacks explicit sensor-path entries
+  for optics-ports, optics-info, and lanes as in the reference, and the encoding is
+  not specified (expected self-describing-gpb). Naming and ordering differences are
+  acceptable, but missing key sensor-paths and encoding reduce completeness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7f9e180e8d4a7f76
+trace_id: tr-b8d7e4c8624fe9bec3696443eb314c98
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-064aadd0091b487f9c1ed51f316eb451
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:35.321Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:35:35.321Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005264'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.121), and port (57500), and sets a 60s sample interval. However, the encoding
+  is 'encode-yang' instead of the expected 'self-describing-gpb'. The sensor paths
+  are related to ARP but do not exactly match the expected paths for entries, summary,
+  and statistics; some paths appear unrelated or less specific. The candidate uses
+  a different configuration style (protobuf vs CLI style), but the key parameters
+  are mostly correct. Overall, it meets hard requirements but diverges on encoding
+  and sensor paths, resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3d13ace6d6aad407
+trace_id: tr-b1497c9181c29c65fe7f841f22406f66
+valid: true

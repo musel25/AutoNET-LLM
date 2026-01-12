@@ -1,0 +1,23 @@
+assessment_id: a-5bb04d1daf284ae68da7e9b57411e2e7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:41.859Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:23:41.859Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004868'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config correctly uses the specified IP (192.0.2.129), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 30000 ms (30s) as requested. Sensor paths correspond to CPU utilization,
+  memory utilization, and top processes, though the exact namespaces differ from the
+  reference. The candidate uses 'system-monitoring/top-processes' instead of 'Cisco-IOS-XR-procfs-oper:processes',
+  which is acceptable as it relates to process list monitoring. Overall, the config
+  meets the hard requirements with minor namespace differences, so a high score is
+  justified.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a23fa477a3ae7084
+trace_id: tr-4178455f088764e1747b5533977b366f
+valid: true

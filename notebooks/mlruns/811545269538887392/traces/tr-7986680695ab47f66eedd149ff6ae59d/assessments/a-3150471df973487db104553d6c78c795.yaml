@@ -1,0 +1,23 @@
+assessment_id: a-3150471df973487db104553d6c78c795
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:04.261Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:48:04.261Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config uses gRPC with no TLS, correct IP (192.0.2.136), and
+  port (57500), meeting the hard requirements. However, it does not use the expected
+  telemetry model-driven configuration syntax or sensor-paths related to telemetry/MDT
+  operational health as requested. Instead, it monitors unrelated paths (traffic-collector,
+  bfd, subscriber sessions). The sample interval is correct but the sensor-group and
+  subscription names differ, which is acceptable. Overall, the config does not align
+  with the expected telemetry model-driven operational health monitoring, so the score
+  is low despite correct transport and destination.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 817565fb65227785
+trace_id: tr-7986680695ab47f66eedd149ff6ae59d
+valid: true

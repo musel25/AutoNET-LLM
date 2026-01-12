@@ -1,0 +1,22 @@
+assessment_id: a-1bd229a1152d4312a000a911a7eb9b7c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:26.960Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:08:26.960Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000584'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config only includes ARP telemetry and omits LLDP telemetry
+  entirely, which is a major omission given the user request. The IP address, port,
+  and transport protocol (gRPC no-tls) are correct, but the encoding is 'gpb' instead
+  of 'self-describing-gpb' as in the expectation. Sensor paths for ARP are related
+  but differ from the expected ones, and LLDP sensor paths are missing. Sample interval
+  for ARP is correct at 60000 ms, but LLDP sampling is absent. Overall, the config
+  partially meets the requirements but misses key elements, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4f0190411aad9946
+trace_id: tr-4b3dd4c9764b5d192b00cf0215b4b2a8
+valid: true

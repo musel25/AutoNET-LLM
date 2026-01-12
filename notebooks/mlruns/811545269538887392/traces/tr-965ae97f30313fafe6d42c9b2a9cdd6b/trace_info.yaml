@@ -1,0 +1,23 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for platform inventory + hardware state (FRU inventory entities + operational status).
+  Use gRPC with no TLS. Server 192.0.2.124 port 57500. Use a 2-minute sample interval."}'
+request_time: '2026-01-12T18:20:58.664Z'
+response_preview: '"```yang\nmodule Cisco-IOS-XR-telemetry-model-driven-cfg-platform-inventory
+  {\n  namespace \"http://cisco.com/ns/yang/Cisco-IOS-XR-telemetry-model-driven-cfg-platform-inventory\";\n  prefix
+  platform-inv-cfg;\n\n  import ietf-inet-types {\n    prefix inet;\n  }\n  import
+  cisco-semver {\n    prefix semver;\n  }\n\n  organization\n    \"Cisco Systems,
+  Inc.\";\n  contact\n    \"Cisco Systems, Inc.\n     Customer Service\n     Postal:
+  170 West Tasman Drive\n     San Jose, CA 95134\n     Tel: +1 800 553-NETS\n     E-mail:
+  cs-yang@cisco.com\";\n  description\n    \"Telemetry configuration for platform
+  inventory and hardware state monitoring on IOS XR 7.0.1 using gRPC with no TLS.\";\n  \n  revision
+  2024-04-27 {\n    description\n      \"Configuration for platform inventory and
+  hardware state telemetry on IOS XR 7.0.1.\";\n    semver:module-version \"1.0.0\";\n  }\n\n  container
+  telemetry {\n    description \"Telemetry configuration for platform inventory and
+  hardware state.\";\n    leaf se...'
+state: OK
+trace_id: tr-965ae97f30313fafe6d42c9b2a9cdd6b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

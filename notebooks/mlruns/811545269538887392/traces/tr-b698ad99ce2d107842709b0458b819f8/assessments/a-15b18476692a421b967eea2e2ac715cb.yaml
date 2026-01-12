@@ -1,0 +1,25 @@
+assessment_id: a-15b18476692a421b967eea2e2ac715cb
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:35.703Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:38:35.703Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006472'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: 'The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.138),
+  and port (57500). It defines sensor groups for ARP and LLDP and subscribes to both
+  with appropriate sample intervals (60000 ms for ARP and 30000 ms for LLDP). However,
+  the sensor-paths differ from the reference: candidate uses ''Cisco-IOS-XR-ipv4-arp-oper:arp/summary''
+  and ''arp/entries'' without node context, while the reference uses more specific
+  paths including ''nodes/node''. Similarly, LLDP sensor-paths differ in module and
+  path structure. The candidate also lacks encoding specification (self-describing-gpb)
+  present in the reference. Naming and ordering differences are acceptable. Overall,
+  the candidate meets hard requirements but sensor-paths are less precise and differ
+  from expectations, so partial credit is given.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a3be98115ea1e531
+trace_id: tr-b698ad99ce2d107842709b0458b819f8
+valid: true

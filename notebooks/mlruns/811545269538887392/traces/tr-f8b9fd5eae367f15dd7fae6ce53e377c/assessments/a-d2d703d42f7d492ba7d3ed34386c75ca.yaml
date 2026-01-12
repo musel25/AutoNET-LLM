@@ -1,0 +1,24 @@
+assessment_id: a-d2d703d42f7d492ba7d3ed34386c75ca
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:47.712Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:52:47.712Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005612'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: The candidate config correctly uses the specified IP (192.0.2.125), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The
+  sample interval is 60000 ms (60 seconds) as requested. Sensor paths are related
+  to LDP but differ in exact paths and naming compared to the reference; candidate
+  uses /mpls-ldp:ldp/neighbor and /mpls-ldp:ldp/label-binding, while reference uses
+  more specific Cisco-IOS-XR-mpls-ldp-oper paths with 'neighbors' and 'bindings' under
+  nodes/node. The candidate's sensor paths are generally relevant but less precise.
+  Naming differences and ordering are acceptable. Overall, the config meets hard requirements
+  but sensor paths could be more aligned with the reference for full fidelity.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8759b2570b50b002
+trace_id: tr-f8b9fd5eae367f15dd7fae6ce53e377c
+valid: true

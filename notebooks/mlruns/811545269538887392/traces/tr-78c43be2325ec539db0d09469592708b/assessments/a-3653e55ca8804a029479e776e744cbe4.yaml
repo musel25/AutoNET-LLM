@@ -1,0 +1,24 @@
+assessment_id: a-3653e55ca8804a029479e776e744cbe4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:26.505Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:21:26.505Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005468000000000001'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: 'The candidate config matches the hard requirements: IP (192.0.2.129),
+  port (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is correctly set to 30000 ms (30s). Sensor paths for CPU and memory utilization
+  are correct and from the expected module. The process sensor path differs slightly:
+  candidate uses ''Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/processes'' while
+  expectation uses ''Cisco-IOS-XR-procfs-oper:processes''. This is a minor deviation
+  but still related to process monitoring. Names of sensor-group, destination-group,
+  and subscription differ but are not penalized. Overall, the config is acceptable
+  with a minor penalty for sensor-path module difference on processes.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a29c5304d4069f2d
+trace_id: tr-78c43be2325ec539db0d09469592708b
+valid: true

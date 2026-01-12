@@ -1,0 +1,22 @@
+assessment_id: a-8733e8f623a74c089dad2c4e37f8c885
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:55.946Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T20:11:55.946Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005208'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding as required. However, the sensor-paths are incorrect and unrelated
+  to LDP monitoring; they reference rcmd and lldp operational data instead of the
+  expected mpls-ldp paths for neighbors, bindings, and statistics. The sensor groups
+  are split differently and do not match the expected LDP detailed group. Sample interval
+  and destination group naming differences are acceptable, but the core sensor-paths
+  are clearly unrelated, leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1697d2ade6c45443
+trace_id: tr-c2d0e78de88f4f2d575f428e16cc5939
+valid: true

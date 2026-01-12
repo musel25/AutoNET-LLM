@@ -1,0 +1,22 @@
+assessment_id: a-cce8bc4718e44cdea4e03e28e996e574
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:41.121Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:04:41.121Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047359999999999997'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config uses the correct IP (192.0.2.112), port (57500), and
+  transport protocol (grpc no-tls) as requested. However, the sensor-paths are unrelated
+  to the expected FIB operational data; they reference ethernet config and statistics,
+  which is not relevant to CEF/FIB forwarding entries and statistics. The encoding
+  is encode-json instead of self-describing-gpb as in the expectation, which is a
+  minor deviation but notable. Overall, the config meets transport and server details
+  but fails on relevant sensor-paths and encoding, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: afb0aa682c7b7bc2
+trace_id: tr-933bf2e0248c6ba3d18a4453775e9029
+valid: true

@@ -1,0 +1,24 @@
+assessment_id: a-c7163f0eb55346b69cdfcc538b0fd36c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:15.930Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T20:01:15.930Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses the specified IP (192.0.2.129), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The
+  sample interval is 30000 ms (30s) as requested. Sensor paths are related to system
+  resource pressure but differ in exact paths and namespaces from the expectation;
+  candidate uses /system-monitoring/cpu-utilization, /system-monitoring/memory, and
+  /system-monitoring/processes/process, while expectation uses fully qualified paths
+  with namespaces and slightly different memory path. The process sensor path is more
+  specific in candidate. Overall, sensor paths are relevant but not exact matches.
+  Naming differences and ordering are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 72c3df379dd3c651
+trace_id: tr-6d997eb2ce3592875369b9a9d3a3baec
+valid: true

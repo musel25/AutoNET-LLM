@@ -1,0 +1,19 @@
+assessment_id: a-32dc1b4e0e8f4869a133c689673bc18c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:22.345Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:08:22.345Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00045239999999999994'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config uses incorrect IP (192.2.2.117 vs 192.0.2.117), wrong
+  sensor-paths unrelated to VRF operational data, and different encoding (gpB vs self-describing-gpb).
+  Transport protocol and port are correct. Overall, the config does not meet the hard
+  requirements and sensor-paths are unrelated to VRF state and route-targets.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 93ef8d5829ca827c
+trace_id: tr-d666835d506d4ec83bb1b05e3be8360f
+valid: true

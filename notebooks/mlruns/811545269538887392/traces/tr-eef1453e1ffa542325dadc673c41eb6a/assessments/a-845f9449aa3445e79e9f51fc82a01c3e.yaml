@@ -1,0 +1,25 @@
+assessment_id: a-845f9449aa3445e79e9f51fc82a01c3e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:33.324Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:35:33.324Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006148'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.110), and port (57500), meeting the hard requirements. However, the sensor-paths
+  used are different and not clearly related to the expected Cisco IOS XR L2VPN operational
+  paths. The candidate uses paths under /l2vpn-forwarding/nodes/node/... which may
+  be relevant but do not match the expected model-driven sensor-paths under Cisco-IOS-XR-l2vpn-oper:l2vpnv2/active/xconnects
+  and pseudowires. The sample-interval is 60 seconds in the candidate versus 60000
+  ms (60 seconds) in the expectation, which is acceptable. The candidate does not
+  specify encoding, which is expected to be self-describing-gpb. Overall, the config
+  is partially correct but the sensor-paths and encoding are not aligned with the
+  reference, so the score is moderate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 65422e3f55f8c1c6
+trace_id: tr-eef1453e1ffa542325dadc673c41eb6a
+valid: true

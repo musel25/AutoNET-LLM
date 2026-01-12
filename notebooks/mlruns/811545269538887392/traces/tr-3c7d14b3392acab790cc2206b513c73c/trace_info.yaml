@@ -1,0 +1,21 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry configuration
+  for multicast (PIM/IGMP) operational monitoring (neighbors, groups, interfaces).
+  Use gRPC with no TLS. Server 192.0.2.116 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:34:00.191Z'
+response_preview: '"telemetry model-driven\n sensor-group MULTICAST-OPERATIONAL\n  sensor-path
+  /ipv4-igmp-oper:igmp/vrfs/vrf/interfaces/interface/neighbors/neighbor\n  sensor-path
+  /ipv4-igmp-oper:igmp/vrfs/vrf/groups/group\n  sensor-path /mpls-te-oper:mpls-te/te-interface-briefs/te-interface-brief\n  sensor-path
+  /mpls-te-oper:mpls-te/te-neighbors/te-neighbor\n  sensor-path /mpls-te-oper:mpls-te/te-interfaces/te-interface\n  sensor-path
+  /mpls-te-oper:mpls-te/te-paths/te-path\n  sensor-path /mpls-te-oper:mpls-te/te-paths/te-path/te-paths\n  sensor-path
+  /mpls-te-oper:mpls-te/te-neighbors/te-neighbor\n  sensor-path /mpls-te-oper:mpls-te/te-interfaces/te-interface\n  sensor-path
+  /mpls-te-oper:mpls-te/te-paths/te-path\n  sensor-path /mpls-te-oper:mpls-te/te-paths/te-path/te-paths\n  sensor-path
+  /ipv4-igmp-oper:igmp/vrfs/vrf/interfaces/interface/neighbors/neighbor\n  sensor-path
+  /ipv4-igmp-oper:igmp/vrfs/vrf/groups/group\n !\n destination-group DG-GRPC\n  address-family
+  ipv4\n   destination 192.0.2.116\n    ...'
+state: OK
+trace_id: tr-3c7d14b3392acab790cc2206b513c73c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,22 @@
+assessment_id: a-7226796cf7364549bb2fafe533967311
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:53.693Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:52:53.693Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004644'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: The candidate config correctly uses gRPC no-tls to 192.0.2.113:57500 with
+  self-describing-gpb encoding, matching the hard requirements. Sensor-paths are relevant
+  to RSVP operational data including standby and ISSU status, though the exact sensor-path
+  syntax differs from the reference (candidate uses shorter paths without the full
+  module prefix). Naming and ordering differ but are acceptable. Sample-interval is
+  30000ms vs 60000ms in reference, which is leniently accepted. Overall, the config
+  meets the key criteria with minor deviations in sensor-path naming and sample-interval.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4ea8c01777053f7c
+trace_id: tr-ec8fe8489bb90f37707e7535ffe77a03
+valid: true

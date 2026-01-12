@@ -1,0 +1,25 @@
+assessment_id: a-138946a5eece42b0bec5eba482436522
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:16.445Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:06:16.445Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005612'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC no-tls to IP 192.0.2.118 on port
+  57500, fulfilling the hard requirements. Sensor paths are related to frequency synchronization
+  operational data, though the candidate uses 'Cisco-IOS-XR-freqsync-oper' instead
+  of the expected 'Cisco-IOS-XR-ncs4k-freqsync-oper' model, which is a minor discrepancy
+  but still relevant. The candidate config includes sensor paths for summary, ssm-summary,
+  and interface-data as requested. The naming of groups and subscription differ, but
+  this is acceptable. The candidate omits explicit encoding and address-family lines,
+  which are present in the expectation, but this is not a hard requirement. Overall,
+  the config is functional and mostly aligned with the request, but slight deviations
+  in model namespace and some config details reduce the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 526bdab6df45ecf7
+trace_id: tr-f93ad0f2c65574efddaa9e3f12cc488e
+valid: true

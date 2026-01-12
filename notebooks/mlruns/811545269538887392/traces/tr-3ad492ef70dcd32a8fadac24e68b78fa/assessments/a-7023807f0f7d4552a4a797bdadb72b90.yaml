@@ -1,0 +1,26 @@
+assessment_id: a-7023807f0f7d4552a4a797bdadb72b90
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:50.104Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:23:50.104Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006192'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sensor-paths
+  are relevant to SR-TE / XTC operational monitoring but differ in module names and
+  paths compared to the reference. The candidate uses 'Cisco-IOS-XR-telemetry-model-driven-oper'
+  with paths 'srte-policy-oper', 'srte-forwarding-oper', and 'srms-oper', while the
+  reference uses 'Cisco-IOS-XR-infra-xtc-agent-oper' and 'Cisco-IOS-XR-segment-routing-ms-oper'
+  with slightly different paths. This difference is minor and acceptable as the paths
+  are related to the requested telemetry. Naming and ordering differences are acceptable.
+  Sample-interval differs (30000 vs 60000) which is not penalized. Overall, the candidate
+  meets the hard requirements and provides relevant sensor-paths, so a high score
+  is given but not perfect due to path differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 40f87f94b518bfa5
+trace_id: tr-3ad492ef70dcd32a8fadac24e68b78fa
+valid: true

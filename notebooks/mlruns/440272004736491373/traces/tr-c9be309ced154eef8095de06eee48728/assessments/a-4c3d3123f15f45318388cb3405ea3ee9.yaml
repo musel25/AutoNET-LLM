@@ -1,0 +1,20 @@
+assessment_id: a-4c3d3123f15f45318388cb3405ea3ee9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:24.814Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:08:24.814Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047599999999999997'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config uses incorrect IP (192.2.2.125 vs 192.0.2.125), wrong
+  sensor-paths unrelated to LDP neighbors, label bindings, and per-node LDP stats,
+  and incorrect encoding (gpb vs self-describing-gpb). The transport protocol grpc
+  no-tls and port 57500 are correct. Sample interval is correct. Overall, key hard
+  requirements are not met, so score is low.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 554d4e064d0d88e4
+trace_id: tr-c9be309ced154eef8095de06eee48728
+valid: true

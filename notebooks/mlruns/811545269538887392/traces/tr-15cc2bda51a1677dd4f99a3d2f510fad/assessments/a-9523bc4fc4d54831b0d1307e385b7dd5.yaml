@@ -1,0 +1,22 @@
+assessment_id: a-9523bc4fc4d54831b0d1307e385b7dd5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:33.552Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:38:33.552Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004912'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.132), and port (57500). The encoding is self-describing-gpb as requested.
+  The sample interval is 30000 ms (30 seconds), matching the request. Sensor paths
+  are related to PTP operational data, though the exact model names differ slightly
+  from the expectation but are still relevant to PTP clock, port state, and master
+  info. Naming and ordering differences are acceptable. Overall, the config meets
+  the hard requirements and is functionally appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: e97ac00ba9af1fbd
+trace_id: tr-15cc2bda51a1677dd4f99a3d2f510fad
+valid: true

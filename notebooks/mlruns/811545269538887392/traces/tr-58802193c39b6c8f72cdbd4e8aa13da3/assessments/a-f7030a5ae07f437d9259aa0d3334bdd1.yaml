@@ -1,0 +1,23 @@
+assessment_id: a-f7030a5ae07f437d9259aa0d3334bdd1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:05.715Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:48:05.715Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000562'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config uses the correct IP (192.0.2.111), port (57500), and
+  transport (gRPC no-tls) as required. However, the sensor-paths are unrelated to
+  the requested IPv4 ACL and prefix-list operational data; instead, they reference
+  ipv4-network and traffic-collector paths, which do not match the expected Cisco-IOS-XR-ipv4-acl-oper
+  sensor-paths for ACLs, prefix-lists, and OOR details. The candidate also lacks the
+  sensor-group and subscription structure present in the expectation. Therefore, despite
+  correct connection parameters, the telemetry data targeted is incorrect, resulting
+  in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6658f28e18bce2ca
+trace_id: tr-58802193c39b6c8f72cdbd4e8aa13da3
+valid: true

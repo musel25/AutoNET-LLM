@@ -1,0 +1,22 @@
+assessment_id: a-b786b4ed69c743808f18b1971bb40d1d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:05.634Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T19:06:05.634Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004824'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.122), and port (57500), and sets a 60s sample interval. However, the sensor-paths
+  are from a different model (Cisco-IOS-XR-infra-tc-oper) unrelated to MPLS TE operational
+  data requested (Cisco-IOS-XR-mpls-te-oper). The destination group and subscription
+  names differ but that is acceptable. The candidate config lacks explicit encoding
+  and protocol lines, which are expected. Overall, the key telemetry data paths are
+  incorrect, which is a significant issue.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2056b84490e03710
+trace_id: tr-2b2be5ee7fed9327563059b9101eed62
+valid: true

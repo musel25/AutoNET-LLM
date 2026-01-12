@@ -1,0 +1,23 @@
+assessment_id: a-529462a763ae4bd89d79955f8790fcd0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:01.344Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:03:01.344Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005204'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config uses the correct IP (192.0.2.118), port (57500), and
+  gRPC with no TLS, meeting the hard requirements. However, the sensor-paths are limited
+  to 'lacp-bundle-members/members/member/counters' and do not include the broader
+  and more relevant sensor-paths from the expectation such as 'bundle-information',
+  'lacp/nodes/node/bundles', and 'lacp/nodes/node/interfaces'. The candidate also
+  lacks encoding specification and subscription/destination group structure as in
+  the expectation. Overall, the config partially meets the requirements but misses
+  key sensor-paths and structural elements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 93f60cb4ba179058
+trace_id: tr-d34620ce60ef32ecb8e163a811065ba2
+valid: true

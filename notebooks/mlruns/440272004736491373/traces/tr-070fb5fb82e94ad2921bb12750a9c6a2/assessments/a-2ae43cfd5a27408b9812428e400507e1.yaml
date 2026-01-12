@@ -1,0 +1,23 @@
+assessment_id: a-2ae43cfd5a27408b9812428e400507e1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:08.399Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T19:06:08.399Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007003999999999999'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses incorrect sensor-paths unrelated to the requested
+  MPLS LSD operational data (clients, interfaces, label-range). The IP and port are
+  correct, and the transport protocol is grpc no-tls as required. However, the sensor-paths
+  are for 'manager', 'signalling/counters', and 'tunnels/summary', which do not match
+  the expected sensor-paths. The destination-group and subscription naming differ
+  but that is acceptable. The sample-interval is defaulted to 30000 ms instead of
+  60000 ms, which is leniently acceptable. Overall, the critical sensor-paths do not
+  match the request, leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: df7c6a1d59f2a2d5
+trace_id: tr-070fb5fb82e94ad2921bb12750a9c6a2
+valid: true

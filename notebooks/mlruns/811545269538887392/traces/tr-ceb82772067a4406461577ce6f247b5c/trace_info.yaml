@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate a single Cisco IOS XR 7.0.1 telemetry configuration
+  to stream BOTH (1) ARP entries/summary and (2) LLDP neighbors/interface state to
+  the same collector. Use gRPC with no TLS. Collector is 192.0.2.138:57500. Sample
+  ARP every 60s and LLDP every 30s."}'
+request_time: '2026-01-12T19:00:48.833Z'
+response_preview: '"```iosxr\ntelemetry model-driven\n subscription ARP-LLDP-Sub\n  sensor-group
+  ARP-Group\n   sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/nodes/node/traffic-node\n   sample-interval
+  60000\n  !\n  sensor-group LLDP-Group\n   sensor-path Cisco-IOS-XR-lldp-oper:lldp/nodes/node/neighbors\n   sample-interval
+  30000\n  !\n  sensor-group LLDP-Intf-State-Group\n   sensor-path Cisco-IOS-XR-lldp-oper:lldp/nodes/node/interfaces/interface\n   sample-interval
+  30000\n  !\n  destination-group Collector\n   address-family ipv4 192.0.2.138 57500\n   transport
+  grpc no-tls\n  !\n  stream ARP-LLDP-Stream\n   sensor-group ARP-Group\n   sensor-group
+  LLDP-Group\n   sensor-group LLDP-Intf-State-Group\n   destination-group Collector\n  !\n!\n```"'
+state: OK
+trace_id: tr-ceb82772067a4406461577ce6f247b5c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

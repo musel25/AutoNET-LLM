@@ -1,0 +1,26 @@
+assessment_id: a-22cb7636a73949c29b0b9bcd0a12e8dc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:17.664Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:11:17.664Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005428'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly specifies the IP address (192.0.2.126),
+  port (57500), and transport protocol (gRPC no-tls), which are hard requirements.
+  However, the sensor paths used (/isis/adjacencies, /interfaces/interface/state,
+  /spfs/spf/summary) do not match the expected detailed ISIS operational paths (neighbors,
+  interfaces, statistics) under the Cisco IOS XR ISIS operational model namespace.
+  Also, the candidate omits encoding (self-describing-gpb) and uses a sample interval
+  of 60 seconds instead of 60000 milliseconds as expected, though sample interval
+  leniency is allowed. The candidate uses a YANG-like syntax rather than the IOS XR
+  CLI style, which is acceptable if the content is correct. Overall, the config partially
+  meets requirements but misses key sensor paths and encoding, resulting in a low
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b5422f7269c250cd
+trace_id: tr-f472883c96e87374b71d4159544bbd59
+valid: true

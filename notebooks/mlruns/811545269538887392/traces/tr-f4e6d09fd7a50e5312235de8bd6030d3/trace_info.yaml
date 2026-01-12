@@ -1,0 +1,20 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for IP SLA operational monitoring: configured operations, latest results, and summary
+  statistics. Use gRPC with no TLS. Telemetry collector is 192.0.2.134 on port 57500.
+  Sample every 30 seconds."}'
+request_time: '2026-01-12T19:23:41.416Z'
+response_preview: '"telemetry model-driven\n sensor-group IP-SLA-MONITORING\n  sensor-path
+  Cisco-IOS-XR-perf-meas-oper:performance-measurement/nodes/node/node/sr-policies/sr-policy-details\n  sensor-path
+  Cisco-IOS-XR-perf-meas-oper:performance-measurement/nodes/node/node/latency\n  sensor-path
+  Cisco-IOS-XR-perf-meas-oper:performance-measurement/nodes/node/node/packet-loss\n
+  !\n destination-group DG-GRPC\n  address-family ipv4\n   destination 192.0.2.134\n    port
+  57500\n    encoding self-describing-gpb\n    protocol grpc no-tls\n !\n subscription
+  IP-SLA-OPERATIONAL\n  sensor-group-id IP-SLA-MONITORING sample-interval 30000\n  destination-group-id
+  DG-GRPC\n !"'
+state: OK
+trace_id: tr-f4e6d09fd7a50e5312235de8bd6030d3
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

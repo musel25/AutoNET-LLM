@@ -1,0 +1,23 @@
+assessment_id: a-443a8f18399a41be8c571cebf6618df2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:38.303Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:35:38.303Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004996'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config uses gRPC no-tls, correct IP 192.0.2.132 and port
+  57500, and sample interval 30000 ms, which meets hard requirements. However, it
+  uses an older telemetry CLI style instead of the model-driven telemetry format requested.
+  Sensor paths are not clearly matching the expected PTP operational paths (clock,
+  ports, foreign-masters) and include unrelated or unclear paths. Encoding is not
+  explicitly set to self-describing-gpb as expected. Overall, the config partially
+  meets transport and destination requirements but fails to properly specify sensor
+  paths and model-driven telemetry format.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9c2b2c942f52b104
+trace_id: tr-989d7963e1da833292fe82cc957f90d6
+valid: true

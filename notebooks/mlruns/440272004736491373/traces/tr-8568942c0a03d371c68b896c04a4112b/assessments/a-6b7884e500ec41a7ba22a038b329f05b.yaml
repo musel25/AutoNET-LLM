@@ -1,0 +1,22 @@
+assessment_id: a-6b7884e500ec41a7ba22a038b329f05b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:05:59.942Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:05:59.942Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006588'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses gRPC no-tls and the correct IP and port, but
+  the destination-group and subscription names differ from expectations (DG-MULTI
+  vs DG-MCAST). The sensor-paths are related to multicast but do not match the expected
+  sensor-paths exactly; some paths appear unrelated or invented (e.g., misc-oper).
+  The sample-interval is defaulted to 30000 ms, while the expectation is 60000 ms,
+  which is acceptable. Overall, the config partially meets requirements but has significant
+  deviations in sensor-paths and naming.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b919ee0564d32151
+trace_id: tr-8568942c0a03d371c68b896c04a4112b
+valid: true

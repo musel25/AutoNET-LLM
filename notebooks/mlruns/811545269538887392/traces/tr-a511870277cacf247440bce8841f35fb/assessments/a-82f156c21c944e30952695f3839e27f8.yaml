@@ -1,0 +1,22 @@
+assessment_id: a-82f156c21c944e30952695f3839e27f8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:50.401Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:04:50.401Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00045159999999999997'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses gRPC with no TLS, the correct collector
+  IP (192.0.2.112) and port (57500), and includes relevant MPLS LSD sensor paths.
+  However, it lacks the detailed structure of sensor-groups, subscription, and destination-group
+  as in the reference. The encoding is 'gpb' instead of 'self-describing-gpb' as expected,
+  and the sensor paths are listed under 'filter' rather than 'sensor-path' with proper
+  namespaces. Overall, it meets hard requirements but misses some structural and naming
+  conventions.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3db43acec437248a
+trace_id: tr-a511870277cacf247440bce8841f35fb
+valid: true

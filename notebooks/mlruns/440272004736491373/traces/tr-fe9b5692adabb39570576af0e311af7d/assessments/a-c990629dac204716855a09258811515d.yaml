@@ -1,0 +1,20 @@
+assessment_id: a-c990629dac204716855a09258811515d
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:41.905Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:43:41.905Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006004'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses incorrect sensor-paths unrelated to L2VPN xconnect/pseudowire
+  operational state and incorrectly formats the destination-group and address-family
+  lines. It also uses wrong names and does not follow the expected syntax for destination
+  and subscription blocks. The IP, port, and protocol are present but the sensor-paths
+  are clearly unrelated, leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: cd8fd06ce32af242
+trace_id: tr-fe9b5692adabb39570576af0e311af7d
+valid: true

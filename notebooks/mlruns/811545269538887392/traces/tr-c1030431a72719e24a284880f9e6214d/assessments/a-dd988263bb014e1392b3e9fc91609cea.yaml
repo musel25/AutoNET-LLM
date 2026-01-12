@@ -1,0 +1,22 @@
+assessment_id: a-dd988263bb014e1392b3e9fc91609cea
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:11.584Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:03:11.584Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004912'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.113:57500 and
+  includes relevant RSVP standby and session sensor-paths, matching the hard requirements
+  for IP, port, and transport. However, it lacks the explicit model-driven telemetry
+  structure, sensor-group and destination-group definitions, and the encoding specification
+  (self-describing-gpb) present in the reference. The sensor-paths are relevant but
+  more detailed and grouped in the reference. Overall, the candidate meets core connectivity
+  and sensor-path relevance but misses some structural and encoding details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0f9be888777b0507
+trace_id: tr-c1030431a72719e24a284880f9e6214d
+valid: true

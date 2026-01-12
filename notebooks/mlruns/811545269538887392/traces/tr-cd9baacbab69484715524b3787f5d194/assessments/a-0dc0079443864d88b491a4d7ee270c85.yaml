@@ -1,0 +1,24 @@
+assessment_id: a-0dc0079443864d88b491a4d7ee270c85
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:44.243Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:04:44.243Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006584'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.129)
+  and port (57500), and includes CPU utilization, memory utilization, and top processes
+  sensors. However, it uses a different structure and naming than the reference, and
+  the sample interval is 30 seconds instead of 30000 milliseconds (30 seconds is acceptable).
+  The candidate config lacks explicit sensor-paths as in the reference, instead using
+  sensor identifiers and data groups, which may be acceptable but less explicit. Encoding
+  is not specified in the candidate config, which is a minor omission. Overall, the
+  candidate meets the hard requirements but differs in details and explicit sensor-paths,
+  so a moderate score is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7c8f39863e488a2f
+trace_id: tr-cd9baacbab69484715524b3787f5d194
+valid: true

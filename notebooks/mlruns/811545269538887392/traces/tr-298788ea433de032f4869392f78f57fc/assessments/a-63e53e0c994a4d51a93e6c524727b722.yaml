@@ -1,0 +1,22 @@
+assessment_id: a-63e53e0c994a4d51a93e6c524727b722
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:38.741Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:23:38.741Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047559999999999996'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.110), and port 57500, and the encoding self-describing-gpb, meeting the
+  hard requirements. However, the sensor-paths are unrelated to L2VPN xconnect/pseudowire
+  operational state; they monitor LDP sessions and remote LFA events instead. The
+  sensor-group name and subscription names differ but that is acceptable. The sample-interval
+  difference is not penalized. Due to unrelated sensor-paths, the score is low despite
+  correct transport and destination settings.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 45dc6d65c21f1b02
+trace_id: tr-298788ea433de032f4869392f78f57fc
+valid: true

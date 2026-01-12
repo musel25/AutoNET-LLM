@@ -1,0 +1,22 @@
+assessment_id: a-61bc4f4e7e3a4e0ea45af8025e0b0b3a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:47.854Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:23:47.854Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000472'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.115),
+  and port (57500), and appropriate encoding (self-describing-gpb). Sensor-paths relate
+  to NTP operational health but use a different model (Cisco-IOS-XR-ip-ntp-cfg vs
+  Cisco-IOS-XR-ip-ntp-oper) and fewer sensor-paths than expected. The candidate's
+  sensor-paths are relevant but less comprehensive. Naming and sample-interval differences
+  are acceptable. Overall, the config meets hard requirements but is less complete
+  in sensor-path coverage.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f846127254fb2720
+trace_id: tr-5022333a44ef50cbaa1a154916c46618
+valid: true

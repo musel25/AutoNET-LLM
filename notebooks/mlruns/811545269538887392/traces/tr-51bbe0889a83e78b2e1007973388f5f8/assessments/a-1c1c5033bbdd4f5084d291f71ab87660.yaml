@@ -1,0 +1,25 @@
+assessment_id: a-1c1c5033bbdd4f5084d291f71ab87660
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:54.552Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:30:54.552Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007324'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly specifies the IP address 192.0.2.113, port
+  57500, and gRPC transport with TLS disabled (no TLS), meeting the hard requirements.
+  It includes sensor paths related to RSVP standby and ISSU status, which are relevant.
+  However, the sensor paths are not fully aligned with the expected YANG model paths
+  (e.g., missing the full Cisco-IOS-XR-ip-rsvp-oper prefix and exact paths like /rsvp/issu/status).
+  The candidate uses default leaf values rather than explicit sensor-path list entries,
+  and the encoding is not explicitly stated as self-describing-gpb. The candidate
+  config is more of a YANG module snippet rather than a full telemetry configuration,
+  lacking subscription and destination-group sections. Overall, it partially meets
+  the requirements but misses some key details and structure expected.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 48224f5c5f2524b2
+trace_id: tr-51bbe0889a83e78b2e1007973388f5f8
+valid: true

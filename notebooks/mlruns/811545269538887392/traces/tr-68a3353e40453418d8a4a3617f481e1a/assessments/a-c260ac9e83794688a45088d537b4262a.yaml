@@ -1,0 +1,23 @@
+assessment_id: a-c260ac9e83794688a45088d537b4262a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:28.667Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:07:28.667Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005376'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: 'The candidate config correctly uses gRPC no-tls, IP 192.0.2.125, and port
+  57500 as required. Sample interval is 60000 ms (60 seconds), matching the request.
+  However, sensor-paths differ significantly: candidate uses Cisco-IOS-XR-infra-rcmd-oper
+  paths unrelated to LDP, while expectation uses Cisco-IOS-XR-mpls-ldp-oper paths
+  specific to LDP neighbors, bindings, and statistics. This is a major deviation.
+  Naming and ordering differences are acceptable. Encoding is not explicitly specified
+  in candidate, which is a minor issue. Overall, the config meets transport and destination
+  requirements but fails on correct sensor-paths, resulting in a moderate score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6a358c084e281227
+trace_id: tr-68a3353e40453418d8a4a3617f481e1a
+valid: true

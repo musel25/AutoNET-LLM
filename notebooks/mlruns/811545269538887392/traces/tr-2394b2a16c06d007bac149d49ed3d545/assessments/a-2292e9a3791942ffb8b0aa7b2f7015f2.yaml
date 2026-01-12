@@ -1,0 +1,24 @@
+assessment_id: a-2292e9a3791942ffb8b0aa7b2f7015f2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:28.648Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:38:28.648Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005408'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.118),
+  and port (57500). It includes relevant sensor-paths related to LACP bundles, members,
+  and counters, which are appropriate for LACP/EtherChannel operational monitoring.
+  However, the sensor-paths differ from the reference, which includes bundle-information
+  and node-specific paths, while the candidate uses bundle and member paths directly.
+  The candidate omits encoding specification (self-describing-gpb) and destination-group
+  ID in the subscription, which are present in the reference. Sample-interval differs
+  but is not penalized. Overall, the candidate meets the hard requirements but differs
+  in sensor-paths and some configuration details, resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 208242246c32bec1
+trace_id: tr-2394b2a16c06d007bac149d49ed3d545
+valid: true

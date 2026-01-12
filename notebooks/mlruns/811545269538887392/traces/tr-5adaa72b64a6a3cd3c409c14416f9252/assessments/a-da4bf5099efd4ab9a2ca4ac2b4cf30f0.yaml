@@ -1,0 +1,23 @@
+assessment_id: a-da4bf5099efd4ab9a2ca4ac2b4cf30f0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:55.151Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:00:55.151Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005164'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses the specified IP (192.0.2.118), port
+  (57500), and gRPC no TLS transport. The sensor paths are relevant to frequency synchronization
+  operational data, though the YANG model prefix differs (Cisco-IOS-XR-freqsync-oper
+  vs Cisco-IOS-XR-ncs4k-freqsync-oper). The candidate includes all requested sensor
+  paths (summary, ssm-summary, interface-data). The encoding is not explicitly set
+  in the candidate config, which is a minor omission compared to the expectation of
+  self-describing-gpb encoding. Naming and sample-interval differences are acceptable.
+  Overall, the config meets the hard requirements with minor deviations.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 460f34279067fb84
+trace_id: tr-5adaa72b64a6a3cd3c409c14416f9252
+valid: true

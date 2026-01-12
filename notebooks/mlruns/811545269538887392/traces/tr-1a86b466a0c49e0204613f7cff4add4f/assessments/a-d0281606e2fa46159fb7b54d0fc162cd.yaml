@@ -1,0 +1,22 @@
+assessment_id: a-d0281606e2fa46159fb7b54d0fc162cd
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:27.246Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:07:27.246Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000512'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses the specified IP (192.0.2.120), port
+  (57500), and transport protocol (gRPC no-tls). It includes relevant sensor-paths
+  related to LLDP operational state, neighbors, interface status, and counters, though
+  the exact sensor-paths differ from the reference but are still relevant. The sample
+  interval is set to 30000 ms (30s) as requested. Minor differences in sensor-path
+  naming and grouping are acceptable. Overall, the configuration meets the hard requirements
+  and intent of the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 910f774450de59b3
+trace_id: tr-1a86b466a0c49e0204613f7cff4add4f
+valid: true

@@ -1,0 +1,25 @@
+assessment_id: a-364ba132837f4b0b9eb48f229f72d030
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:45.136Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:43:45.136Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0008251999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config correctly uses gRPC no-tls, the correct IP and port,
+  and includes sensor-paths for both interfaces and BGP. However, it incorrectly separates
+  interface and BGP telemetry into two sensor-groups and two subscriptions, rather
+  than a single configuration streaming both to the same collector as requested. The
+  sample intervals are both set to 30000ms, not 30000ms for interfaces and 15000ms
+  for BGP as requested. The destination-group syntax is incorrect (address-family
+  line malformed). Sensor-paths for BGP and interfaces are partially correct but missing
+  some expected paths and include some unrelated ones. Overall, the config partially
+  meets hard requirements but fails key details on sampling intervals, grouping, and
+  destination-group syntax.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 45454d0981547fdc
+trace_id: tr-641fb0da7c7be0f413f2f040369f8859
+valid: true

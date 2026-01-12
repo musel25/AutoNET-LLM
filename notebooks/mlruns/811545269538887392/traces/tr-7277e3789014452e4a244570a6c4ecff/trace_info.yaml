@@ -1,0 +1,16 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 model-driven telemetry configuration
+  to monitor RSVP operational data (including ISSU status and standby). Use gRPC no
+  TLS to 192.0.2.113:57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:34:10.306Z'
+response_preview: '"telemetry model-driven\n sensor-group RSVP-OPER-DATA\n  sensor-path
+  /rsvp:rsvp/rsvp-standby\n  sensor-path /rsvp:rsvp\n !\n destination-group DG-GRPC\n  address-family
+  ipv4\n   destination 192.0.2.113\n    port 57500\n    encoding self-describing-gpb\n    protocol
+  grpc no-tls\n !\n subscription RSVP-STATUS\n  sensor-group-id RSVP-OPER-DATA sample-interval
+  30000\n  destination-group-id DG-GRPC\n !"'
+state: OK
+trace_id: tr-7277e3789014452e4a244570a6c4ecff
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

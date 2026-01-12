@@ -1,0 +1,24 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  monitor syslog operational state: logging status/config summary plus recent message
+  counters. Use gRPC with no TLS. Server 192.0.2.135 port 57500. Choose relevant sensor-paths
+  and sample every 2 minutes."}'
+request_time: '2026-01-12T18:11:16.769Z'
+response_preview: '"module: Cisco-IOS-XR-telemetry-model-driven-cfg\n\ncontainer telemetry-model-driven
+  {\n  description \"Telemetry Model Driven Configuration\";\n\n  // Define the gRPC
+  server connection\n  container grpc-server {\n    description \"Configure gRPC server
+  for telemetry\";\n    leaf address {\n      type inet:ip-address;\n      default
+  \"192.0.2.135\";\n      description \"gRPC server IP address\";\n    }\n    leaf
+  port {\n      type inet:port-number;\n      default 57500;\n      description \"gRPC
+  server port\";\n    }\n    leaf tls-enabled {\n      type boolean;\n      default
+  false;\n      description \"Disable TLS for gRPC connection\";\n    }\n  }\n\n  //
+  Define the sensor-paths for syslog operational state\n  container sensors {\n    description
+  \"Telemetry sensors for syslog operational data\";\n\n    list sensor {\n      key
+  \"path\";\n      description \"Sensor path for syslog operational state\";\n\n      leaf
+  path {\n        type string;\n        value \"Cisco-IOS-XR-infra-s...'
+state: OK
+trace_id: tr-c88805d5648748449c16901996918e48
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

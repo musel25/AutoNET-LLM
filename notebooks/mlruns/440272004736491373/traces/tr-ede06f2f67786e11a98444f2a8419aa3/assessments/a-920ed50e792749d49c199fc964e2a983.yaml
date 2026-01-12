@@ -1,0 +1,20 @@
+assessment_id: a-920ed50e792749d49c199fc964e2a983
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:44.434Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:44.434Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005884'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses incorrect sensor-paths unrelated to NTP operational
+  state and incorrectly formats the destination-group and address-family lines. It
+  also uses wrong names and does not match the required IP, port, transport, and encoding
+  format as per the expectations. The sensor-paths are unrelated to the user's request
+  for NTP telemetry.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4321a4c44724e0a9
+trace_id: tr-ede06f2f67786e11a98444f2a8419aa3
+valid: true

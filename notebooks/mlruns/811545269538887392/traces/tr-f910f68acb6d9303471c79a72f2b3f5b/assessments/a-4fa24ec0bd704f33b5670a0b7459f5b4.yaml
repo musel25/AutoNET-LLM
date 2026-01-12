@@ -1,0 +1,24 @@
+assessment_id: a-4fa24ec0bd704f33b5670a0b7459f5b4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:22.873Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:45:22.873Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006316'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses gRPC no-tls, the correct IP (192.0.2.138),
+  and port (57500), and includes both ARP and LLDP sensor-paths. However, the sensor-paths
+  are not fully aligned with the expected IOS XR 7.0.1 model paths; the candidate
+  uses generic or incomplete paths (/arp-oper:arp/entries/entry and /lldp-snoop-data/ethernet-controller-names/ethernet-controller-name)
+  rather than the detailed node-based paths in the expectation. Also, the candidate
+  combines both ARP and LLDP into a single sensor-group, whereas the expectation uses
+  separate sensor-groups for ARP and LLDP. Sample intervals are correct per the request.
+  Overall, the config is functional but not fully aligned with the expected IOS XR
+  telemetry model and best practices, so a partial score is appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f8d8e1c2159dfcaf
+trace_id: tr-f910f68acb6d9303471c79a72f2b3f5b
+valid: true

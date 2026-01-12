@@ -1,0 +1,23 @@
+execution_duration_ms: 1
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  monitor Ethernet CFM (Connectivity Fault Management) OAM operational data: maintenance
+  domains, MEP database/status, and CFM counters/statistics. Use gRPC with no TLS.
+  Server 192.0.2.133 port 57500. Sample every 60 seconds."}'
+request_time: '2026-01-12T18:11:15.834Z'
+response_preview: '"```yang\ntelemetry-model-driven:telemetry\n  destination-group
+  dg1 {\n    address {\n      ip {\n        ip-address 192.0.2.133;\n        port
+  57500;\n      }\n      transport {\n        grpc {\n          no-tls;\n        }\n      }\n    }\n    sample-frequency
+  60;\n  }\n\n  sensor-group sg1 {\n    sensor-group-attributes {\n      sensor-group-attributes
+  {\n        sample-interval 60;\n        sensor-group-attributes {\n          sensor-group-attributes
+  {\n            sensor-group-attributes {\n              sensor-group-attributes
+  {\n                sensor-group-attributes {\n                  sensor-group-attributes
+  {\n                    sensor-group-attributes {\n                      sensor-group-attributes
+  {\n                        sensor-group-attributes {\n                          sensor-group-attributes
+  {\n                            sensor-group-attributes {\n                              sensor-group-attributes
+  {\n                                sensor-group-attributes...'
+state: OK
+trace_id: tr-572e08ae74a6407c7ea54c6832a8b207
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

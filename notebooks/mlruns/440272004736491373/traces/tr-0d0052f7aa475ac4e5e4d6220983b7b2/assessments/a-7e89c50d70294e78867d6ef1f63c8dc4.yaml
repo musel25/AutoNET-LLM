@@ -1,0 +1,21 @@
+assessment_id: a-7e89c50d70294e78867d6ef1f63c8dc4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:24.381Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:08:24.381Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005316'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate config uses correct IP, port, and transport (grpc no-tls)
+  as required. It includes relevant sensor-paths for OSPFv3 operational data but uses
+  slightly different model names and paths (ipv6-ospf vs ipv6-ospfv3-oper). The encoding
+  is gpb instead of self-describing-gpb, which is a minor deviation. Sample interval
+  is correctly set to 30000 ms. Overall, the config is mostly correct but not fully
+  aligned with the expected model and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 46c29e7e1014848b
+trace_id: tr-0d0052f7aa475ac4e5e4d6220983b7b2
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-ce20ab5b2e1844948bff6f7abd5e4e87
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:20.201Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T20:01:20.201Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004196'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.115),
+  and port (57500), and self-describing-gpb encoding as required. Sensor-paths are
+  relevant to NTP operational health, though they lack the full model prefix and omit
+  the 'associations-detail' path present in the expectation. Naming and sample-interval
+  differences are acceptable. Overall, the config meets the hard requirements with
+  minor omissions in sensor-path specificity.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f00910d7f78a967b
+trace_id: tr-60c6f26e4f5cc68ce5e6c40bac26d20a
+valid: true

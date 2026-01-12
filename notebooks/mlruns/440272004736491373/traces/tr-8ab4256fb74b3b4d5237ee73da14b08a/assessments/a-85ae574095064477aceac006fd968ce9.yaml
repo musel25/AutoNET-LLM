@@ -1,0 +1,19 @@
+assessment_id: a-85ae574095064477aceac006fd968ce9
+assessment_name: expected_response
+create_time: '2026-01-12T19:06:01.722Z'
+expectation:
+  value: "telemetry model-driven\n sensor-group ARP-OPER\n sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/nodes/node/entries\n
+    sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/nodes/node/summary\n sensor-path Cisco-IOS-XR-ipv4-arp-oper:arp/nodes/node/statistics\n
+    !\n destination-group DG-ARP\n address-family ipv4\n destination 192.0.2.121\n
+    port 57500\n encoding self-describing-gpb\n protocol grpc no-tls\n !\n subscription
+    SUB-ARP\n sensor-group-id ARP-OPER sample-interval 60000\n destination-group-id
+    DG-ARP\n !\n!"
+last_update_time: '2026-01-12T19:06:01.722Z'
+metadata:
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+source:
+  source_id: pesim
+  source_type: HUMAN
+span_id: b54cbf4a3eae7e22
+trace_id: tr-8ab4256fb74b3b4d5237ee73da14b08a
+valid: true

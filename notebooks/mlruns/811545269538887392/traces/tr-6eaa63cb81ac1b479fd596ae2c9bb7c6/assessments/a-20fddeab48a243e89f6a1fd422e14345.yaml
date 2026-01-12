@@ -1,0 +1,23 @@
+assessment_id: a-20fddeab48a243e89f6a1fd422e14345
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:20:58.510Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:20:58.510Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005139999999999999'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.116), and port (57500). However, the sensor-paths include unrelated MPLS-TE
+  paths which are not relevant to multicast (PIM/IGMP) monitoring. The expected config
+  uses specific multicast-related sensor-paths (IGMP and PIM), while the candidate
+  only partially covers IGMP and includes unrelated paths. The encoding is not explicitly
+  specified in the candidate config, which is a minor omission. Overall, the candidate
+  meets hard requirements but includes irrelevant sensor-paths and misses some expected
+  multicast paths, resulting in a partial score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 310d9f1f2ef879be
+trace_id: tr-6eaa63cb81ac1b479fd596ae2c9bb7c6
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-173b27e5253d44d099d6c1b1b7798509
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:32.127Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:35:32.127Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047119999999999996'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config uses gRPC with no TLS, correct IP (192.0.2.116) and
+  port (57500), which meets hard requirements. However, the sensor-paths are mostly
+  related to PIM interface statistics and do not include IGMP or multicast group monitoring
+  as requested. The encoding is gpb instead of self-describing-gpb as in the expectation,
+  which is a minor mismatch. The candidate config lacks the model-driven telemetry
+  structure and destination-group configuration. Overall, the config partially matches
+  the request but misses key sensor-paths and structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 62c527dc6f9722f7
+trace_id: tr-f96f0026871788f9c75efcfbb874700e
+valid: true

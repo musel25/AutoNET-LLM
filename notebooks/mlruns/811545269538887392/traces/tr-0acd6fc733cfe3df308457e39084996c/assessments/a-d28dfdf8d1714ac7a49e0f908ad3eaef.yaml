@@ -1,0 +1,22 @@
+assessment_id: a-d28dfdf8d1714ac7a49e0f908ad3eaef
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:01.260Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:21:01.260Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048479999999999997'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.126),
+  and port (57500), and sets the sample interval to 60 seconds as requested. However,
+  the sensor paths differ significantly from the expected ones; the candidate uses
+  paths under '/isis-oper:isis-oper-data' which do not match the expected 'Cisco-IOS-XR-clns-isis-oper:isis/instances/instance/...'
+  paths. Also, the encoding is 'gpb' instead of the expected 'self-describing-gpb'.
+  These differences reduce the score despite meeting the hard requirements on transport
+  and destination.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 25b0c439b794155f
+trace_id: tr-0acd6fc733cfe3df308457e39084996c
+valid: true

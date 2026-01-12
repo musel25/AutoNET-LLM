@@ -1,0 +1,24 @@
+assessment_id: a-270a63778cf4429eaf749f59c53525ad
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:20.837Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:45:20.837Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005131999999999999'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses the specified IP (192.0.2.131), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is 60000 ms (60 seconds) as requested. Sensor-paths are relevant to NTP
+  operational state, including clock status and associations, but the candidate includes
+  'associations-detail' instead of 'statistics' as in the expectation. The candidate
+  also omits the explicit YANG model prefix (Cisco-IOS-XR-ip-ntp-oper) in sensor-paths,
+  which is acceptable but noted. Naming differences in sensor-group and destination-group
+  are acceptable. Overall, the config meets the hard requirements with minor deviations
+  in sensor-path details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a65c2a94254783b2
+trace_id: tr-0ec622ffb9baef1c28c87893c5fd83d7
+valid: true

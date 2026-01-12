@@ -1,0 +1,24 @@
+assessment_id: a-e87582a804ca4da78e14e6dd8c503029
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:45.464Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:35:45.464Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005608'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, and includes relevant sensor paths related to NTP operational health such
+  as peer status and associations. However, it uses multiple sensor-groups and paths
+  that are more detailed than the reference, which uses a single sensor-group with
+  broader sensor-paths. The candidate also uses 'telemetry' instead of 'telemetry
+  model-driven' and has some differences in naming and structure. Sample interval
+  is 60 seconds in candidate vs 120000 ms in reference, which is acceptable. Overall,
+  the key hard requirements are met, but the config structure and sensor-path granularity
+  differ, so a partial score is appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c0cd091430119f90
+trace_id: tr-2ccd788ce21cc23311ebdcf77080c854
+valid: true

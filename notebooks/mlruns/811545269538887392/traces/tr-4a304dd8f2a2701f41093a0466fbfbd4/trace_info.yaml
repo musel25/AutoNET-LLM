@@ -1,0 +1,23 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create a single Cisco IOS XR 7.0.1 telemetry configuration
+  that streams BOTH (1) interface generic counters and data-rate and (2) BGP neighbor/session
+  operational views to the SAME collector. Use gRPC with no TLS. Collector is 192.0.2.127:57500.
+  Use 30s sampling for interfaces and 15s sampling for BGP."}'
+request_time: '2026-01-12T18:04:41.522Z'
+response_preview: '"```yang\ntelemetry-model-driven-cfg:telemetry-model-driven {\n  //
+  Deprecated container, but included for completeness\n  // Configure sensor groups
+  for interface counters and BGP sessions\n  sensor-groups {\n    sensor-group sensor-group-interfaces
+  {\n      sensor-group-identifier \"interfaces-generic-counters\";\n      sensor-group-attributes
+  {\n        sensor-group-attribute {\n          name \"interface-counters\";\n          description
+  \"Stream interface generic counters and data rate\";\n        }\n      }\n      sensor-group-attributes
+  {\n        sensor-group-attribute {\n          name \"interface-data-rate\";\n          description
+  \"Stream interface data rate\";\n        }\n      }\n      sensor-group-attributes
+  {\n        sensor-group-attribute {\n          name \"sampling-interval\";\n          value
+  \"30\"; // 30 seconds for interfaces\n        }\n      }\n    }\n    sensor-group
+  sensor-group-bgp {\n      sensor-group-identifier \"bgp-neighbor-sessions\";\n      senso...'
+state: OK
+trace_id: tr-4a304dd8f2a2701f41093a0466fbfbd4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

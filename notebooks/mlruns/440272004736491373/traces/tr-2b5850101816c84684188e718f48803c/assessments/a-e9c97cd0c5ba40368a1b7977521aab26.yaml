@@ -1,0 +1,20 @@
+assessment_id: a-e9c97cd0c5ba40368a1b7977521aab26
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:25.408Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:08:25.408Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00041279999999999995'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate configuration is for ISIS statistics telemetry, not IP SLA
+  operational monitoring as requested. The sensor paths do not match the expected
+  IP SLA operational data. Although the IP, port, and transport protocol (grpc no-tls)
+  are correct, the sensor paths are unrelated to the user request, which is a hard
+  requirement.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 34f877f5790bcd07
+trace_id: tr-2b5850101816c84684188e718f48803c
+valid: true

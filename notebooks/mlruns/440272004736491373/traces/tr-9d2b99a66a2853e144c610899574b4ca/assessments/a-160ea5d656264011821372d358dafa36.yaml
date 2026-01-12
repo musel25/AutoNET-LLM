@@ -1,0 +1,21 @@
+assessment_id: a-160ea5d656264011821372d358dafa36
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:05:58.916Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:05:58.916Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006236'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses gRPC no-tls and the correct IP and port, satisfying
+  hard requirements. However, the sensor-paths are unrelated to LACP/EtherChannel
+  operational monitoring; they reference l2vpn and ethernet interface physical info
+  instead of bundlemgr or lacp paths. The destination-group and subscription names
+  differ but that is acceptable. Overall, the config meets transport and destination
+  criteria but fails to include relevant sensor-paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 29ad68c19d4e49fc
+trace_id: tr-9d2b99a66a2853e144c610899574b4ca
+valid: true

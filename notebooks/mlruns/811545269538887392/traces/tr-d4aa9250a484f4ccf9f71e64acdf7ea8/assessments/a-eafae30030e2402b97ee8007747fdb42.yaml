@@ -1,0 +1,23 @@
+assessment_id: a-eafae30030e2402b97ee8007747fdb42
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:21.364Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:18:21.364Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000526'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses the specified IP (192.0.2.113), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sensor-paths focus on QoS policy-map statistics related to
+  interfaces, class counters, and drops, which aligns with the user request. However,
+  the sensor-paths differ from the reference, which uses operational paths under Cisco-IOS-XR-qos-ma-oper,
+  while the candidate uses configuration paths under Cisco-IOS-XR-qos-ma-sat-cfg.
+  The candidate's sensor-paths are relevant but not exactly matching the expected
+  operational data paths, so a slight penalty is applied.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 71e02cebaa8e8c78
+trace_id: tr-d4aa9250a484f4ccf9f71e64acdf7ea8
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-f77c5312f7de4c06911e07d3afcda6db
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:29.839Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T18:57:29.839Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004883999999999999'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses the correct IP (192.0.2.118), port (57500), and
+  transport protocol (grpc no-tls) as requested. However, the encoding is json instead
+  of the expected self-describing-gpb. The sensor-paths in the candidate are related
+  to NCS-4K operational data but do not match the expected frequency synchronization
+  paths (summary, ssm-summary, interface-data). The sample-interval is 300000 ms in
+  candidate vs 60000 ms expected, but this is less critical. Overall, the candidate
+  partially meets the requirements but misses key sensor-paths and encoding.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 73f183492ea29ef9
+trace_id: tr-d3dfb775d1ae688c4c5f5a663b1ea3aa
+valid: true

@@ -1,0 +1,5 @@
+hf_model_id,system_prompt_variant,mean,std,count
+3B,base,0.32,0.22,120
+3B,strict,0.09,0.13,40
+8B,base,0.27,0.14,40
+8B,strict,0.26,0.19,40

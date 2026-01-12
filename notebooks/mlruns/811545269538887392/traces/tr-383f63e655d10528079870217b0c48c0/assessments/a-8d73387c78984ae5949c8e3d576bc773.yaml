@@ -1,0 +1,23 @@
+assessment_id: a-8d73387c78984ae5949c8e3d576bc773
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:45.213Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:04:45.213Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005256'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.122), port (57500), and a 60s sample interval. The encoding is gpb, which
+  is acceptable though the reference expects self-describing-gpb. The sensor paths
+  in the candidate are related to MPLS TE operational data but differ in exact paths
+  and naming from the reference, which expects specific sensor-paths under Cisco-IOS-XR-mpls-te-oper
+  with slightly different paths. The candidate uses a filter with named paths, while
+  the reference uses sensor-path entries. Overall, the candidate meets the hard requirements
+  but differs in sensor-path details and encoding, so a partial score is appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ec826e045febb11b
+trace_id: tr-383f63e655d10528079870217b0c48c0
+valid: true

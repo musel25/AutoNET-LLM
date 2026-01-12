@@ -1,0 +1,21 @@
+assessment_id: a-898853d1a5584349882f2541b9ce737f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:05:59.495Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:05:59.495Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006448'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: 'The candidate config does not match the hard requirements: it uses incorrect
+  sensor-paths unrelated to RIB summary and route counters, the destination-group
+  and subscription names differ, the destination IP and port are incorrectly formatted,
+  and the protocol line is malformed. It also violates the requirement to use ''protocol
+  grpc no-tls'' exactly and does not include the correct sensor-paths from the reference.
+  Overall, the candidate config is unrelated and incorrect.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c24873935d16304a
+trace_id: tr-12302d40c7cc4e942d55da7e10db708e
+valid: true

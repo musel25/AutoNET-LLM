@@ -1,0 +1,22 @@
+assessment_id: a-adc49561162c454e91d4ceaf9b4dcc60
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:15:06.094Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:15:06.094Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004876'
+  mlflow.assessment.sourceRunId: f3c7870b050f41e399714758d0db6cb9
+rationale: The candidate config uses the wrong IP address (192.2.2.115 instead of
+  192.0.2.115) and port (57500 is correct). It uses gRPC no-tls and self-describing-gpb
+  encoding as required. However, the sensor-paths are unrelated to NetFlow/flow monitor
+  operational statistics; they monitor interface statistics instead. The sensor-group
+  and subscription names differ but that is acceptable. Overall, the config does not
+  meet the core requirement of monitoring NetFlow operational stats, so the score
+  is low.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 07bbfd01586b69ba
+trace_id: tr-cea2975b97aea1a07797817562905ba5
+valid: true

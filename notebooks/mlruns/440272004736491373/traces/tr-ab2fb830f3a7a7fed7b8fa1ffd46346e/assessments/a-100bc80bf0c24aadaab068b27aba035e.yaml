@@ -1,0 +1,21 @@
+assessment_id: a-100bc80bf0c24aadaab068b27aba035e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:47.116Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:47.116Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006448000000000001'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is completely unrelated to the user request. It configures
+  BGP telemetry instead of syslog operational state monitoring. The IP, port, and
+  transport protocol are incorrect or malformed, and sensor-paths do not match the
+  required syslog paths. The sample interval is 60000 ms instead of 120000 ms. The
+  destination-group and subscription names differ, but that is less critical. Overall,
+  the candidate fails all hard requirements and is irrelevant to the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: fa527311f6fb83d7
+trace_id: tr-ab2fb830f3a7a7fed7b8fa1ffd46346e
+valid: true

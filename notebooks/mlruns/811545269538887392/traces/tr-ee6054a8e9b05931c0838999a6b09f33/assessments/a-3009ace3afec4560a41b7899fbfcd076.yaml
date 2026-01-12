@@ -1,0 +1,22 @@
+assessment_id: a-3009ace3afec4560a41b7899fbfcd076
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:12:00.409Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T20:12:00.409Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00044879999999999996'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly includes the required IP (192.0.2.112),
+  port (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb).
+  The sensor paths for MPLS LSD operational data (clients, interfaces, label-range)
+  are accurate and relevant. Minor differences exist in naming conventions for subscription
+  and destination-group IDs and sample-interval values, but these are acceptable as
+  per instructions. Overall, the configuration meets the hard requirements and is
+  functionally correct.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2a5bb703126c919f
+trace_id: tr-ee6054a8e9b05931c0838999a6b09f33
+valid: true

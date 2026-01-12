@@ -1,0 +1,19 @@
+assessment_id: a-8a91099cf31d4da2a86337f88e9b8600
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:40.533Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:40.533Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000572'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config is for BGP telemetry, not CEF/FIB operational monitoring
+  as requested. The sensor-paths are unrelated to FIB/CEF. The destination IP and
+  port are correct, and the protocol and encoding are correct, but the core requirement
+  of relevant sensor-paths is not met.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: cee5965ea3678a8e
+trace_id: tr-7b115a6d4cd9094e8441ba7e6ecc9c98
+valid: true

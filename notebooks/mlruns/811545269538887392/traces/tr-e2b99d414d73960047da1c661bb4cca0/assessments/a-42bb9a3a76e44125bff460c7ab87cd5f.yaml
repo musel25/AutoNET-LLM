@@ -1,0 +1,22 @@
+assessment_id: a-42bb9a3a76e44125bff460c7ab87cd5f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:55.584Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:00:55.584Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004724'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.119),
+  and port (57500). The encoding is encode-gpb instead of self-describing-gpb, which
+  is a minor difference but acceptable. Sensor-paths are relevant and match the expected
+  operational areas (policies, forwarding, srms), though the srms sensor-path uses
+  a different module name. The candidate uses a sensor-group and subscription structure,
+  but naming and sample-interval differ, which is acceptable. Overall, the config
+  meets the hard requirements and is functionally correct.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6fc2c79a10584a43
+trace_id: tr-e2b99d414d73960047da1c661bb4cca0
+valid: true

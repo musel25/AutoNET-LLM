@@ -1,0 +1,23 @@
+assessment_id: a-6843a34db6a546abbbe6a044d3d69f5c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:28.302Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:18:28.302Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000488'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.114, and port
+  57500 as required. The encoding self-describing-gpb matches. However, sensor-paths
+  differ significantly from the expected model-driven paths; candidate uses generic
+  or incorrect paths (e.g., vrrp:vrp-oper-data) instead of the precise Cisco IOS XR
+  model paths. Destination-group and subscription names differ but are acceptable.
+  Overall, the key transport and destination parameters are correct, but sensor-paths
+  are not aligned with the expected VRRP operational data model, leading to a moderate
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 31acb7b1d25c8b96
+trace_id: tr-92dd639c2593584dc653908f5fc71a90
+valid: true

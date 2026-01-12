@@ -1,0 +1,17 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry configuration
+  to monitor L2VPN xconnect/pseudowire operational state. Use gRPC with no TLS. Telemetry
+  server address is 192.0.2.110 with port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:23:34.344Z'
+response_preview: '"telemetry model-driven\n sensor-group L2VPN-OPERATIONAL\n  sensor-path
+  Cisco-IOS-XR-infra-rcmd-oper:ldp/ldp/sessions/session/event-id\n  sensor-path Cisco-IOS-XR-infra-rcmd-oper:ldp/ldp/remote-lfa-s/remote-lfa/event-id\n
+  !\n destination-group DG-GRPC\n  address-family ipv4\n   destination 192.0.2.110\n    port
+  57500\n    encoding self-describing-gpb\n    protocol grpc no-tls\n !\n subscription
+  MON-L2VPN-STATE\n  sensor-group-id L2VPN-OPERATIONAL sample-interval 30000\n  destination-group-id
+  DG-GRPC\n !"'
+state: OK
+trace_id: tr-298788ea433de032f4869392f78f57fc
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

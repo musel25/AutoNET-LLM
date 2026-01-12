@@ -1,0 +1,24 @@
+assessment_id: a-42805c591bb24bcbb0c6d9e4020707e3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:00:51.757Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:00:51.757Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005028'
+  mlflow.assessment.sourceRunId: fa14bce59f7f426ca29af78c2f54d890
+rationale: The candidate config correctly uses the specified IP (192.0.2.136), port
+  (57500), transport (grpc no tls), and encoding (self-describing-gpb). Sample interval
+  is set to 30000 ms (30 seconds) as requested. However, the sensor-path in the candidate
+  config is a single path 'telemetry-model-driven/health' instead of the three distinct
+  sensor-paths for subscriptions, destination groups, and counters as in the expectation.
+  Also, the candidate uses a sensor-group and destination-group naming that differs
+  but this is acceptable. Overall, the config meets the hard requirements but the
+  sensor-path coverage is less comprehensive than expected, so a partial penalty is
+  applied.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8f5a0ba186e86149
+trace_id: tr-b8d462d9c2d6f9a737517fa9e8dcd1ba
+valid: true

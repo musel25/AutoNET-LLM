@@ -1,0 +1,21 @@
+assessment_id: a-81b6aae1e6c34b6fad89d890c700f761
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:36:26.607Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:36:26.607Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005632'
+  mlflow.assessment.sourceRunId: 7a294b230e2a4541adf24f9a308104e3
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.138, and port
+  57500, meeting hard requirements. However, it only configures ARP telemetry and
+  omits LLDP telemetry entirely, which is a major omission. The ARP sensor-paths differ
+  from the expected ones but are related to ARP data, so partial credit is given.
+  Sample interval for ARP is correct at 60000 ms. Overall, the config is incomplete
+  and does not fulfill the user request to stream both ARP and LLDP data.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 9740921812b4d9fd
+trace_id: tr-72e2185e2a896c9d55f9f9151b12f8b1
+valid: true

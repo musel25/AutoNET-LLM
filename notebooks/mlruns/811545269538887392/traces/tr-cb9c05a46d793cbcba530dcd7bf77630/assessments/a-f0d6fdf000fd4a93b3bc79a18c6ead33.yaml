@@ -1,0 +1,22 @@
+assessment_id: a-f0d6fdf000fd4a93b3bc79a18c6ead33
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:33:35.190Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:33:35.190Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000526'
+  mlflow.assessment.sourceRunId: 15b5a79aa5a64be0b56f5586ccf2942e
+rationale: The candidate config correctly uses the specified IP (192.0.2.130), port
+  (57500), transport protocol (grpc no-tls), and sample interval (30000 ms). The sensor-paths
+  are relevant to OSPFv3 operational state, covering areas, interfaces, and neighbors,
+  though the exact YANG model paths differ slightly from the reference but are still
+  appropriate. Minor differences in naming and structure are acceptable. The candidate
+  omits encoding specification, which is present in the reference, but this is a minor
+  issue. Overall, the config meets the hard requirements and is functionally correct.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ef52cb64a9533140
+trace_id: tr-cb9c05a46d793cbcba530dcd7bf77630
+valid: true

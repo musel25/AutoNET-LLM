@@ -1,0 +1,26 @@
+assessment_id: a-22acd4ee18d743bcb5bd13f7988df418
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:05.941Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:21:05.941Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006472'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.137), and port (57500). It includes relevant sensor-paths related to BGP
+  VPNv4/VPNv6 operational data, specifically session state and AFI/SAFI summary per
+  VRF, which aligns with the user's request. However, the sensor-paths differ from
+  the reference, which uses more detailed Cisco-IOS-XR-ipv4-bgp-oper paths including
+  instance and instance-active hierarchy, and the sample interval is 60 seconds in
+  the candidate versus 60000 ms (60 seconds) in the reference, which is acceptable.
+  The candidate config uses a different format and naming conventions, and lacks explicit
+  encoding specification (self-describing-gpb) as in the reference. Overall, the candidate
+  meets the hard requirements but is less detailed and slightly different in sensor-paths
+  and encoding, so a moderate score is appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c348088048489f70
+trace_id: tr-8ad4a65a651316b39518f84be2d13aa1
+valid: true

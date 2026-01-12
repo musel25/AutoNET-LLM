@@ -1,0 +1,22 @@
+assessment_id: a-dbe8ba9f91154dd29a04363d6e3ef6f5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:48.246Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:52:48.246Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000478'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.126), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sample interval is 60000 ms (60 seconds) as requested. However,
+  the sensor paths differ from the expectation: candidate uses adjacency-details,
+  interface state, and spf-summaries, while expectation uses neighbors, interfaces,
+  and statistics. The candidate''s sensor paths are related to ISIS operational data
+  but not exactly matching the expected ones, so a moderate penalty is applied.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bb92e24ace108375
+trace_id: tr-c2560515c040cb3090f7a282b3935dbf
+valid: true

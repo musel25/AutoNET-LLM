@@ -1,0 +1,22 @@
+assessment_id: a-5fdbe6b4c05d425083eaf615a3353f76
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:04.803Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:34:04.803Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000472'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.112),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths used are different and only partially related; the candidate
+  includes 'cef-load-balance-layer' and 'performance-measurement' paths, which are
+  somewhat relevant but not the exact expected FIB operational paths. The sample-interval
+  differs but is not penalized. Overall, the config is acceptable but not fully aligned
+  with the expected sensor-paths for FIB operational monitoring.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1741a4ff6373a6f9
+trace_id: tr-e968b79c716a9349baaa7b3bd5fb3b9c
+valid: true

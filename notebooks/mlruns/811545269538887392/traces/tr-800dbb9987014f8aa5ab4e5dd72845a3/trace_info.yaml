@@ -1,0 +1,16 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for VRF operational monitoring (VRF state and route-targets). Use gRPC with no TLS.
+  Telemetry server 192.0.2.117 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T19:05:59.487Z'
+response_preview: '"```plaintext\ntelemetry model-driven\n destination-group VRF_OPS_DEST\n  address-family
+  ipv4\n   destination 192.0.2.117 57500\n  exit\n  transport-method grpc no-tls\n
+  exit\n sensor-group VRF_OPS_SG\n  sensor-path Cisco-IOS-XR-iedge4710-oper:subscriber/session/nodes/node/vrf-summaries\n  sensor-path
+  Cisco-IOS-XR-infra-rsi-oper:selective-vrf-download\n exit\n subscription VRF_OPS_SUB\n  sensor-group-id
+  VRF_OPS_SG sample-interval 10000\n  destination-id VRF_OPS_DEST\n exit\nexit\n```"'
+state: OK
+trace_id: tr-800dbb9987014f8aa5ab4e5dd72845a3
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

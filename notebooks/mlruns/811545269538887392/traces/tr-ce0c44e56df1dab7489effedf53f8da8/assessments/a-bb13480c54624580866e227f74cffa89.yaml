@@ -1,0 +1,23 @@
+assessment_id: a-bb13480c54624580866e227f74cffa89
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:49.213Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:42:49.213Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047319999999999996'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, fulfilling the hard requirements. It includes multiple relevant sensor-paths
+  related to RSVP standby sessions, which are appropriate for monitoring RSVP operational
+  data. However, it lacks explicit inclusion of ISSU status sensor-paths and does
+  not use sensor-groups or destination-groups as in the reference, which are common
+  in IOS XR telemetry configurations. The encoding is not explicitly stated but implied
+  by protocol grpc and tls false. Overall, the config is mostly correct but misses
+  some expected sensor-paths and structural elements.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 72f1c86029315aa0
+trace_id: tr-ce0c44e56df1dab7489effedf53f8da8
+valid: true

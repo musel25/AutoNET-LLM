@@ -1,0 +1,22 @@
+assessment_id: a-94d859bf84f0408ab0d6ef99f65d7184
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:24.780Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:07:24.780Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004612'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config correctly uses the specified IP (192.0.2.113), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), meeting
+  the hard requirements. The sensor-paths chosen are related to QoS policy-map statistics
+  focusing on interface class stats, which is relevant but narrower than the reference
+  that includes broader QoS nodes, policy-map, interfaces, and class-map paths. The
+  candidate's sensor-paths are valid but less comprehensive. Naming and sample-interval
+  differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a38601b61d678911
+trace_id: tr-f157561b8f16ff964414d0bef9605d25
+valid: true

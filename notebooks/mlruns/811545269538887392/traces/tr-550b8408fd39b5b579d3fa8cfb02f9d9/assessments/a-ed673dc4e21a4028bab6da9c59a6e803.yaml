@@ -1,0 +1,22 @@
+assessment_id: a-ed673dc4e21a4028bab6da9c59a6e803
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:03:11.992Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:03:11.992Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000472'
+  mlflow.assessment.sourceRunId: cb52860ca7a34eeba492d0ef6bf00787
+rationale: The candidate config correctly uses gRPC no TLS to the specified IP and
+  port, and includes relevant sensor paths for NTP operational health such as status
+  and associations. However, the candidate uses slightly different sensor-path syntax
+  and includes some additional paths not in the reference, which is acceptable. The
+  sample-interval differs but is not penalized. The main difference is in naming and
+  structure, but the essential elements (IP, port, transport, encoding implied by
+  grpc no-tls) are present and correct.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6779409af09ecc5a
+trace_id: tr-550b8408fd39b5b579d3fa8cfb02f9d9
+valid: true

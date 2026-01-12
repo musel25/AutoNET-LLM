@@ -1,0 +1,21 @@
+assessment_id: a-06a234bd37344a4db3423ec3504c14af
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:26:09.701Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T19:26:09.701Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004408'
+  mlflow.assessment.sourceRunId: e41af719a0d24784b6bf3c80a5f6109a
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.113:57500 with
+  the required encoding and transport. The sensor-paths are relevant to RSVP operational
+  data, including standby and ISSU status, though the ISSU path uses dashes instead
+  of slashes as in the expectation. The destination group and subscription names differ
+  but this is acceptable. Sample interval differs (30000 vs 60000) which is not penalized.
+  Overall, the config meets the hard requirements and sensor-paths are appropriate.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 261640caf4b10936
+trace_id: tr-d828c5f9b65074225906a09d5c935852
+valid: true

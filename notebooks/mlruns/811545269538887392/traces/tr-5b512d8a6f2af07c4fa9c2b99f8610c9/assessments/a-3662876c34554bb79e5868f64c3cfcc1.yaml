@@ -1,0 +1,25 @@
+assessment_id: a-3662876c34554bb79e5868f64c3cfcc1
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:28.732Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:21:28.732Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000606'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses the specified IP (192.0.2.137), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). The sample
+  interval is set to 60000 ms (60 seconds) as requested. However, the sensor-paths
+  are from the MPLS VPN operational model (Cisco-IOS-XR-mpls-vpn-oper) rather than
+  the BGP operational model (Cisco-IOS-XR-ipv4-bgp-oper) as expected. While related
+  to L3VPN, the sensor-paths do not directly monitor BGP VPNv4/VPNv6 neighbor/session
+  state and AFI/SAFI summary as requested. The sensor-group and destination-group
+  names differ but that is acceptable. Overall, the config meets transport and destination
+  requirements but partially misses the exact sensor-paths, so a moderate score is
+  given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: ebc350a4e420ab6d
+trace_id: tr-5b512d8a6f2af07c4fa9c2b99f8610c9
+valid: true

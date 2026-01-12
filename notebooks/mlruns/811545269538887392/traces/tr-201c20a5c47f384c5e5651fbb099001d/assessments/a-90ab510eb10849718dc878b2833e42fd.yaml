@@ -1,0 +1,24 @@
+assessment_id: a-90ab510eb10849718dc878b2833e42fd
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:27.695Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:18:27.695Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000588'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.111),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths are from a different model (Cisco-IOS-XR-telemetry-model-driven-cfg)
+  and do not clearly match the expected IPv4 ACL and prefix-list operational data
+  paths from Cisco-IOS-XR-ipv4-acl-oper, including OOR details. The candidate's sensor-paths
+  are related to ACL and prefix-list but do not explicitly include OOR details and
+  use different sensor-path syntax, which may not provide the requested operational
+  data. Naming and ordering differences are acceptable, but sensor-path relevance
+  is partially mismatched, leading to a moderate penalty.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: e7bb131a56c8e75f
+trace_id: tr-201c20a5c47f384c5e5651fbb099001d
+valid: true

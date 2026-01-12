@@ -1,0 +1,22 @@
+assessment_id: a-af6dce86b98d41e697ddd39972a6e937
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:55.332Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T20:11:55.332Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004888'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses the specified IP (192.0.2.120), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. The sample interval is set to 30000 ms (30s), which matches the
+  request. Sensor-paths focus on LLDP neighbors and details, which are relevant, but
+  the candidate omits interface LLDP status and counters sensor-paths present in the
+  expectation. The destination-group name differs but this is acceptable. Overall,
+  the config is mostly correct but slightly incomplete in sensor-path coverage.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3abe65c1eaf87045
+trace_id: tr-ab00aa629ed6f95272c248b8a060dac1
+valid: true

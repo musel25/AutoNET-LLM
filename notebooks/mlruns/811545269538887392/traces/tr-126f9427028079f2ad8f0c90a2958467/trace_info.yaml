@@ -1,0 +1,19 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for IP SLA operational monitoring: configured operations, latest results, and summary
+  statistics. Use gRPC with no TLS. Telemetry collector is 192.0.2.134 on port 57500.
+  Sample every 30 seconds."}'
+request_time: '2026-01-12T18:48:01.117Z'
+response_preview: '"telemetry {\n  version: 1\n  collector {\n    address: \"192.0.2.134\"\n    port:
+  57500\n    protocol: \"grpc\"\n    tls_enabled: false\n  }\n  subscription {\n    id:
+  \"ip-sla-monitoring\"\n    sample_interval: 30000  # in milliseconds (30 seconds)\n    stream
+  {\n      id: \"ip-sla-operations\"\n      filter {\n        path: [\n          \"Cisco-IOS-XR-infra-sla-oper:sla/protocols/ethernet\",\n          \"Cisco-IOS-XR-infra-sla-oper:sla/protocols/ethernet/statistics-currents\",\n          \"Cisco-IOS-XR-infra-sla-oper:sla/protocols/ethernet/statistics-historicals\",\n          \"Cisco-IOS-XR-infra-sla-oper:sla/protocols/ethernet/statistics-on-demand-currents\",\n          \"Cisco-IOS-XR-infra-tc-oper:traffic-collector/summary\"\n        ]\n      }\n      data
+  {\n        path: \"Cisco-IOS-XR-infra-sla-oper:sla/protocols/ethernet/operations\"\n        path:
+  \"Cisco-IOS-XR-infra-sla-oper:sla/protocols/ethernet/statistics-currents\"\n        path:
+  \"Cisco-IOS-XR-infra-sla-oper:sla/pro...'
+state: OK
+trace_id: tr-126f9427028079f2ad8f0c90a2958467
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

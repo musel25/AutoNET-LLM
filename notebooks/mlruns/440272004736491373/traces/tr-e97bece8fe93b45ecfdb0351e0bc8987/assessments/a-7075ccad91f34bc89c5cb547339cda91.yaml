@@ -1,0 +1,22 @@
+assessment_id: a-7075ccad91f34bc89c5cb547339cda91
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:11.161Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:06:11.161Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006512'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: 'The candidate config does not match the hard requirements: it uses incorrect
+  sensor paths unrelated to NCS4K frequency synchronization operational data, the
+  destination-group address-family line is malformed (includes IP and port on the
+  same line), and the destination-group and subscription names do not match the expected
+  naming convention. The transport protocol is correct (grpc no-tls), but the sensor
+  paths are clearly unrelated, and the IP and port are not properly configured. Overall,
+  the config does not meet the user''s request or the expectations.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 31b4547e87f13a8e
+trace_id: tr-e97bece8fe93b45ecfdb0351e0bc8987
+valid: true

@@ -1,0 +1,23 @@
+assessment_id: a-859f6b603a4546e8aff62d3002b8a1e5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:37.060Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:38:37.060Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005108'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.114), and port (57500). It includes subscriptions for VRRP summary, IPv4,
+  and IPv6 virtual routers, matching the user request. However, the sensor-paths differ
+  slightly from the expected ones, and the candidate uses multiple subscriptions instead
+  of a single sensor-group subscription. Also, encoding and protocol details (self-describing-gpb,
+  grpc no-tls) are missing in the candidate config. Sample intervals differ but are
+  not penalized. Overall, the config meets the hard requirements but lacks some expected
+  details and structure.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 88ea4b453988c66d
+trace_id: tr-f15bc3550294f244df0c0c02823134da
+valid: true

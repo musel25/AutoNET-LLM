@@ -1,0 +1,22 @@
+assessment_id: a-31ecc95a16e541409d52e1ce0b0a2840
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:57.055Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:08:57.055Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005388'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config uses the correct IP (192.0.2.119), port (57500), transport
+  (grpc no-tls), and encoding (self-describing-gpb), meeting the hard requirements.
+  However, the sensor-paths are mostly unrelated to the requested SR-TE / XTC operational
+  monitoring; they focus on EVPN operational data rather than the expected xtc/policies,
+  xtc/forwarding, and srms paths. The sensor-group and subscription names differ but
+  that is acceptable. Overall, the config meets transport requirements but fails to
+  provide relevant sensor-paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d36e2f76acecaff3
+trace_id: tr-a4038a8e127e8b2041de0923f5f94304
+valid: true

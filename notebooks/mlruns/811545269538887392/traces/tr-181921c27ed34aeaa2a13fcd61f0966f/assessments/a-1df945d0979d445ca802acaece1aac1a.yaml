@@ -1,0 +1,23 @@
+assessment_id: a-1df945d0979d445ca802acaece1aac1a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:04.075Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:34:04.075Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004928'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config correctly uses the specified IP, port, transport (grpc
+  no-tls), and encoding. It includes sensor-paths related to CPU and memory utilization,
+  but the sensor-paths differ from the reference and include unrelated or less relevant
+  modules (e.g., Cisco-IOS-XR-sysadmin-fretta-envmon-ui and Cisco-IOS-XR-infra-rcmd-oper)
+  instead of the expected Cisco-IOS-XR-procfs-oper and Cisco-IOS-XR-wdsysmon-fd-oper
+  paths. The sensor-paths are somewhat related but not fully aligned with the expected
+  telemetry data for CPU and memory operational utilization. Naming and ordering differences
+  are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 855718cb7096a46e
+trace_id: tr-181921c27ed34aeaa2a13fcd61f0966f
+valid: true

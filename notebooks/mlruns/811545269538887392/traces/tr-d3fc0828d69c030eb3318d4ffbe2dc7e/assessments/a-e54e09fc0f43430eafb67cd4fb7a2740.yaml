@@ -1,0 +1,23 @@
+assessment_id: a-e54e09fc0f43430eafb67cd4fb7a2740
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:25.400Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:45:25.400Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005212'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.118, and port
+  57500, matching the hard requirements. The encoding self-describing-gpb is also
+  correct. Sensor paths mostly align with the requested data (summary, ssm, interface
+  data), though the candidate uses 'ssm' instead of 'nodes/node/ssm-summary' and 'interface-data'
+  instead of 'interface-datas/interface-data', which is a minor deviation but still
+  related. Naming and ordering differ but are acceptable. Sample interval differs
+  (30000 vs 60000) which is leniently accepted. Overall, the config meets the core
+  requirements with minor sensor-path path differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 8ed90e4e838f0855
+trace_id: tr-d3fc0828d69c030eb3318d4ffbe2dc7e
+valid: true

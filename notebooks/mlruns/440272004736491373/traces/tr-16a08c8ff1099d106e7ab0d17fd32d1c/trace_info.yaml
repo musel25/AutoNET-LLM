@@ -1,0 +1,25 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  that exports interface generic counters and QoS policy-map stats to TWO collectors
+  (primary + backup). Use gRPC with no TLS. Primary collector is 192.0.2.139:57500
+  and backup collector is 192.0.2.140:57500. Sample interfaces every 30s and QoS every
+  60s. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:08:24.404Z'
+response_preview: '"system\n\nCutting Knowledge Date: December 2023\nToday Date: 12
+  Jan 2026\n\nuser\n\nCreate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  that exports interface generic counters and QoS policy-map stats to TWO collectors
+  (primary + backup). Use gRPC with no TLS. Primary collector is 192.0.2.139:57500
+  and backup collector is 192.0.2.140:57500. Sample interfaces every 30s and QoS every
+  60s. Choose relevant sensor-paths.\n\nReturn only IOS XR telemetry configuration.
+  No markdown. No explanation.assistant\n\ntelemetry model-driven\n sensor-group IFACE-STATS\n  sensor-path
+  Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters\n  sensor-path
+  Cisco-IOS-XR-qos-ma-oper:qos/interface-table/interface/input/service-policy-names/service-policy-instance/statistics\n  sensor-path
+  Cisco-IOS-XR-pfi-im-cmd-oper:interfaces/interface-xr/interface\n!\n subscription
+  SUB-IFACE\n  sensor-group-id IFACE-STATS sample-interval 30000\n  destination-group
+  DG-IFAC...'
+state: OK
+trace_id: tr-16a08c8ff1099d106e7ab0d17fd32d1c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

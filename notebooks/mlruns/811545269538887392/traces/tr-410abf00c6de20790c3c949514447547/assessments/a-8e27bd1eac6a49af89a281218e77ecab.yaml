@@ -1,0 +1,23 @@
+assessment_id: a-8e27bd1eac6a49af89a281218e77ecab
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:35.437Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:38:35.437Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005384'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC no-tls transport, IP 192.0.2.111,
+  port 57500, and self-describing-gpb encoding as required. It includes relevant sensor-paths
+  for IPv4 ACL and prefix-list operational data including counters and OOR details,
+  though the exact sensor-paths differ from the reference but are related and valid.
+  The candidate config uses a destination-group and sensor-group with appropriate
+  naming and subscription referencing. Minor differences in sensor-path hierarchy
+  and naming are acceptable. Overall, the config meets the hard requirements and captures
+  the requested telemetry data adequately.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 54b36aadd33f77a0
+trace_id: tr-410abf00c6de20790c3c949514447547
+valid: true

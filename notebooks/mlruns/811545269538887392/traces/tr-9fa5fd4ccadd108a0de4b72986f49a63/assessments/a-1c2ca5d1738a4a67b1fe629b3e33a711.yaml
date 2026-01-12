@@ -1,0 +1,21 @@
+assessment_id: a-1c2ca5d1738a4a67b1fe629b3e33a711
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:27.123Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:21:27.123Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004308'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses the specified IP (192.0.2.134), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). However, the
+  sensor-paths are unrelated to IP SLA operational monitoring; they reference performance
+  measurement and SR policies instead of IP SLA operations, latest results, and statistics.
+  Naming and ordering differences are acceptable, but the sensor-path mismatch is
+  a significant issue.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 156a3f44a38fac0f
+trace_id: tr-9fa5fd4ccadd108a0de4b72986f49a63
+valid: true

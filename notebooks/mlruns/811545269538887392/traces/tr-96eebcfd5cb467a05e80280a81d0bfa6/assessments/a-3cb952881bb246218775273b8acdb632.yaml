@@ -1,0 +1,20 @@
+assessment_id: a-3cb952881bb246218775273b8acdb632
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:12.417Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:06:12.417Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004364'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.114),
+  and port (57500). Encoding is self-describing-gpb as expected. Sensor paths mostly
+  match except the candidate is missing the 'summary' sensor-path which was explicitly
+  requested. Naming and sample-interval differences are acceptable. Overall, the config
+  is mostly correct but missing the summary sensor-path reduces completeness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 65ad531712004f19
+trace_id: tr-96eebcfd5cb467a05e80280a81d0bfa6
+valid: true

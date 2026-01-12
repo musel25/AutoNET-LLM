@@ -1,0 +1,24 @@
+assessment_id: a-99f10cd9e47c45d39b6f4b09df86847a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:25.054Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:21:25.054Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000554'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses the specified IP (192.0.2.122), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), meeting
+  the hard requirements. The sample interval is set to 60000 ms (60s), which matches
+  the request. Sensor paths are related to MPLS TE operational data but differ in
+  exact paths and naming from the reference; candidate uses /mpls-te-oper/tunnel-states/tunnel-state
+  and /mpls-te-oper/tunnel-statistics/tunnel-statistic, while the reference uses Cisco-IOS-XR-mpls-te-oper
+  prefixed paths. This is acceptable but slightly less precise. Naming of sensor-group
+  and destination-group differ but are not penalized. Overall, the config is valid
+  and functional but slightly less aligned with the expected model-driven paths.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5dd82d49b1c3c2df
+trace_id: tr-bfc39fa8613db6017f19a39ca02eda96
+valid: true

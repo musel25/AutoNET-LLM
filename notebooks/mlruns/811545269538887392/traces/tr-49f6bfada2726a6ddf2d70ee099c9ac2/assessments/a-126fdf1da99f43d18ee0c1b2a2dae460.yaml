@@ -1,0 +1,23 @@
+assessment_id: a-126fdf1da99f43d18ee0c1b2a2dae460
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:55.825Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T20:11:55.825Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004955999999999999'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.122, port 57500,
+  and encoding self-describing-gpb, meeting the hard requirements. However, the sensor-paths
+  are from different operational models (fib-common-oper and infra-tc-oper) rather
+  than the expected mpls-te-oper paths for tunnel states, statistics, and summary.
+  The sensor-group and destination-group names differ but that is acceptable. Sample
+  interval is correctly set to 60000 ms. Overall, the config partially meets the request
+  but the sensor-paths do not align with the expected MPLS TE operational monitoring
+  data.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 479c5b9a18f23c8c
+trace_id: tr-49f6bfada2726a6ddf2d70ee099c9ac2
+valid: true

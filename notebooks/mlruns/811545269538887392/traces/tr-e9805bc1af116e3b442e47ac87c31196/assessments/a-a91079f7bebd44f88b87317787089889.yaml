@@ -1,0 +1,22 @@
+assessment_id: a-a91079f7bebd44f88b87317787089889
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:17.606Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:11:17.606Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006704'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly specifies the collector IP (192.0.2.132),
+  port (57500), and uses gRPC with no TLS, meeting the hard requirements. However,
+  it lacks explicit sensor-paths matching the expected PTP operational paths (clock,
+  ports, foreign-masters). Instead, it defines generic sensor types without clear
+  YANG paths, which is insufficient. The sample interval is set to 30 seconds as requested,
+  but the sensor-paths are not clearly related to the expected PTP operational data,
+  leading to a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7583c78e7ef32f49
+trace_id: tr-e9805bc1af116e3b442e47ac87c31196
+valid: true

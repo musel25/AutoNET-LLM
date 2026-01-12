@@ -1,0 +1,24 @@
+assessment_id: a-b38f33e54e5a4d07983b433a595c3816
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:25.755Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:08:25.755Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005888'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.122), port
+  (57500), and transport protocol (grpc no-tls) as required. The sample interval is
+  set to 60000 ms (60s), matching the request. However, the sensor-paths differ from
+  the expected ones: the candidate uses ''p2mp/tunnels/tunnel-heads/tunnel-head'',
+  ''tunnels/summary'', and ''signalling/counters'', which are not clearly aligned
+  with the requested tunnel states, tunnel statistics, and TE summary paths. The encoding
+  is ''gpb'' instead of the expected ''self-describing-gpb''. Naming differences and
+  ordering are acceptable. Overall, the config meets hard requirements but sensor-paths
+  and encoding deviate, resulting in a moderate score.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 81f422463831ea6a
+trace_id: tr-d6b1bc72af62b33d67fe896656662475
+valid: true

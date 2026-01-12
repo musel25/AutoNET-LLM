@@ -1,0 +1,22 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 MDT telemetry configuration
+  for MPLS LSD operational data (clients, interfaces, and label-range). Use gRPC with
+  no TLS. Collector 192.0.2.112 port 57500."}'
+request_time: '2026-01-12T19:34:09.969Z'
+response_preview: '"telemetry model-driven\n sensor-group MPLS-LSD-OPER\n  sensor-path
+  mpls-lsd:mpls-lsd-nodes\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd-nodes/node\n  sensor-path
+  mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path
+  mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path
+  mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path
+  mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path
+  mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path
+  mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path
+  mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path
+  mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path mpls-lsd:mpls-lsd\n  sensor-path
+  mpls-lsd:mpls-lsd\n  ...'
+state: OK
+trace_id: tr-653f92ea9b641bae321d6068697b4b54
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

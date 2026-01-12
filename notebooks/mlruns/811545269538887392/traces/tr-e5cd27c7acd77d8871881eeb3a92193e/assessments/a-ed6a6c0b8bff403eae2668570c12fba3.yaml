@@ -1,0 +1,24 @@
+assessment_id: a-ed6a6c0b8bff403eae2668570c12fba3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:56.525Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T20:11:56.525Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005248'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses the specified IP (192.0.2.123), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. However, the sensor-paths differ significantly from the expected
+  ones; the candidate uses Cisco-IOS-XR-ip-rsvp-oper with paths related to frrs and
+  session-detaileds, whereas the expectation is Cisco-IOS-XR-mpls-rsvp-oper with interfaces,
+  neighbors, and sessions paths. The candidate's sensor-paths are related to RSVP
+  but not the exact operational data requested, which is critical for signaling health
+  monitoring. Sample interval is acceptable. Overall, the config is partially correct
+  but sensor-paths are not aligned with the request.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 73187f97c73eb696
+trace_id: tr-e5cd27c7acd77d8871881eeb3a92193e
+valid: true

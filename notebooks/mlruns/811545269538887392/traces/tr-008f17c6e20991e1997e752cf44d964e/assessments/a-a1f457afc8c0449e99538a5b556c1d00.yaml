@@ -1,0 +1,25 @@
+assessment_id: a-a1f457afc8c0449e99538a5b556c1d00
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:51.210Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:08:51.210Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005512'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding as requested, which meets the hard requirements. However, the sensor-paths
+  are from Cisco-IOS-XR-ip-rsvp-oper and include session-detailed and frr sessions,
+  which are related to RSVP-TE but differ from the expected sensor-paths that monitor
+  RSVP interfaces, neighbors, and sessions from Cisco-IOS-XR-mpls-rsvp-oper. The candidate's
+  sensor paths are more detailed and not exactly aligned with the expected paths for
+  monitoring RSVP-TE operational state as requested. The sensor-group and destination-group
+  names differ but that is acceptable. Overall, the config is partially correct but
+  the sensor-paths do not clearly match the expected RSVP-TE operational state monitoring
+  paths, so a moderate penalty is applied.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: b023eac20db8aee4
+trace_id: tr-008f17c6e20991e1997e752cf44d964e
+valid: true

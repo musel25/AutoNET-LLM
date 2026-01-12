@@ -1,0 +1,22 @@
+assessment_id: a-5c00d7e5788a4f5db1965b97ded5f593
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:12.718Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:06:12.718Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004912'
+  mlflow.assessment.sourceRunId: 21f7279c38004d1c97447629d5009df1
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.113:57500 with
+  self-describing-gpb encoding, matching the hard requirements. It includes relevant
+  RSVP standby sensor-paths, though it does not include the ISSU status sensor-path
+  explicitly as requested. The candidate uses sensor-group and subscription but lacks
+  the destination-group and explicit sample-interval as in the expectation. Sensor-paths
+  are related and appropriate, but the omission of ISSU status and destination-group
+  reduces completeness.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: dd66d6edb3418f8f
+trace_id: tr-d1dbc38a62ac393b4ece1d771fbb0507
+valid: true

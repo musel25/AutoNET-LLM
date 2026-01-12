@@ -1,0 +1,21 @@
+assessment_id: a-326f756fa17744b8b0013dcbf2cf9486
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:43.900Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:52:43.900Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00043400000000000003'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: The candidate config uses the correct IP, port, and transport protocol
+  (grpc no-tls) as required. However, the sensor-paths are from a different model
+  (infra-rsi-subscriber-cfg) and do not match the expected operational model (infra-rsi-oper).
+  The sensor-paths in the candidate are not relevant to VRF operational monitoring
+  as requested. The naming and sample-interval differences are acceptable, but the
+  sensor-path mismatch is a significant issue.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3a400c7fd1e31122
+trace_id: tr-4f0ba1a4e405f9d077aa4048bff4004f
+valid: true

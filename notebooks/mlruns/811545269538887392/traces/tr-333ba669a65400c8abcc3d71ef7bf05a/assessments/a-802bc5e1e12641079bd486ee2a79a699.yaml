@@ -1,0 +1,22 @@
+assessment_id: a-802bc5e1e12641079bd486ee2a79a699
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:51.115Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:08:51.115Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007899999999999999'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config uses the correct IP (192.0.2.122), port (57500), transport
+  (grpc no-tls), and encoding (self-describing-gpb), which meets the hard requirements.
+  However, the sensor-paths are from the fib-common-oper model related to MPLS forwarding
+  tunnels, not from the mpls-te-oper model as requested for MPLS TE operational monitoring
+  (tunnel states, statistics, and summary). The sensor-paths are unrelated to the
+  expected MPLS TE operational data, so the config does not fulfill the core telemetry
+  data requirement. Naming and sample-interval are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 24a4553ac44b213d
+trace_id: tr-333ba669a65400c8abcc3d71ef7bf05a
+valid: true

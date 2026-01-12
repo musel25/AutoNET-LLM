@@ -1,0 +1,21 @@
+assessment_id: a-45d7cc7cf7a34ddd9a76809356a98d5a
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:19.801Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T20:01:19.801Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004592'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses the specified IP (192.0.2.119), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). Sensor-paths
+  are relevant to SR-TE/XTC operational monitoring but use different model paths than
+  the reference, which are more specific and aligned with Cisco IOS XR 7.0.1 standard
+  models. The candidate's sensor-paths are related but not exact, so a slight penalty
+  is applied. Naming and ordering differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2cf1fb659ac8f983
+trace_id: tr-0c08b59c6e546917e9e7464f49a3323a
+valid: true

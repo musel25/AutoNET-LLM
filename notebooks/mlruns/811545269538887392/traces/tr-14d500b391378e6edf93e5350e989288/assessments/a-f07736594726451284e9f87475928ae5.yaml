@@ -1,0 +1,23 @@
+assessment_id: a-f07736594726451284e9f87475928ae5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:21:30.271Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:21:30.271Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000494'
+  mlflow.assessment.sourceRunId: c5f3393e151345a7a3cde845d2deb20a
+rationale: The candidate config correctly uses the specified IP (192.0.2.112), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb). The
+  sensor-paths are related to MPLS LSD operational data but use different syntax and
+  paths compared to the reference, which includes explicit YANG model prefixes. The
+  candidate's sensor-paths are valid but less specific. The destination-group and
+  subscription names differ but this is acceptable. Sample-interval differs (30000
+  vs 60000) which is not critical. Overall, the config meets the hard requirements
+  with minor deviations in sensor-path specificity and naming.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4d2e44088b599b3c
+trace_id: tr-14d500b391378e6edf93e5350e989288
+valid: true

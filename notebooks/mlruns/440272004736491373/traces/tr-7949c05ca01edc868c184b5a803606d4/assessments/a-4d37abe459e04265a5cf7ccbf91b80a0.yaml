@@ -1,0 +1,21 @@
+assessment_id: a-4d37abe459e04265a5cf7ccbf91b80a0
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:24.515Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:24.515Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00043039999999999994'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses gRPC but incorrectly specifies 'tls' instead
+  of 'no-tls'. The IP and port match the request. The encoding is 'gpb' instead of
+  'self-describing-gpb'. Sensor paths are unrelated to telemetry/MDT operational health;
+  they monitor interface statistics instead. Sample interval is 30000 ms as requested.
+  Overall, key hard requirements are not met and sensor paths are unrelated, resulting
+  in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 55e520442fc1689c
+trace_id: tr-7949c05ca01edc868c184b5a803606d4
+valid: true

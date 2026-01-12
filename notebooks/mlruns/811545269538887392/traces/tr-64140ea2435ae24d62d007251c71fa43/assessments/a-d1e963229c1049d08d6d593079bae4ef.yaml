@@ -1,0 +1,25 @@
+assessment_id: a-d1e963229c1049d08d6d593079bae4ef
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:26.662Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:18:26.662Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005304'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.129), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), fulfilling
+  the hard requirements. The sample interval is set to 30000 ms (30s), matching the
+  request. However, the sensor paths differ: the candidate uses ''system-monitoring/cpu-utilization'',
+  ''system-monitoring/memory-utilization'', and ''system-monitoring/top-processes''
+  without module prefixes, while the expectation includes module-qualified paths and
+  uses ''processes'' instead of ''top-processes''. The sensor-group and destination-group
+  names differ but are not penalized. The sensor paths are related to system resource
+  pressure but not exactly matching the expected model-driven paths, so a moderate
+  penalty is applied.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6ac50060ad8593e3
+trace_id: tr-64140ea2435ae24d62d007251c71fa43
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-951ced581bbf47ec81f3a568df08a4c4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:11:20.230Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:11:20.230Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004196'
+  mlflow.assessment.sourceRunId: 87865b3b0a8a47e39c01c0543a63faed
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.113:57500 and
+  includes relevant RSVP sensor-paths including standby and ISSU status. However,
+  it lacks explicit encoding and protocol lines, and the sensor-paths use a simplified
+  namespace compared to the expected fully qualified model names. Sample interval
+  is 60 instead of 60000 ms, which is acceptable as per leniency. Overall, the core
+  requirements are met but some details differ from the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 816558761fdb0d55
+trace_id: tr-83cbb88bbe492f52b55232428bef3449
+valid: true

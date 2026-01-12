@@ -1,0 +1,25 @@
+assessment_id: a-a39018c7d6d84804ab5e14a48c5b8213
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:23:37.106Z'
+feedback:
+  value: 0.9
+last_update_time: '2026-01-12T18:23:37.106Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005396'
+  mlflow.assessment.sourceRunId: 89cf06c3a4874d689dc6bd3bb2c5fdb9
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.121),
+  and port (57500). The encoding self-describing-gpb is also correct. Sensor paths
+  are relevant to IPv4 ARP operational data, though the exact paths differ slightly
+  from the reference (candidate uses arp/entries, arp/summary, arp/traffic-nodes/traffic-node
+  vs. arp/nodes/node/entries, arp/nodes/node/summary, arp/nodes/node/statistics).
+  This difference is minor and does not indicate unrelated data. Sampling interval
+  is 60000 ms (60s), matching the request. The candidate config is less structured
+  (no sensor-group or subscription blocks) but meets the hard requirements and captures
+  the essential telemetry data. Hence, a high score with slight penalty for path and
+  structural differences.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a71a90dabcdd0aa2
+trace_id: tr-b25068b26c43715187b44111f1bc0474
+valid: true

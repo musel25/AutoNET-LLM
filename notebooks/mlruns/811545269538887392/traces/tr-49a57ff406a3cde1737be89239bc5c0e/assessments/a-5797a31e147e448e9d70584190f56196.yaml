@@ -1,0 +1,22 @@
+assessment_id: a-5797a31e147e448e9d70584190f56196
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:18:21.275Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T19:18:21.275Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048760000000000003'
+  mlflow.assessment.sourceRunId: 1dc3c4e7be1d40ee98b460f55f002162
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.114),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths differ significantly from the expected ones; the candidate
+  uses Cisco-IOS-XR-infra-statsd-oper paths related to acl-ace-hitcounts and acl-interfaces,
+  while the expectation is for Cisco-IOS-XR-acl-oper paths related to active ACLs
+  and interfaces. The sensor-paths are related to ACL counters but are not the expected
+  ones, so partial credit is given. Names and sample-interval differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 5c358fb74bc87bb4
+trace_id: tr-49a57ff406a3cde1737be89239bc5c0e
+valid: true

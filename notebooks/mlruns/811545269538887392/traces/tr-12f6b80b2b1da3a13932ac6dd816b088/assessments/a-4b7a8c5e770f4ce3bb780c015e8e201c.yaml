@@ -1,0 +1,23 @@
+assessment_id: a-4b7a8c5e770f4ce3bb780c015e8e201c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:12:00.631Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:12:00.631Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005184'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding, which meets the hard requirements. However, the sensor-path used (Cisco-IOS-XR-ipv4-io-oper:ipv4-network)
+  is unrelated to the requested IPv4 ACL and prefix-list operational data including
+  counters and OOR details. The expected config includes specific sensor-paths under
+  Cisco-IOS-XR-ipv4-acl-oper for access lists, prefixes, and OOR details, which are
+  missing in the candidate. The sensor-group and destination-group names differ but
+  that is acceptable. Overall, the config partially meets the transport and destination
+  requirements but fails to provide relevant sensor-paths, resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 2a11079aa395ab9e
+trace_id: tr-12f6b80b2b1da3a13932ac6dd816b088
+valid: true

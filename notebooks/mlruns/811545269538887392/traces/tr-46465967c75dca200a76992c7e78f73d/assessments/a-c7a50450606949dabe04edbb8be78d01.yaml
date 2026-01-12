@@ -1,0 +1,23 @@
+assessment_id: a-c7a50450606949dabe04edbb8be78d01
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:41.010Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:42:41.010Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048279999999999997'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.117), and port (57500), meeting the hard requirements. However, the sensor-paths
+  used are unrelated to VRF operational monitoring and route-targets as requested.
+  The expected config uses sensor-paths under Cisco-IOS-XR-infra-rsi-oper for VRF
+  and route-targets, which are more relevant. The candidate's sensor-paths relate
+  to traffic-collector and subscriber sessions, which do not align with the user's
+  request. Naming and ordering differences are acceptable, but sensor-path relevance
+  is critical and lacking here.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 27e35cdcb185c759
+trace_id: tr-46465967c75dca200a76992c7e78f73d
+valid: true

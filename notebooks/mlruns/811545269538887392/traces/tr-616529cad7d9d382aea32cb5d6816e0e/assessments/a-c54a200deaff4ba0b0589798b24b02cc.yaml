@@ -1,0 +1,22 @@
+assessment_id: a-c54a200deaff4ba0b0589798b24b02cc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:36.998Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:23:36.998Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00045319999999999996'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.116), and port 57500, matching the hard requirements. The encoding is self-describing-gpb
+  as expected. Sensor-paths are relevant to multicast operational data (pim/neighbor,
+  igmp/group, interfaces), though they differ in naming and structure from the reference
+  which uses more specific Cisco IOS XR model paths. Sample-interval is different
+  but leniently accepted. Overall, the config meets the core requirements with minor
+  deviations in sensor-path specificity and naming.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 243b1443f108ae26
+trace_id: tr-616529cad7d9d382aea32cb5d6816e0e
+valid: true

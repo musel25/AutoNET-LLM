@@ -1,0 +1,26 @@
+assessment_id: a-0eb89cf44c264b22944926d45e8ed38c
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:13:51.360Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:13:51.360Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00065'
+  mlflow.assessment.sourceRunId: 8d5de566fb4644528b36bc3a0b83e1bc
+rationale: The candidate config correctly uses the specified IP (192.0.2.127), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb). It includes
+  both interface statistics and BGP neighbor operational data in sensor groups and
+  streams them to the same collector. However, the sensor-paths for interfaces and
+  BGP differ from the expected ones; the candidate uses Cisco-IOS-XR-ifmgr-oper paths
+  instead of the expected Cisco-IOS-XR-infra-statsd-oper and includes fewer BGP sensor-paths
+  and lacks the default-vrf context. Sample intervals are correctly set (30s for interfaces,
+  15s for BGP). The subscription groups are combined into one in the candidate, whereas
+  the expectation has separate subscriptions. Overall, the config meets the hard requirements
+  but the sensor-paths are not fully aligned with the reference, leading to a moderate
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 215a63854a2b4a50
+trace_id: tr-07d47ac08f83ffee30033e54de53d172
+valid: true

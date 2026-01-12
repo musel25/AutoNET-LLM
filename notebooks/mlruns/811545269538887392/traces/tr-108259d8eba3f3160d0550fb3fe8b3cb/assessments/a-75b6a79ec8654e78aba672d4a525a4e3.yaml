@@ -1,0 +1,22 @@
+assessment_id: a-75b6a79ec8654e78aba672d4a525a4e3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:38.656Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:38:38.656Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004976'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.117),
+  and port (57500). However, the sensor-paths differ significantly from the expected
+  ones, referencing a different model (Cisco-IOS-XR-asr9k-ptp-pd-oper vs Cisco-IOS-XR-ptp-oper)
+  and paths that are not clearly related. The candidate also omits explicit encoding
+  and no-tls protocol specification, which are important. Naming and sample-interval
+  differences are acceptable. Overall, the config meets transport and destination
+  requirements but has notable deviations in sensor-paths and encoding details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 3375eac1ec0e5642
+trace_id: tr-108259d8eba3f3160d0550fb3fe8b3cb
+valid: true

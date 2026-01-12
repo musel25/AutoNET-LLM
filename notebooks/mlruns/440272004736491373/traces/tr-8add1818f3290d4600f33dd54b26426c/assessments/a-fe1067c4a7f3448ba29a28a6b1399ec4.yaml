@@ -1,0 +1,19 @@
+assessment_id: a-fe1067c4a7f3448ba29a28a6b1399ec4
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:08:27.040Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:08:27.040Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0003964'
+  mlflow.assessment.sourceRunId: 2daa0fba333d4103a1c5bc1638135578
+rationale: The candidate configuration monitors ISIS and EVPN data, not RSVP operational
+  data as requested. The sensor-paths are unrelated to RSVP or ISSU status and standby.
+  The IP, port, and transport match, but the core requirement of monitoring RSVP data
+  is not met.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: f6e1defd9fa01456
+trace_id: tr-8add1818f3290d4600f33dd54b26426c
+valid: true

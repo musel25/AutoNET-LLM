@@ -1,0 +1,23 @@
+assessment_id: a-d009c73f1f9c4848b285a987be97fed8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:33.460Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:35:33.460Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005024'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config uses the correct IP (192.0.2.117), port (57500), and
+  transport protocol (grpc no-tls) as required. However, the encoding is 'encode-json'
+  instead of the expected 'self-describing-gpb'. The sensor-paths used are related
+  to VRF but differ significantly from the expected ones, which focus on 'rsi/vrfs/vrf'
+  and route-targets specifically. The candidate's sensor-paths appear less relevant
+  or from different operational models, which may not fully meet the user's request
+  for VRF state and route-targets monitoring. Naming and ordering differences are
+  acceptable, but the encoding mismatch and sensor-path relevance reduce the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 89b1b6b08ea7c5bc
+trace_id: tr-96507bc4be410b3d0aacf792a7b98718
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-93d37c0f087c43e1a643d9c59e2e27c8
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:52:54.422Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:52:54.422Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004832'
+  mlflow.assessment.sourceRunId: 2690d52dba244cf2ab9af3d6a0f14795
+rationale: 'The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.118),
+  and port (57500), and the encoding self-describing-gpb, meeting the hard requirements.
+  However, the sensor-paths differ: the candidate uses generic paths without the Cisco-IOS-XR-ncs4k-freqsync-oper
+  prefix and misses the interface-data path explicitly. The sample-interval is 30000ms
+  vs 60000ms expected, which is acceptable. Naming differences are allowed. Overall,
+  the config is mostly correct but the sensor-paths are not fully aligned with the
+  expected model-driven paths.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 44de84efb9616ad5
+trace_id: tr-486a0f6eba6e98e25dea9d925e8a0ea0
+valid: true

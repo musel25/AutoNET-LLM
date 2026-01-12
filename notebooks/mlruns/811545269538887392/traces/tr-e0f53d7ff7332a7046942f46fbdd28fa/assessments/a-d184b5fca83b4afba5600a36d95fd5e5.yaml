@@ -1,0 +1,23 @@
+assessment_id: a-d184b5fca83b4afba5600a36d95fd5e5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:12.426Z'
+feedback:
+  value: 0.4
+last_update_time: '2026-01-12T20:01:12.426Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005104'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses the specified IP (192.0.2.113), port
+  (57500), transport (grpc no-tls), and encoding (self-describing-gpb), meeting the
+  hard requirements. However, the sensor-paths are from the configuration model (Cisco-IOS-XR-qos-ma-sat-cfg)
+  rather than the operational model (Cisco-IOS-XR-qos-ma-oper) as expected for monitoring
+  QoS policy-map statistics. The sensor-paths chosen are related to QoS but do not
+  align with the expected operational data paths for interfaces, class counters, and
+  drops. Naming and ordering differences are acceptable, but the sensor-paths should
+  reflect operational state data for accurate telemetry.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a9e42dc7307938f1
+trace_id: tr-e0f53d7ff7332a7046942f46fbdd28fa
+valid: true

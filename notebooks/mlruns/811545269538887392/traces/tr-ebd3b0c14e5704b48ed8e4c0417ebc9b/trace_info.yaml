@@ -1,0 +1,20 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for VRF operational monitoring (VRF state and route-targets). Use gRPC with no TLS.
+  Telemetry server 192.0.2.117 port 57500. Choose relevant sensor-paths."}'
+request_time: '2026-01-12T18:47:53.991Z'
+response_preview: '"telemetry:\n  version: 1.0\n  publisher:\n    address: 192.0.2.117\n    port:
+  57500\n    protocol: grpc\n    no-tls: true\n  subscription:\n    - name: vrf-operational-monitoring\n      sensor-paths:\n        -
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table/default-vrf\n        - Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table/default-vrf/afs\n        -
+  Cisco-IOS-XR-infra-tc-oper:traffic-collector/vrf-table\n        - Cisco-IOS-XR-iedge4710-oper:subscriber/session/nodes/node/vrf-summaries\n        -
+  Cisco-IOS-XR-iedge4710-oper:subscriber/session/nodes/node/srg-roles/srg-role/vrf-summaries\n        -
+  Cisco-IOS-XR-iedge4710-oper:subscriber/session/nodes/node/vrf-summaries\n        -
+  Cisco-IOS-XR-ip-rib-ipv4-oper:rib/vrfs/vrf/afs/af/safs/saf/ip-rib-route-table-names/ip-rib-route-table-name/protocol/te-client\n      data-change-aggregation:
+  true\n      sample-interval: 60  # seconds\n      encoding: gpb  # Protocol Buffers
+  encoding"'
+state: OK
+trace_id: tr-ebd3b0c14e5704b48ed8e4c0417ebc9b
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

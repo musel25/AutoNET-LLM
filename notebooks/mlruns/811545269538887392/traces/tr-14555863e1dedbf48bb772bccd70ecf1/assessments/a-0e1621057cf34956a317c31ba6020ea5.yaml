@@ -1,0 +1,22 @@
+assessment_id: a-0e1621057cf34956a317c31ba6020ea5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:07:31.229Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:07:31.229Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047799999999999996'
+  mlflow.assessment.sourceRunId: df365bdecfed4bf9b34ded5d0bee3292
+rationale: The candidate config uses the correct IP (192.0.2.133), port (57500), and
+  transport protocol (grpc no-tls) as required. However, the encoding is 'encode-kvgpb'
+  instead of the expected 'self-describing-gpb'. The sensor-path is a single generic
+  path '/cfm/domains/domain' rather than the three specific sensor-paths for maintenance
+  domains, MEPs, and statistics as requested. Sample interval is correctly set to
+  60000 ms. Naming and ordering differences are acceptable. Overall, the config partially
+  meets the requirements but misses key sensor-path details and encoding type.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a78b0c149f486147
+trace_id: tr-14555863e1dedbf48bb772bccd70ecf1
+valid: true

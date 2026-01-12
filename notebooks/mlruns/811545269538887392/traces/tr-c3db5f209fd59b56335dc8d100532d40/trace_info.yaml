@@ -1,0 +1,21 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  monitor Ethernet CFM (Connectivity Fault Management) OAM operational data: maintenance
+  domains, MEP database/status, and CFM counters/statistics. Use gRPC with no TLS.
+  Server 192.0.2.133 port 57500. Sample every 60 seconds."}'
+request_time: '2026-01-12T18:42:43.543Z'
+response_preview: '"telemetry\n  model-driven-gpb\n    subscription EthernetCfmTelemetry\n      encoding
+  gpb\n      source-address 192.0.2.133 57500\n      sample-interval 60\n      gpb\n        enable\n        path
+  Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node\n        path Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/summary\n        path
+  Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/interface-aises/interface-ais/statistics/defects/remote-meps-defects\n        path
+  Cisco-IOS-XR-ethernet-cfm-oper:cfm/global\n        path Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/summary/operational-local-meps\n        path
+  Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/summary/operational-peer-meps\n        path
+  Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/summary/peer-meps\n        path Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/summary/peer-meps-timed-out\n        path
+  Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/summary/peer-meps-with-defects\n        path
+  Cisco-IOS-XR-ethernet-cfm-oper:cfm/nodes/node/sum...'
+state: OK
+trace_id: tr-c3db5f209fd59b56335dc8d100532d40
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

@@ -1,0 +1,18 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry configuration to
+  stream NTP operational state: clock status, associations/peers, and NTP statistics.
+  Use gRPC with no TLS. Server 192.0.2.131 port 57500. Choose relevant sensor-paths
+  and sample every 60 seconds."}'
+request_time: '2026-01-12T19:21:24.585Z'
+response_preview: '"telemetry model-driven\n sensor-group NTP-STATE\n  sensor-path
+  /ntp/nodes/node/status\n  sensor-path /ntp/nodes/node/associations\n  sensor-path
+  /ntp/nodes/node/associations-detail\n !\n destination-group DG-GRPC\n  address-family
+  ipv4\n   destination 192.0.2.131\n    port 57500\n    encoding self-describing-gpb\n    protocol
+  grpc no-tls\n !\n subscription SUB-NTP-STATE\n  sensor-group-id NTP-STATE sample-interval
+  60000\n  destination-group-id DG-GRPC\n !"'
+state: OK
+trace_id: tr-ad5174ccefeb2d3f0e0e9628220a4bd7
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

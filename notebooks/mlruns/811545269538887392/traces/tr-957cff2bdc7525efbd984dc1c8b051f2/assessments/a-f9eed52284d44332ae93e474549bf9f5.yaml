@@ -1,0 +1,24 @@
+assessment_id: a-f9eed52284d44332ae93e474549bf9f5
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:38:30.707Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T18:38:30.707Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005127999999999999'
+  mlflow.assessment.sourceRunId: 5c0eb938fef24cad928f7a18863fb5b1
+rationale: 'The candidate config correctly uses the specified IP (192.0.2.123), port
+  (57500), and gRPC with no TLS transport. The sample interval is set to 30000 ms
+  (30 seconds), matching the request. However, the sensor paths differ from the expectation:
+  candidate uses Cisco-IOS-XR-ip-rsvp-oper with more specific paths, while the expectation
+  uses Cisco-IOS-XR-mpls-rsvp-oper with broader paths. The candidate''s sensor paths
+  are related to RSVP operational state but are more detailed and slightly different
+  in naming. The destination-group and subscription names differ but that is acceptable.
+  Overall, the config meets the hard requirements but the sensor paths are not exactly
+  as expected, so a moderate score is given.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 7d52b9bf5dfa7038
+trace_id: tr-957cff2bdc7525efbd984dc1c8b051f2
+valid: true

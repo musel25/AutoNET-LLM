@@ -1,0 +1,24 @@
+assessment_id: a-882769e8c4474f4295a351ee948c3d17
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:46.684Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:30:46.684Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006716'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.119),
+  and port (57500). It includes sensor-paths related to CPU and memory utilization,
+  though the exact sensor-paths differ from the reference. The candidate uses paths
+  under infra-rcmd-oper for CPU and memory, while the reference uses procfs-oper and
+  wdsysmon-fd-oper paths. The candidate config is model-driven and structured but
+  lacks the sensor-group and subscription grouping and encoding specification (self-describing-gpb)
+  present in the reference. Overall, the candidate meets hard requirements but sensor-paths
+  are not fully aligned and some configuration elements are missing, resulting in
+  a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: bbf856e3bcdc8a00
+trace_id: tr-8598cae0329c0cb25fb097a871898b42
+valid: true

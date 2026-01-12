@@ -1,0 +1,22 @@
+assessment_id: a-343bf83303394f78ace1c18a69a83267
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:18.258Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:18.258Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00041799999999999997'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses incorrect sensor-paths unrelated to NetFlow/flow
+  monitor operational statistics, instead monitoring interface statistics. The transport
+  protocol is grpc with TLS enabled, conflicting with the requirement for grpc no-tls.
+  The IP address and port are correct, and encoding is json instead of self-describing-gpb
+  as expected, which is acceptable but not ideal. Overall, the config fails to meet
+  the hard requirements for sensor-paths and transport security, resulting in a low
+  score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 93cf4b3d6ca2ee60
+trace_id: tr-26afa846bbd71c6ce68981f91ec2277c
+valid: true

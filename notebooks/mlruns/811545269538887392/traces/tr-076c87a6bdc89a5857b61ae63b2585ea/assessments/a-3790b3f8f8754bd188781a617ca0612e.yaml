@@ -1,0 +1,21 @@
+assessment_id: a-3790b3f8f8754bd188781a617ca0612e
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:01:18.176Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T20:01:18.176Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00047599999999999997'
+  mlflow.assessment.sourceRunId: 554b0ea0c9d34b9a9273620076d23e32
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.137, port 57500,
+  and self-describing-gpb encoding, meeting hard requirements. Sensor-paths are relevant
+  to BGP VPNv4/VPNv6 operational data but differ in naming and structure from the
+  reference, which uses Cisco IOS XR native YANG paths. Sample interval is 60000 ms
+  as requested. Overall, the config is functional but less precise in sensor-paths
+  compared to the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: d67d707dce0e3cab
+trace_id: tr-076c87a6bdc89a5857b61ae63b2585ea
+valid: true

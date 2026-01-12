@@ -1,0 +1,22 @@
+assessment_id: a-83d7923bbdbd45aeb60ddeb8d819b8b3
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:53.809Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:11:53.809Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004516'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config uses the correct IP (192.0.2.118), port (57500), transport
+  (grpc no-tls), and encoding (self-describing-gpb), which meets the hard requirements.
+  However, the sensor-path used (Cisco-IOS-XR-Ethernet-SPAN-oper:span-monitor-session/global)
+  is unrelated to LACP/EtherChannel operational monitoring. The expected config includes
+  sensor-paths specific to LACP and bundle information, which are missing in the candidate.
+  The naming and ordering differences are acceptable, but the sensor-path mismatch
+  significantly reduces the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 6607fe9da1a075d1
+trace_id: tr-95fbcc721088c7f79aa314b0dfad0105
+valid: true

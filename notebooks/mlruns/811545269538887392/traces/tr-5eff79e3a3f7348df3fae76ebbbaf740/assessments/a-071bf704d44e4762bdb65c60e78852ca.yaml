@@ -1,0 +1,23 @@
+assessment_id: a-071bf704d44e4762bdb65c60e78852ca
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:48:04.581Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:48:04.581Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004932'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.113:57500 and
+  specifies sensor-paths related to RSVP operational data, which meets the hard requirements
+  for IP, port, and transport. However, the encoding used is 'encode-gpb' instead
+  of the expected 'self-describing-gpb'. The candidate also uses a different structure
+  and naming conventions, and the sensor-paths are more detailed but generally relevant.
+  The source-interface and destination-group naming differ, but these are acceptable.
+  Overall, the candidate meets most requirements but deviates on encoding and config
+  structure, resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a4c7178867cbba52
+trace_id: tr-5eff79e3a3f7348df3fae76ebbbaf740
+valid: true

@@ -1,0 +1,27 @@
+assessment_id: a-3634f952bab14197b28fa1131f862d56
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:42:48.505Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:42:48.505Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007356'
+  mlflow.assessment.sourceRunId: 6670194050f74900ae6ad45a7f4f44bc
+rationale: 'The candidate config correctly uses gRPC with no TLS and the correct IP
+  addresses and ports for primary and backup collectors. It includes sensor-paths
+  related to interface counters and QoS stats, fulfilling the hard requirements. However,
+  the sensor-paths used differ significantly from the reference, which uses more specific
+  and relevant paths for generic interface counters and QoS policy-map stats. The
+  candidate''s sensor-paths appear to be from a different telemetry model and may
+  not provide the requested data granularity. Sample intervals are inconsistent: 30s
+  for primary and 60s for backup, whereas the request specifies 30s for interfaces
+  and 60s for QoS, which the candidate does not clearly separate. Naming and ordering
+  differences are acceptable. Overall, the candidate meets the basic transport and
+  destination requirements but falls short on sensor-path relevance and sample-interval
+  accuracy.'
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a62a88fc513aa5d5
+trace_id: tr-e915879ca4b739f5331b598e2d8f9c53
+valid: true

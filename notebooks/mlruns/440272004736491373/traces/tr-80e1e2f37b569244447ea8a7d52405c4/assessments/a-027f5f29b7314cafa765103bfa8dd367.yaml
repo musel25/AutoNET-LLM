@@ -1,0 +1,23 @@
+assessment_id: a-027f5f29b7314cafa765103bfa8dd367
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:57:18.786Z'
+feedback:
+  value: 0.2
+last_update_time: '2026-01-12T18:57:18.786Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00046199999999999995'
+  mlflow.assessment.sourceRunId: 06e9254b9bae47f0903c994702595503
+rationale: The candidate config uses gRPC but with TLS enabled instead of no TLS as
+  requested. The IP and port match the request. The encoding is gpb instead of self-describing-gpb
+  as expected. The sensor-paths are from a different model (ip-pfilter-oper) and do
+  not clearly correspond to ACL operational counters per ACE and interface bindings
+  as requested; they are related to sequence numbers in access lists but not the operational
+  ACL counters. The subscription and destination group structure is mostly correct
+  but the protocol and encoding mismatch and sensor-paths are not aligned with expectations,
+  resulting in a low score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 642a8a51d862301e
+trace_id: tr-80e1e2f37b569244447ea8a7d52405c4
+valid: true

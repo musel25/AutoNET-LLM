@@ -1,0 +1,24 @@
+assessment_id: a-d99b371573684b83871a3686e99069e2
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:02.497Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T19:06:02.497Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006795999999999999'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate configuration does not match the user request or expectations.
+  It configures telemetry for SRv6 statistics instead of platform inventory and hardware
+  state. The sensor paths are unrelated to the requested inventory and hardware state
+  paths. The destination group name and subscription names differ, but that is acceptable.
+  However, the IP, port, transport, and encoding are mostly correct except the destination
+  line syntax is incorrect (port included on the same line as destination). The sample
+  interval is 10000 ms instead of the requested 120000 ms. Overall, the candidate
+  fails to meet the hard requirements and the sensor paths are unrelated, resulting
+  in a score of 0.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1d87cbc60b9762ac
+trace_id: tr-125c446b313298bca7169a7789bf68fd
+valid: true

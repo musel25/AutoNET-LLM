@@ -1,0 +1,23 @@
+assessment_id: a-00961b48028c48a596ac8815e0b59587
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:08.776Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:34:08.776Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.000522'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config correctly uses gRPC no-tls, IP 192.0.2.125, port 57500,
+  and encoding self-describing-gpb, meeting hard requirements. Sample interval is
+  60000 ms (60 seconds), which is correct. However, sensor-paths are generic (/ldp/neighbor,
+  /ldp/label-binding, /ldp/node) and do not match the detailed and fully qualified
+  sensor-paths in the expectation, which specify Cisco-IOS-XR-mpls-ldp-oper and more
+  precise paths for neighbors, bindings, and statistics. Naming of sensor-group and
+  destination-group differ but this is acceptable. Overall, the config is functional
+  but less precise in sensor-paths, so partial credit is given.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a8a3a9a8408b813d
+trace_id: tr-1d7362638edcfdfcad5c6fb7262933aa
+valid: true

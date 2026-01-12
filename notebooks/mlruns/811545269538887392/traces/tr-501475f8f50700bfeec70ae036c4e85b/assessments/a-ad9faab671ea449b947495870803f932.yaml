@@ -1,0 +1,21 @@
+assessment_id: a-ad9faab671ea449b947495870803f932
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:34:02.954Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:34:02.954Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00043400000000000003'
+  mlflow.assessment.sourceRunId: c967918c4d264d5492281a85333c5efa
+rationale: The candidate config uses the correct IP, port, transport (grpc no-tls),
+  and encoding as requested. However, the sensor-paths are from a different model
+  (infra-rcmd-oper) and unrelated to ACL operational counters (hit counts per ACE
+  and interface bindings) as specified. The reference uses Cisco-IOS-XR-acl-oper sensor-paths
+  which are more relevant. The candidate's sensor-paths do not clearly match the user's
+  request, leading to a low score despite correct transport details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 920e8326c8411edb
+trace_id: tr-501475f8f50700bfeec70ae036c4e85b
+valid: true

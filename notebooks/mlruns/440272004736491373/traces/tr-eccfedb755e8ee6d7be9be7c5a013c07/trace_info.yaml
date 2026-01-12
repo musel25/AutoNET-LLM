@@ -1,0 +1,16 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for platform inventory + hardware state (FRU inventory entities + operational status).
+  Use gRPC with no TLS. Server 192.0.2.124 port 57500. Use a 2-minute sample interval."}'
+request_time: '2026-01-12T18:57:18.791Z'
+response_preview: '"telemetry model-driven\n sensor-group PLATFORM-STATS\n  sensor-path
+  Cisco-IOS-XR-nto-misc-oper:memory-summary/nodes/node/summary\n  sensor-path Cisco-IOS-XR-wdsysmon-fd-oper:system-monitoring/cpu-utilization\n!\n
+  subscription SUB-PLATFORM\n  sensor-group-id PLATFORM-STATS sample-interval 10000\n  destination-group
+  DG-PLATFORM\n!\n destination-group DG-PLATFORM\n  address-family ipv4 192.0.2.124
+  port 57500\n   encoding gpb\n   protocol grpc no-tls\n !\n!\n!"'
+state: OK
+trace_id: tr-eccfedb755e8ee6d7be9be7c5a013c07
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

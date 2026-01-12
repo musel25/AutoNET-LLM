@@ -1,0 +1,23 @@
+assessment_id: a-c03b612cf2df43b7bef0af3b69f3eed9
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:55.363Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T18:30:55.363Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006208'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses gRPC with no TLS, and the collector
+  IP and port match the user request. The sensor paths correspond to PTP operational
+  data (global summary, node summary, packet counters), though the exact YANG model
+  paths differ from the reference but are related and plausible. The candidate includes
+  sensor groups and subscriptions, but the structure and naming differ from the reference.
+  Sample interval and encoding are not explicitly specified in the candidate, which
+  is acceptable as per instructions. Overall, the candidate meets the hard requirements
+  and is functionally correct, but differs in naming and structure from the reference.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 36e447f4fabac28e
+trace_id: tr-eddc9c4a6b7f8645cf7c1692f8bce090
+valid: true

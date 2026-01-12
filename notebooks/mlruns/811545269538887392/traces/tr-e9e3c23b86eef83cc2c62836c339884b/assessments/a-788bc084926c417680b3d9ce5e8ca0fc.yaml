@@ -1,0 +1,23 @@
+assessment_id: a-788bc084926c417680b3d9ce5e8ca0fc
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:35:36.565Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:35:36.565Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048039999999999997'
+  mlflow.assessment.sourceRunId: 2b7adc2d652749e4ab8bc85085197680
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP (192.0.2.129),
+  and port (57500). It includes sensors for CPU utilization, memory utilization, and
+  top processes, matching the user request. However, the candidate uses 'json' encoding
+  instead of the expected 'self-describing-gpb'. The sensor paths and group names
+  differ from the reference but are related to the requested metrics. Sample interval
+  is 30 seconds as requested, though the reference uses 30000 ms (equivalent). Overall,
+  the core requirements are met, but encoding mismatch and some naming differences
+  reduce the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c398220e977872c8
+trace_id: tr-e9e3c23b86eef83cc2c62836c339884b
+valid: true

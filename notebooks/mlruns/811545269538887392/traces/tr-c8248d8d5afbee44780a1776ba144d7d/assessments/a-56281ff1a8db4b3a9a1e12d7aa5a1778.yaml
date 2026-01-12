@@ -1,0 +1,23 @@
+assessment_id: a-56281ff1a8db4b3a9a1e12d7aa5a1778
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:21:05.991Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:21:05.991Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004588'
+  mlflow.assessment.sourceRunId: 1a6f056a0b5946599f2a585926f075d1
+rationale: The candidate config correctly specifies the IP address (192.0.2.112),
+  port (57500), and uses gRPC with no TLS, meeting the hard requirements. However,
+  it uses 'encode-json' encoding instead of the expected 'self-describing-gpb'. The
+  sensor paths are broadly related to MPLS LSD but are not specified with the full
+  module prefixes as in the expectation, and the structure differs significantly (no
+  sensor-groups or destination-groups). Sample interval is different but leniently
+  considered. Overall, the config partially matches but misses key encoding and structural
+  details.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 545ac1da7b66a10e
+trace_id: tr-c8248d8d5afbee44780a1776ba144d7d
+valid: true

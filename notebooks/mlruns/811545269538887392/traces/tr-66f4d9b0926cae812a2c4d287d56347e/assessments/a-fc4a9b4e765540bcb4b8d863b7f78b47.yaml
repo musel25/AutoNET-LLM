@@ -1,0 +1,22 @@
+assessment_id: a-fc4a9b4e765540bcb4b8d863b7f78b47
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:47:57.754Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:47:57.754Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005139999999999999'
+  mlflow.assessment.sourceRunId: 5ed2ebd403c74a93b4d97051e7eb7b92
+rationale: The candidate config uses the correct IP (192.0.2.119), port (57500), and
+  protocol (grpc no-tls), but the encoding is 'gpb' instead of the expected 'self-describing-gpb'.
+  More importantly, the sensor-paths are unrelated to CPU and memory utilization;
+  they mostly relate to traffic collector, BGP, environmental monitoring, and other
+  unrelated telemetry data. The expected config specifically requires sensor-paths
+  for CPU and memory utilization, which are missing. Therefore, the candidate config
+  does not meet the hard requirements and is not acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 755e3102e9e4133e
+trace_id: tr-66f4d9b0926cae812a2c4d287d56347e
+valid: true

@@ -1,0 +1,21 @@
+assessment_id: a-1f9752aaf8134a32b5c86b887ad0d714
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:23.368Z'
+feedback:
+  value: 0.8
+last_update_time: '2026-01-12T19:45:23.368Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004228'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses gRPC no TLS, the correct IP (192.0.2.115),
+  and port (57500), and includes relevant sensor-paths for NTP status and associations.
+  However, it omits the detailed associations sensor-path and the full YANG model
+  prefix in sensor-paths, which are present in the expectation. Naming differences
+  in sensor-group and subscription are acceptable. Overall, the config meets the hard
+  requirements but is slightly incomplete in sensor-path detail.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 52f9706999657b1a
+trace_id: tr-5657faac7b9b478e6a66d983841c13bd
+valid: true

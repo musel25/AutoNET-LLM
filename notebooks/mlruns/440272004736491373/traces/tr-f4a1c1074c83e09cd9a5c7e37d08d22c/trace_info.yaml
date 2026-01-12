@@ -1,0 +1,17 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Generate Cisco IOS XR 7.0.1 MDT telemetry configuration
+  for MPLS LSD operational data (clients, interfaces, and label-range). Use gRPC with
+  no TLS. Collector 192.0.2.112 port 57500."}'
+request_time: '2026-01-12T18:57:23.989Z'
+response_preview: '"telemetry model-driven\n sensor-group MPLS-LS-STATS\n  sensor-path
+  Cisco-IOS-XR-mpls-ls-tp-oper:mpls-ls-tunnels/active/tunnels/tunnel-heads/tunnel-head\n  sensor-path
+  Cisco-IOS-XR-mpls-ls-tp-oper:mpls-ls-tunnels/active/tunnels/tunnel-tails/tunnel-tail\n!\n
+  subscription SUB-MPLS-LS\n  sensor-group-id MPLS-LS-STATS sample-interval 300000\n  destination-group
+  DG-MPLS-LS\n!\n destination-group DG-MPLS-LS\n  address-family ipv4 192.0.2.112
+  port 57500\n   encoding gpb\n   protocol grpc tls\n !\n!\n!"'
+state: OK
+trace_id: tr-f4a1c1074c83e09cd9a5c7e37d08d22c
+trace_location:
+  mlflow_experiment:
+    experiment_id: '440272004736491373'
+  type: MLFLOW_EXPERIMENT

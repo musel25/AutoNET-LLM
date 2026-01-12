@@ -1,0 +1,23 @@
+assessment_id: a-4b016334f57c40b38565d8af28d03d65
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:23:47.903Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:23:47.903Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0005212'
+  mlflow.assessment.sourceRunId: 8d5757744fb4474ebbcc704d654f3d24
+rationale: The candidate config correctly uses the specified IP (192.0.2.112), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), meeting
+  the hard requirements. However, the sensor-paths are not fully aligned with the
+  expected ones; the candidate uses generic paths (e.g., mpls-lsd-nodes/interfaces)
+  instead of the fully qualified model paths (e.g., Cisco-IOS-XR-mpls-lsd-oper:mpls-lsd/interfaces).
+  Also, the sample-interval differs (30000 vs 60000), but this is acceptable. Naming
+  differences in subscription and destination groups are allowed. Overall, the config
+  is mostly correct but sensor-paths are somewhat imprecise.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: a370ac901cd9939a
+trace_id: tr-39b9c3c2cf1d65585900ce943c299fe6
+valid: true

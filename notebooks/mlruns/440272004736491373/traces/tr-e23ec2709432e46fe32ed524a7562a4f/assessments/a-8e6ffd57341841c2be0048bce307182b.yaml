@@ -1,0 +1,22 @@
+assessment_id: a-8e6ffd57341841c2be0048bce307182b
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:06:08.103Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T19:06:08.103Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006348'
+  mlflow.assessment.sourceRunId: f09a45dc3c7a48dcbee5f719d9eca0f3
+rationale: The candidate config uses incorrect sensor-paths unrelated to the expected
+  RSVP operational data paths and misses the ISSU status and standby paths. The destination
+  IP and port are correct, and the protocol is correctly set to grpc no-tls. However,
+  the sensor-group and subscription names differ, and the sample-interval is defaulted
+  to 30000 instead of 60000 as in the expectation. The destination-group name also
+  differs. Overall, the config partially meets the hard requirements but fails to
+  include relevant sensor-paths, which is critical.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 0e6256fb3442a61e
+trace_id: tr-e23ec2709432e46fe32ed524a7562a4f
+valid: true

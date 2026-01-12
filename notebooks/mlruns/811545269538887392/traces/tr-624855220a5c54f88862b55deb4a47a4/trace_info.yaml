@@ -1,0 +1,17 @@
+execution_duration_ms: 0
+request_preview: '{"prompt": "Create Cisco IOS XR 7.0.1 telemetry model-driven configuration
+  for IPv6 Neighbor Discovery operational monitoring (neighbors + interfaces). Use
+  gRPC no TLS to 192.0.2.116 port 57500."}'
+request_time: '2026-01-12T19:18:27.994Z'
+response_preview: '"telemetry model-driven\n sensor-group IPV6_ND_OP\n  sensor-path
+  ipv6-nd-ipv6-node-discovery:ipv6-node-discovery\n  sensor-path ipv6-nd-ipv6-node-discovery:interfaces\n
+  !\n destination-group DG-GRPC\n  address-family ipv4\n   destination 192.0.2.116\n    port
+  57500\n    encoding self-describing-gpb\n    protocol grpc no-tls\n !\n subscription
+  SUB-IPV6-ND-OP\n  sensor-group-id IPV6_ND_OP sample-interval 30000\n  destination-group-id
+  DG-GRPC\n !"'
+state: OK
+trace_id: tr-624855220a5c54f88862b55deb4a47a4
+trace_location:
+  mlflow_experiment:
+    experiment_id: '811545269538887392'
+  type: MLFLOW_EXPERIMENT

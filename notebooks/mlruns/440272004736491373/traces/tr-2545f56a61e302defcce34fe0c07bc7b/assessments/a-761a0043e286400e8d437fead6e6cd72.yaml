@@ -1,0 +1,23 @@
+assessment_id: a-761a0043e286400e8d437fead6e6cd72
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:43.053Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T18:43:43.053Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006528'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config uses incorrect sensor-group and sensor-paths unrelated
+  to ARP operational data; it references BGP-STATS and paths not matching the expected
+  ARP entries, summary, and statistics. The destination-group and subscription names
+  differ but that is acceptable. The IP, port, encoding, and protocol are mostly correct
+  except the destination-group syntax is malformed (address-family line includes IP
+  and port incorrectly). Sample interval is correct. Overall, the config fails to
+  meet the hard requirement of relevant sensor-paths and proper destination-group
+  syntax.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 82758bd61a10dc25
+trace_id: tr-2545f56a61e302defcce34fe0c07bc7b
+valid: true

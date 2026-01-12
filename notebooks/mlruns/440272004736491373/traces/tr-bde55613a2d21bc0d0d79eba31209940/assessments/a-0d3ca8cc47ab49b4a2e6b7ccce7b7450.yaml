@@ -1,0 +1,21 @@
+assessment_id: a-0d3ca8cc47ab49b4a2e6b7ccce7b7450
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:43:50.875Z'
+feedback:
+  value: 0.0
+last_update_time: '2026-01-12T18:43:50.875Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006563999999999999'
+  mlflow.assessment.sourceRunId: fd1f140a50db4c3d9ba164b494758de9
+rationale: The candidate config does not match the user request or expectations. It
+  configures unrelated sensor-paths (BGP, EVPN, SRv6) instead of SR-TE / XTC operational
+  monitoring (policies, forwarding, SRMS). The destination-group and subscription
+  names differ, and the sample-interval is default 30000 instead of 60000 as in expectations.
+  The IP, port, transport, and encoding are mostly correct but the sensor-paths are
+  clearly unrelated, which is a hard requirement.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1324f7bcdfa4300e
+trace_id: tr-bde55613a2d21bc0d0d79eba31209940
+valid: true

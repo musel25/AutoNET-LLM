@@ -1,0 +1,22 @@
+assessment_id: a-887fcba302394f6187b3cef15e2cf020
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:04:51.212Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:04:51.212Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004936'
+  mlflow.assessment.sourceRunId: 9a2bb79c87424292aa75c5283d20c7e8
+rationale: The candidate config correctly uses gRPC no TLS to 192.0.2.111:57500 and
+  enables model-driven telemetry with appropriate encoding (gpb). However, the sensor-paths
+  are from ietf-ip and do not match the expected Cisco-IOS-XR-ipv4-acl-oper paths,
+  which are more specific and relevant to the requested operational data (ACL and
+  prefix-list counters and OOR details). The sample-interval is different but leniently
+  accepted. Overall, the transport and destination are correct, but sensor-paths are
+  only partially related, leading to a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 1c793d5096140e9b
+trace_id: tr-70b0f4836fccf5cf0e1e57904c288a79
+valid: true

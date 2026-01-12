@@ -1,0 +1,26 @@
+assessment_id: a-dc61a29fada64ce0815e9e3c0524deae
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T18:30:54.093Z'
+feedback:
+  value: 0.6
+last_update_time: '2026-01-12T18:30:54.093Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0007964000000000001'
+  mlflow.assessment.sourceRunId: b7a40ad0bed44a8aab5ac9c617af99cc
+rationale: The candidate config correctly uses the specified IP (192.0.2.137), port
+  (57500), and gRPC with no TLS transport, fulfilling the hard requirements. It includes
+  relevant sensor-paths for BGP VPNv4/VPNv6 per-VRF neighbor/session state and AFI/SAFI
+  summary, matching the user request's intent. However, the candidate uses a different
+  YANG model and sensor-path structure than the reference, which uses Cisco-IOS-XR-ipv4-bgp-oper
+  with instance and vrf hierarchy, while the candidate uses bgp-oper with a simpler
+  path. The sample interval is 60 seconds as requested, but the reference uses 60000
+  ms (60 seconds) in a different format. The candidate lacks explicit encoding and
+  subscription/destination-group configuration, which are present in the reference.
+  Overall, the candidate meets the core requirements but misses some structural and
+  encoding details, resulting in a moderate score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 4814d28462e0222a
+trace_id: tr-96e7043fc6058508457111f541eefd24
+valid: true

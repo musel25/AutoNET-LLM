@@ -1,0 +1,22 @@
+assessment_id: a-e7148214bcc547d5847024b89bff1af6
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:11:53.886Z'
+feedback:
+  value: 0.5
+last_update_time: '2026-01-12T20:11:53.886Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.00048319999999999993'
+  mlflow.assessment.sourceRunId: a376a89ada2a4f76a2ba30177e12fb73
+rationale: The candidate config correctly uses the specified IP (192.0.2.117), port
+  (57500), transport protocol (grpc no-tls), and encoding (self-describing-gpb), meeting
+  the hard requirements. However, the sensor-paths used are from different models
+  (subscriber session and traffic collector) and do not match the expected VRF operational
+  data paths (rsi/vrfs/vrf and route-targets). The sensor-paths are related to VRF
+  but not the requested operational monitoring of VRF state and route-targets, which
+  is a significant deviation. Naming and sample-interval differences are acceptable.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: 19dbb825a8c2c9c5
+trace_id: tr-c5baba6e314fdb988333ed8240ad1496
+valid: true

@@ -1,0 +1,22 @@
+assessment_id: a-25526a6675d14c31b43fd1e70c8aecf7
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T20:08:48.447Z'
+feedback:
+  value: 0.3
+last_update_time: '2026-01-12T20:08:48.447Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0004628'
+  mlflow.assessment.sourceRunId: 5fd53820fa584d9fad29d905ecfa34b1
+rationale: The candidate config correctly uses gRPC with no TLS, the correct IP address
+  (192.0.2.118), and port (57500), and the encoding is self-describing-gpb as required.
+  However, the sensor-paths are unrelated to LACP/EtherChannel operational monitoring;
+  they reference span-monitor-session and PCE LSP summaries instead of bundle and
+  LACP operational data. The sensor-group name and destination-group name differ but
+  that is acceptable. Due to the critical mismatch in sensor-paths, the score is low
+  despite correct transport and addressing.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: c928dd3859cb9c6c
+trace_id: tr-aa2185f8ab3dcc7f629570a4c7ef56b5
+valid: true

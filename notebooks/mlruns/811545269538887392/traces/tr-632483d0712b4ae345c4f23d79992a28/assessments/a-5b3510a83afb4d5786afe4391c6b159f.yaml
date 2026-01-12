@@ -1,0 +1,24 @@
+assessment_id: a-5b3510a83afb4d5786afe4391c6b159f
+assessment_name: xr_config_quality_score
+create_time: '2026-01-12T19:45:20.924Z'
+feedback:
+  value: 0.7
+last_update_time: '2026-01-12T19:45:20.924Z'
+metadata:
+  mlflow.assessment.judgeCost: '0.0006184'
+  mlflow.assessment.sourceRunId: 5a95c1b9d81346caae29159c379a644f
+rationale: The candidate config correctly uses gRPC no-tls, the specified IPs and
+  ports for primary and backup collectors, and appropriate sample intervals (30s for
+  interfaces, 60s for QoS). Sensor-paths are relevant but differ from the reference;
+  candidate uses interface generic counters and QoS policy-map stats, which aligns
+  with the request, though the reference includes more detailed and additional sensor-paths.
+  The candidate combines both collectors in one destination-group, while the reference
+  separates primary and backup into distinct destination-groups and subscriptions.
+  Overall, the core requirements are met, but some structural and sensor-path differences
+  reduce the score.
+source:
+  source_id: openai:/gpt-4.1-mini
+  source_type: LLM_JUDGE
+span_id: be118165db589b98
+trace_id: tr-632483d0712b4ae345c4f23d79992a28
+valid: true
